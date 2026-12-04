@@ -1271,11 +1271,11 @@ function renderAll() {
 
   document.getElementById("news-feed").innerHTML = state.newsLog.map(n => `<div class="feed-item">${n}</div>`).join("");
 
-  const activeTable = getSortedTable(userLeague === "PL" ? state.plTable : state.chTable);
+const activeTable = getSortedTable(userLeague === "PL" ? state.plTable : state.chTable);
   document.getElementById("mini-table").innerHTML = `
     <thead><tr><th>#</th><th>Club</th><th>P</th><th>GD</th><th>Pts</th></tr></thead>
     <tbody>
-      ${activeTable.slice(0, 8).map((row, i) => {
+      ${activeTable.map((row, i) => {
         const c = state.clubs[row.id];
         const gd = row.gf - row.ga;
         return `<tr class="${c.isUser ? "zavx-row" : ""}"><td>${i+1}</td><td>${c.name}</td><td>${row.p}</td><td>${gd > 0 ? "+"+gd : gd}</td><td><strong>${row.pts}</strong></td></tr>`;
