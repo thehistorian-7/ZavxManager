@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zavixo | Game Portal</title>
+    <title>ManagerFootySimulator | Zavixo</title>
     <style>
         :root {
-            --bg-color: #090d16;
-            --card-bg: #131c31;
-            --card-border: #1e294b;
-            --sidebar-bg: #0d1424;
-            --accent-blue: #38bdf8;
-            --accent-purple: #818cf8;
-            --accent-green: #34d399;
-            --accent-amber: #fbbf24;
-            --accent-red: #f87171;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --bg: #090d16;
+            --panel: #121b2e;
+            --panel-alt: #0d1424;
+            --border: #1f2d4d;
+            --accent: #38bdf8;
+            --accent-2: #818cf8;
+            --green: #34d399;
+            --gold: #fbbf24;
+            --red: #f87171;
+            --text: #f8fafc;
+            --muted: #94a3b8;
         }
 
         * {
@@ -24,584 +24,276 @@
         }
 
         body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
             margin: 0;
-            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
             min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* Side Tab Space & Drawer */
-        .side-tab-toggle {
-            position: fixed;
-            top: 24px;
-            left: 0;
-            z-index: 1100;
-            background: linear-gradient(135deg, #0284c7, #4f46e5);
-            color: #ffffff;
-            border: none;
-            border-top-right-radius: 12px;
-            border-bottom-right-radius: 12px;
-            padding: 12px 16px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
-            transition: transform 0.2s ease, opacity 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .side-tab-toggle:hover {
-            transform: translateX(3px);
-        }
-
-        .side-drawer {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 280px;
-            height: 100vh;
-            background-color: var(--sidebar-bg);
-            border-right: 1px solid var(--card-border);
-            z-index: 1200;
-            padding: 24px 16px;
-            transform: translateX(-100%);
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            box-shadow: 12px 0 35px rgba(0, 0, 0, 0.5);
-        }
-
-        .side-drawer.open {
-            transform: translateX(0);
-        }
-
-        .drawer-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 8px 16px 8px;
-            border-bottom: 1px solid var(--card-border);
-            margin-bottom: 8px;
-        }
-
-        .drawer-title {
-            font-weight: 800;
-            font-size: 1.1rem;
-            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .close-drawer-btn {
-            background: rgba(148, 163, 184, 0.12);
-            color: var(--text-main);
-            border: 1px solid var(--card-border);
-            border-radius: 8px;
-            width: 32px;
-            height: 32px;
-            cursor: pointer;
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .close-drawer-btn:hover {
-            border-color: var(--accent-blue);
-            color: var(--accent-blue);
-        }
-
-        .tab-section-label {
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-muted);
-            padding: 8px 10px 4px 10px;
-            font-weight: 700;
-        }
-
-        .nav-tab-btn,
-        .nav-tab-link {
-            width: 100%;
-            text-align: left;
-            background: rgba(19, 28, 49, 0.65);
-            border: 1px solid var(--card-border);
-            color: var(--text-main);
-            padding: 12px 14px;
-            border-radius: 12px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            transition: all 0.2s ease;
-        }
-
-        .nav-tab-btn:hover,
-        .nav-tab-btn.active,
-        .nav-tab-link:hover {
-            border-color: var(--accent-blue);
-            background: rgba(56, 189, 248, 0.14);
-            color: var(--accent-blue);
-            transform: translateX(3px);
-        }
-
-        .tab-tag {
-            font-size: 0.7rem;
-            padding: 2px 8px;
-            border-radius: 999px;
-            background: rgba(129, 140, 248, 0.18);
-            color: var(--accent-purple);
-            font-weight: 700;
-        }
-
-        .drawer-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(2, 6, 23, 0.65);
-            z-index: 1150;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s ease;
-        }
-
-        .drawer-backdrop.show {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        /* Main Page Wrapper */
-        .page-container {
-            padding: 48px 20px 60px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
         }
 
         header {
-            text-align: center;
-            margin-bottom: 24px;
-            max-width: 720px;
+            background: var(--panel-alt);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
         }
 
-        h1 {
-            font-size: 3rem;
-            margin: 0 0 10px 0;
-            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+        .brand-wrap h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            letter-spacing: -0.5px;
         }
 
-        .welcome-banner {
-            margin: 14px auto 0 auto;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 18px;
-            border-radius: 999px;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            color: var(--text-main);
-            font-weight: 600;
-            font-size: 0.98rem;
+        .brand-wrap p {
+            margin: 4px 0 0 0;
+            color: var(--muted);
+            font-size: 0.88rem;
         }
 
-        header p {
-            color: var(--text-muted);
-            font-size: 1.08rem;
-            margin: 12px 0 0 0;
-        }
-
-        /* Quick Featured Links Strip */
-        .featured-bar {
+        .header-stats {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-            margin-bottom: 28px;
-            max-width: 1040px;
+            align-items: center;
+            gap: 10px;
         }
 
-        .featured-pill {
-            display: inline-flex;
-            align-items: center;
+        .stat-pill {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+
+        .stat-pill span {
+            color: var(--accent);
+        }
+
+        .nav-bar {
+            display: flex;
+            flex-wrap: wrap;
             gap: 8px;
-            padding: 10px 18px;
-            border-radius: 12px;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            color: var(--text-main);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.92rem;
-            cursor: pointer;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            padding: 12px 24px;
+            background: rgba(13, 20, 36, 0.75);
+            border-bottom: 1px solid var(--border);
         }
 
-        .featured-pill:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-blue);
-        }
-
-        .boost-pill {
-            border-color: rgba(251, 191, 36, 0.45);
-            background: rgba(251, 191, 36, 0.1);
-            color: var(--accent-amber);
-        }
-
-        .boost-pill:hover {
-            border-color: var(--accent-amber);
-        }
-
-        /* Filter Buttons Bar */
-        .filters {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-            margin-bottom: 36px;
-            max-width: 960px;
-        }
-
-        .filter-btn {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            color: var(--text-muted);
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
+        .nav-btn {
+            background: var(--panel);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 15px;
             font-weight: 600;
             font-size: 0.9rem;
-            transition: all 0.2s ease;
+            cursor: pointer;
+            transition: all 0.18s ease;
         }
 
-        .filter-btn:hover, .filter-btn.active {
-            background: rgba(56, 189, 248, 0.15);
-            color: var(--accent-blue);
-            border-color: var(--accent-blue);
+        .nav-btn:hover,
+        .nav-btn.active {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.12);
         }
 
-        /* Game Grid */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            width: 100%;
+        .nav-btn.boost-tab.active,
+        .nav-btn.boost-tab:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+            background: rgba(251, 191, 36, 0.12);
+        }
+
+        main {
             max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section-panel {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section-panel.active {
+            display: flex;
         }
 
         .card {
-            background-color: var(--card-bg);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
-            border: 1px solid var(--card-border);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
         }
 
-        .card:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent-blue);
-            box-shadow: 0 20px 30px -10px rgba(56, 189, 248, 0.15);
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .game-title-area {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .game-logo {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            object-fit: cover;
-            background-color: #1e294b;
-            border: 1px solid #334155;
-            flex-shrink: 0;
-        }
-
-        .fallback-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            background: rgba(56, 189, 248, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            flex-shrink: 0;
-        }
-
-        .badge {
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 4px 10px;
-            border-radius: 20px;
-            background: rgba(129, 140, 248, 0.15);
-            color: var(--accent-purple);
-            white-space: nowrap;
-        }
-
-        .card h3 {
-            margin: 0;
-            font-size: 1.18rem;
-            color: var(--text-main);
-        }
-
-        .play-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #0284c7, #0369a1);
-            color: white;
-            padding: 10px 18px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: opacity 0.2s, transform 0.1s;
-            margin-top: 20px;
-        }
-
-        .play-btn:hover {
-            opacity: 0.92;
-        }
-
-        .play-btn:active {
-            transform: scale(0.98);
-        }
-
-        /* Panels (Suggestion Box & Ultimate Booster) */
-        .view-panel {
-            width: 100%;
-            max-width: 920px;
-            display: none;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        .view-panel.active {
-            display: flex;
-        }
-
-        .box-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            padding: 28px;
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
-        }
-
-        .box-card h2 {
+        .card h2 {
             margin: 0 0 8px 0;
-            font-size: 1.5rem;
-            color: var(--text-main);
+            font-size: 1.2rem;
         }
 
-        .box-card p {
-            margin: 0 0 20px 0;
-            color: var(--text-muted);
+        .card p.desc {
+            margin: 0 0 16px 0;
+            color: var(--muted);
+            font-size: 0.92rem;
         }
 
-        .form-grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 14px;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: var(--text-main);
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 14px;
-            border-radius: 10px;
-            border: 1px solid var(--card-border);
-            background: var(--bg-color);
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 0.95rem;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--accent-blue);
-        }
-
-        .btn-row {
+        .action-row {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
             align-items: center;
         }
 
-        .submit-btn,
-        .secondary-btn,
-        .gold-btn {
+        button {
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            color: #fff;
             border: none;
-            padding: 11px 20px;
             border-radius: 10px;
+            padding: 10px 16px;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             cursor: pointer;
         }
 
-        .submit-btn {
-            background: linear-gradient(135deg, #0284c7, #4f46e5);
-            color: #ffffff;
-        }
-
-        .submit-btn:hover {
-            opacity: 0.92;
-        }
-
-        .gold-btn {
+        .btn-gold {
             background: linear-gradient(135deg, #f59e0b, #d97706);
             color: #090d16;
-        }
-
-        .gold-btn:hover {
-            opacity: 0.92;
-        }
-
-        .secondary-btn {
-            background: rgba(148, 163, 184, 0.14);
-            color: var(--text-main);
-            border: 1px solid var(--card-border);
-        }
-
-        .secondary-btn:hover {
-            border-color: var(--accent-blue);
-            color: var(--accent-blue);
-        }
-
-        .status-msg {
-            margin-top: 12px;
-            font-size: 0.9rem;
-            color: var(--accent-green);
-            min-height: 20px;
-        }
-
-        .error-msg {
-            margin-top: 10px;
-            font-size: 0.9rem;
-            color: var(--accent-red);
-            min-height: 20px;
-        }
-
-        .inbox-header-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 14px;
-            flex-wrap: wrap;
-        }
-
-        .inbox-header-row h3 {
-            margin: 0;
-            font-size: 1.1rem;
-            color: var(--accent-blue);
-        }
-
-        .suggestion-item {
-            background: rgba(9, 13, 22, 0.75);
-            border: 1px solid var(--card-border);
+            border: none;
             border-radius: 10px;
-            padding: 12px 14px;
-            margin-bottom: 10px;
+            padding: 10px 16px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
         }
 
-        .suggestion-meta {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            margin-bottom: 4px;
+        .btn-ghost {
+            background: rgba(148, 163, 184, 0.12);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-weight: 600;
+            font-size: 0.86rem;
+            cursor: pointer;
         }
 
-        .player-list {
+        .btn-ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .players-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 12px;
-            margin-top: 14px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
         }
 
-        .player-chip-card {
-            background: rgba(9, 13, 22, 0.8);
-            border: 1px solid var(--card-border);
+        .player-card {
+            background: var(--panel-alt);
+            border: 1px solid var(--border);
             border-radius: 12px;
             padding: 14px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
         }
 
-        .player-top {
+        .player-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 8px;
         }
 
-        .ovr-pill {
-            font-weight: 800;
-            font-size: 0.82rem;
+        .ovr-badge {
             padding: 3px 9px;
             border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 800;
             background: rgba(56, 189, 248, 0.16);
-            color: var(--accent-blue);
+            color: var(--accent);
         }
 
-        .ovr-pill.wonderkid {
+        .ovr-badge.wonderkid {
             background: rgba(251, 191, 36, 0.2);
-            color: var(--accent-amber);
+            color: var(--gold);
         }
 
-        .rarity-note {
-            font-size: 0.78rem;
-            color: var(--text-muted);
+        .meta-line {
+            font-size: 0.83rem;
+            color: var(--muted);
         }
 
-        footer {
-            margin-top: 60px;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            text-align: center;
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 0.92rem;
+        }
+
+        .log-box {
+            background: var(--panel-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            max-height: 240px;
+            overflow-y: auto;
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        .log-entry {
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(31, 45, 77, 0.5);
+        }
+
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+
+        .msg-ok {
+            color: var(--green);
+            font-size: 0.88rem;
+            margin-top: 8px;
+        }
+
+        .msg-err {
+            color: var(--red);
+            font-size: 0.88rem;
+            margin-top: 8px;
         }
 
         .hidden {
@@ -610,671 +302,469 @@
     </style>
 </head>
 <body>
-
-    <!-- Side Tab Space Button -->
-    <button class="side-tab-toggle" id="openDrawerBtn" onclick="toggleDrawer(true)">
-        <span>☰</span>
-        <span>Tabs</span>
-    </button>
-
-    <!-- Backdrop -->
-    <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
-
-    <!-- Collapsible Side Tab Space -->
-    <aside class="side-drawer" id="sideDrawer" aria-label="Portal Navigation Tabs">
-        <div class="drawer-header">
-            <span class="drawer-title">Zavixo Tabs</span>
-            <button class="close-drawer-btn" onclick="toggleDrawer(false)" aria-label="Close tabs">✕</button>
+    <header>
+        <div class="brand-wrap">
+            <h1>ManagerFootySimulator</h1>
+            <p>Zavixo Football Management &bull; Squad, Youth Regens &amp; Season Progression</p>
         </div>
-
-        <div class="tab-section-label">Portal Views</div>
-        <button class="nav-tab-btn active" id="tabHomeBtn" onclick="switchView('home')">
-            <span>🏠 Home (Games)</span>
-            <span class="tab-tag">Main</span>
-        </button>
-
-        <button class="nav-tab-btn" id="tabSuggestBtn" onclick="switchView('suggestions')">
-            <span>💡 Suggestion Box</span>
-            <span class="tab-tag">Add &amp; View</span>
-        </button>
-
-        <button class="nav-tab-btn" id="tabBoostBtn" onclick="switchView('booster')">
-            <span>⚡ Boost</span>
-            <span class="tab-tag">Locked</span>
-        </button>
-
-        <div class="tab-section-label">Connected Apps</div>
-        <a class="nav-tab-link" href="https://zavxai.pages.dev/" target="_blank" rel="noopener noreferrer">
-            <span>🤖 Zavixo AI</span>
-            <span class="tab-tag">AI</span>
-        </a>
-
-        <a class="nav-tab-link" href="https://zavxmanager.pages.dev/" target="_blank" rel="noopener noreferrer">
-            <span>⚽ Zavx Footy Manager</span>
-            <span class="tab-tag">Soccer</span>
-        </a>
-    </aside>
-
-    <div class="page-container">
-        <header>
-            <h1>Zavixo Portal</h1>
-            <div class="welcome-banner">
-                <span>✨</span>
-                <span>Welcome! Suggestions are always welcome!</span>
-            </div>
-            <p>Instant high-performance browser games, curated for quick sessions.</p>
-        </header>
-
-        <!-- Quick Featured Shortcuts -->
-        <div class="featured-bar">
-            <a href="https://zavxai.pages.dev/" target="_blank" rel="noopener noreferrer" class="featured-pill">
-                <span>🤖</span>
-                <span>Zavixo AI</span>
-            </a>
-            <a href="https://zavxmanager.pages.dev/" target="_blank" rel="noopener noreferrer" class="featured-pill">
-                <span>⚽</span>
-                <span>Zavx Footy Manager</span>
-            </a>
-            <button type="button" class="featured-pill" onclick="switchView('suggestions')">
-                <span>💡</span>
-                <span>Suggestion Box</span>
-            </button>
-            <button type="button" class="featured-pill boost-pill" onclick="switchView('booster')" title="Ultimate Booster">
-                <span>⚡</span>
-                <span>Boost</span>
-            </button>
+        <div class="header-stats">
+            <div class="stat-pill">Season: <span id="statSeason">2026/27</span></div>
+            <div class="stat-pill">Points: <span id="statPoints">0</span></div>
+            <div class="stat-pill">Squad Avg: <span id="statAvg">0</span></div>
         </div>
+    </header>
 
-        <!-- HOME VIEW: Filters + Games Grid -->
-        <div id="homeView" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
-            <div class="filters" id="filterContainer">
-                <button class="filter-btn active" onclick="filterGames('All', event)">All Games</button>
-                <button class="filter-btn" onclick="filterGames('Arcade', event)">Arcade</button>
-                <button class="filter-btn" onclick="filterGames('FPS', event)">FPS</button>
-                <button class="filter-btn" onclick="filterGames('Driving', event)">Driving</button>
-                <button class="filter-btn" onclick="filterGames('Runner/Platformer', event)">Runner &amp; Platformer</button>
-                <button class="filter-btn" onclick="filterGames('Sports', event)">Sports</button>
-                <button class="filter-btn" onclick="filterGames('Simulation', event)">Simulation</button>
-                <button class="filter-btn" onclick="filterGames('Strategy', event)">Strategy</button>
-            </div>
+    <nav class="nav-bar">
+        <button class="nav-btn active" id="navSquad" onclick="switchTab('squad')">Squad</button>
+        <button class="nav-btn" id="navRegens" onclick="switchTab('regens')">Young Star &amp; Regen Pool</button>
+        <button class="nav-btn" id="navMatch" onclick="switchTab('match')">Match &amp; Season</button>
+        <button class="nav-btn boost-tab" id="navBooster" onclick="switchTab('booster')">⚡ Booster</button>
+    </nav>
 
-            <div class="grid" id="gameGrid"></div>
-        </div>
-
-        <!-- SUGGESTION BOX TAB: ADDING BOX + PASSWORD-PROTECTED SEEING BOX -->
-        <section class="view-panel" id="suggestionView" aria-label="Suggestion Box">
-            <div class="box-card">
-                <h2>Suggestions Adding Box</h2>
-                <p>Suggestions are always welcome! Add a game recommendation or a change you want to see on Zavixo.</p>
-
-                <form id="suggestionForm" onsubmit="handleSuggestionSubmit(event)">
-                    <div class="form-group">
-                        <label for="suggName">Your Name or Tag (Optional)</label>
-                        <input type="text" id="suggName" placeholder="e.g., Player1">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="suggType">Suggestion Type</label>
-                        <select id="suggType">
-                            <option value="Game Recommendation">Game Recommendation</option>
-                            <option value="Site Change / Feature">Site Change / Feature</option>
-                            <option value="Bug / Link Fix">Bug / Link Fix</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="suggText">Your Suggestion</label>
-                        <textarea id="suggText" rows="4" required placeholder="Tell me what game or change you'd like to see..."></textarea>
-                    </div>
-
-                    <button type="submit" class="submit-btn">Add Suggestion</button>
-                    <div class="status-msg" id="suggStatus"></div>
-                </form>
-            </div>
-
-            <div class="box-card">
-                <h2>Suggestions Seeing Box</h2>
-                <p>Enter the inbox password to view submitted suggestions.</p>
-
-                <div id="inboxLockScreen">
-                    <form onsubmit="handleUnlockInbox(event)">
-                        <div class="form-group">
-                            <label for="inboxPasswordInput">Inbox Password</label>
-                            <input type="password" id="inboxPasswordInput" required placeholder="Enter password">
-                        </div>
-                        <button type="submit" class="submit-btn">Unlock Seeing Box</button>
-                        <div class="error-msg" id="inboxErrorMsg"></div>
-                    </form>
+    <main>
+        <!-- SQUAD VIEW -->
+        <section class="section-panel active" id="panelSquad">
+            <div class="card">
+                <h2>Active Club Squad</h2>
+                <p class="desc">Players age each season. Veterans 31+ gradually decline and can retire, while young wonderkids develop.</p>
+                <div class="action-row" style="margin-bottom: 16px;">
+                    <button class="btn-primary" onclick="simulateMatch()">Play Next Match</button>
+                    <button class="btn-ghost" onclick="advanceSeason()">Advance Season (+1 Year / Retirements / Regens)</button>
+                    <button class="btn-ghost" onclick="resetSimulator()">Reset Save</button>
                 </div>
+                <div class="players-grid" id="squadGrid"></div>
+            </div>
 
-                <div id="inboxUnlockedView" class="hidden">
-                    <div class="inbox-header-row">
-                        <h3>Submitted Suggestions</h3>
-                        <button type="button" class="secondary-btn" onclick="lockInbox()">Lock Inbox</button>
-                    </div>
-                    <div id="suggestionsList"></div>
-                </div>
+            <div class="card">
+                <h2>Club &amp; Match Log</h2>
+                <div class="log-box" id="activityLog"></div>
             </div>
         </section>
 
-        <!-- ULTIMATE BOOSTER TAB (PASSWORD PROTECTED: Zizou1) -->
-        <section class="view-panel" id="boosterView" aria-label="Ultimate Booster">
-            <div class="box-card" id="boosterLockScreen">
+        <!-- REGEN & WONDERKID POOL VIEW -->
+        <section class="section-panel" id="panelRegens">
+            <div class="card">
+                <h2>Young Star &amp; Regen Pool (Ages 16–20)</h2>
+                <p class="desc">Ratings start across a weighted distribution—lower ratings appear most often, high stars are rare, and 18–19-year-old 90+ OVR wonderkids can spawn.</p>
+                <div class="action-row" style="margin-bottom: 16px;">
+                    <button class="btn-primary" onclick="rollRegenPool(6)">Roll 6 Young Regens</button>
+                    <button class="btn-gold" onclick="rollWonderkidShowcase()">Roll Wonderkid Pool (18–19y/o, 90+ OVR)</button>
+                </div>
+                <div class="players-grid" id="regenGrid"></div>
+            </div>
+        </section>
+
+        <!-- MATCH & SEASON VIEW -->
+        <section class="section-panel" id="panelMatch">
+            <div class="card">
+                <h2>Matchday &amp; Season Rules</h2>
+                <p class="desc">Match outcomes scale with your squad's average rating and youth energy. Advancing a season ages players, handles retirements (34+), and spawns fresh regens.</p>
+                <div class="action-row">
+                    <button class="btn-primary" onclick="simulateMatch()">Simulate Match Now</button>
+                    <button class="btn-ghost" onclick="advanceSeason()">Advance Full Season</button>
+                </div>
+                <div class="log-box" id="matchSummaryLog" style="margin-top: 16px;"></div>
+            </div>
+        </section>
+
+        <!-- PASSWORD-PROTECTED BOOSTER VIEW -->
+        <section class="section-panel" id="panelBooster">
+            <div class="card" id="boosterLockCard">
                 <h2>⚡ Ultimate Booster</h2>
-                <p>Enter the booster password to unlock custom squad creation, young star pools, and wonderkid regens.</p>
-                <form onsubmit="handleUnlockBooster(event)">
-                    <div class="form-group">
-                        <label for="boosterPasswordInput">Booster Password</label>
-                        <input type="password" id="boosterPasswordInput" required placeholder="Enter password">
+                <p class="desc">Enter the booster password to add custom players to your squad or spawn young wonderkids.</p>
+                <form onsubmit="unlockBooster(event)">
+                    <div class="form-grid" style="max-width: 360px;">
+                        <div>
+                            <label for="boosterPass">Password</label>
+                            <input type="password" id="boosterPass" required placeholder="Enter password">
+                        </div>
                     </div>
-                    <button type="submit" class="gold-btn">Unlock Booster</button>
-                    <div class="error-msg" id="boosterErrorMsg"></div>
+                    <button type="submit" class="btn-gold">Unlock Booster</button>
+                    <div class="msg-err" id="boosterErr"></div>
                 </form>
             </div>
 
-            <div id="boosterUnlockedView" class="hidden" style="display: flex; flex-direction: column; gap: 24px;">
-                <!-- 1. Add Players to Squad -->
-                <div class="box-card">
-                    <div class="inbox-header-row">
-                        <h2>⚡ Ultimate Booster — Add Players to Squad</h2>
-                        <button type="button" class="secondary-btn" onclick="lockBooster()">Lock Booster</button>
-                    </div>
-                    <p>Create custom players for your squad with exact rating, age, and position so you aren't stuck with aging 31+ veterans.</p>
-
-                    <form id="customPlayerForm" onsubmit="handleAddCustomPlayer(event)">
-                        <div class="form-grid-2">
-                            <div class="form-group">
-                                <label for="playerNameInput">Player Name</label>
-                                <input type="text" id="playerNameInput" required placeholder="e.g., Mateo Silva">
-                            </div>
-                            <div class="form-group">
-                                <label for="playerPosInput">Position</label>
-                                <select id="playerPosInput">
-                                    <option value="ST">ST</option>
-                                    <option value="LW">LW</option>
-                                    <option value="RW">RW</option>
-                                    <option value="CAM">CAM</option>
-                                    <option value="CM">CM</option>
-                                    <option value="CDM">CDM</option>
-                                    <option value="LB">LB</option>
-                                    <option value="RB">RB</option>
-                                    <option value="CB">CB</option>
-                                    <option value="GK">GK</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="playerAgeInput">Age (16–35)</label>
-                                <input type="number" id="playerAgeInput" min="16" max="35" value="18" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="playerRatingInput">Rating (60–99)</label>
-                                <input type="number" id="playerRatingInput" min="60" max="99" value="90" required>
-                            </div>
-                        </div>
-
-                        <div class="btn-row">
-                            <button type="submit" class="submit-btn">Add to Squad</button>
-                            <button type="button" class="gold-btn" onclick="spawnInstantWonderkidToSquad()">Spawn 90-OVR 18y/o Wonderkid</button>
-                        </div>
-                        <div class="status-msg" id="boosterStatusMsg"></div>
-                    </form>
-
-                    <div class="inbox-header-row" style="margin-top: 22px;">
-                        <h3>Your Boosted Squad (<span id="squadCount">0</span>)</h3>
-                        <button type="button" class="secondary-btn" onclick="clearSquad()">Clear Squad</button>
-                    </div>
-                    <div class="player-list" id="squadList"></div>
+            <div class="card hidden" id="boosterUnlockedCard">
+                <div class="action-row" style="justify-content: space-between; margin-bottom: 10px;">
+                    <h2 style="margin: 0;">⚡ Add Players to Squad</h2>
+                    <button class="btn-ghost" onclick="lockBooster()">Lock Booster</button>
                 </div>
+                <p class="desc">Create a player with custom name, position, age, and rating directly into your squad.</p>
 
-                <!-- 2. Young Star Pool & Wonderkid Regen Generator -->
-                <div class="box-card">
-                    <h2>🌟 Young Star Pool &amp; Wonderkid Regens</h2>
-                    <p>Generates young regens (ages 16–20) at random ratings where lower ratings are common, higher ratings are rarer, and <strong>90-rated 18–19-year-old wonderkids</strong> can spawn.</p>
-
-                    <div class="btn-row">
-                        <button type="button" class="submit-btn" onclick="generateRegenBatch(6)">Generate 6 Young Regens</button>
-                        <button type="button" class="gold-btn" onclick="forceWonderkidDrop()">Roll Wonderkid Pool (18–19y/o, 90+ OVR)</button>
+                <form onsubmit="handleCustomPlayer(event)">
+                    <div class="form-grid">
+                        <div>
+                            <label for="cpName">Player Name</label>
+                            <input type="text" id="cpName" required placeholder="e.g., Leo Mendez">
+                        </div>
+                        <div>
+                            <label for="cpPos">Position</label>
+                            <select id="cpPos">
+                                <option value="ST">ST</option>
+                                <option value="LW">LW</option>
+                                <option value="RW">RW</option>
+                                <option value="CAM">CAM</option>
+                                <option value="CM">CM</option>
+                                <option value="CDM">CDM</option>
+                                <option value="LB">LB</option>
+                                <option value="RB">RB</option>
+                                <option value="CB">CB</option>
+                                <option value="GK">GK</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="cpAge">Age (16–36)</label>
+                            <input type="number" id="cpAge" min="16" max="36" value="18" required>
+                        </div>
+                        <div>
+                            <label for="cpRating">Rating (60–99)</label>
+                            <input type="number" id="cpRating" min="60" max="99" value="90" required>
+                        </div>
                     </div>
-                    <div class="status-msg" id="regenStatusMsg"></div>
-
-                    <div class="player-list" id="regenPoolList"></div>
-                </div>
+                    <div class="action-row">
+                        <button type="submit" class="btn-primary">Add Player to Squad</button>
+                        <button type="button" class="btn-gold" onclick="quickSpawnWonderkid()">Spawn 90-OVR 18y/o Wonderkid</button>
+                    </div>
+                    <div class="msg-ok" id="boosterOk"></div>
+                </form>
             </div>
         </section>
-
-        <footer>
-            Zavixo Portal &bull; Powered by Cloudflare Pages
-        </footer>
-    </div>
+    </main>
 
     <script>
-        const ACCESS_KEY = 'Zizou1';
-        const DEFAULT_LOGO = 'https://tse4.mm.bing.net/th/id/OIP.lYsu4qJ-b9PH52AHJC-hGQHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3';
+        const BOOSTER_KEY = 'Zizou1';
+        const STORAGE_KEY = 'manager_footy_sim_state_v1';
 
-        const FIRST_NAMES = ['Lucas', 'Mateo', 'Enzo', 'Luka', 'Thiago', 'Rafael', 'Noah', 'Liam', 'Diego', 'Nico', 'Julian', 'Hugo'];
-        const LAST_NAMES = ['Vega', 'Mora', 'Kovac', 'Alvarez', 'Reyes', 'Costa', 'Bauer', 'Diaz', 'Sato', 'Moreau', 'Santos', 'Vargas'];
-        const POSITIONS = ['ST', 'LW', 'RW', 'CAM', 'CM', 'CDM', 'LB', 'RB', 'CB'];
+        const FIRST_NAMES = ['Marco', 'Lukas', 'Mateo', 'Julian', 'Enzo', 'Soren', 'Kael', 'Dante', 'Rami', 'Tomas', 'Nolan', 'Zane'];
+        const LAST_NAMES = ['Vega', 'Reyes', 'Kovac', 'Silva', 'Bauer', 'Costa', 'Moreau', 'Santos', 'Diaz', 'Alvarez', 'Sato', 'Mora'];
+        const POSITIONS = ['ST', 'LW', 'RW', 'CAM', 'CM', 'CDM', 'LB', 'RB', 'CB', 'GK'];
 
-        const games = [
-          { name: 'Zavx Footy Manager', category: 'Sports', logo: DEFAULT_LOGO, fallback: '⚽', url: 'https://zavxmanager.pages.dev/' },
-          { name: 'Cookie Clicker', category: 'Arcade', logo: DEFAULT_LOGO, fallback: '🍪', url: 'https://texasearlystatehood-mexicorule.blxcksoul111.workers.dev/' },
-          { name: 'Slow Roads', category: 'Driving', logo: DEFAULT_LOGO, fallback: '🚗', url: 'https://texasearlystatehood-cordovarebellion.blxcksoul111.workers.dev/' },
-          { name: 'Alchemy 2', category: 'Simulation', logo: DEFAULT_LOGO, fallback: '🧪', url: 'https://texasearlystatehood-santafe.blxcksoul111.workers.dev/' },
-          { name: 'ShellShockers', category: 'FPS', logo: DEFAULT_LOGO, fallback: '🥚', url: 'https://texasearlystatehood-santanna.blxcksoul111.workers.dev/' },
-          { name: 'Classic Snake', category: 'Arcade', logo: DEFAULT_LOGO, fallback: '🐍', url: 'https://slyth.kabyik.dev/' },
-          { name: 'Subway Surfers', category: 'Runner/Platformer', logo: DEFAULT_LOGO, fallback: '🛹', url: 'https://texasearlystatehood-gcc.blxcksoul111.workers.dev/' },
-          { name: 'Bounce', category: 'Runner/Platformer', logo: DEFAULT_LOGO, fallback: '⚽', url: 'https://texasearlystatehood-ma.blxcksoul111.workers.dev/' },
-          { name: 'Basketball Stars', category: 'Sports', logo: DEFAULT_LOGO, fallback: '🏀', url: 'https://texasearlystatehood-houston.blxcksoul111.workers.dev/' },
-          { name: 'Pako Highway', category: 'Driving', logo: DEFAULT_LOGO, fallback: '🏎️', url: 'https://texasearlystatehood-haden-ed.blxcksoul111.workers.dev/' },
-          { name: 'Retro Bowl', category: 'Sports', logo: DEFAULT_LOGO, fallback: '🏈', url: 'https://texasearlystatehood-mire-lamar.blxcksoul111.workers.dev/' },
-          { name: 'Flappy Bird', category: 'Arcade', logo: DEFAULT_LOGO, fallback: '🐦', url: 'https://texasearlystatehood-loren-zavala.blxcksoul111.workers.dev/' },
-          { name: 'Sci-Fi Shooter', category: 'FPS', logo: DEFAULT_LOGO, fallback: '🚀', url: 'https://texasearlystatehood-an-jones.blxcksoul111.workers.dev/' },
-          { name: 'FPS Shooter', category: 'FPS', logo: DEFAULT_LOGO, fallback: '🎯', url: 'https://texasearlystatehood-ed-burl.blxcksoul111.workers.dev/' },
-          { name: 'RocketLauncherSim', category: 'Simulation', logo: DEFAULT_LOGO, fallback: '🛰️', url: 'https://texasearlystatehood-tejanos.blxcksoul111.workers.dev/' },
-          { name: 'OpenFront', category: 'Strategy', logo: DEFAULT_LOGO, fallback: '🗺️', url: 'https://texasearlystatehood-natives.blxcksoul111.workers.dev/' },
-          { name: 'SpeedStar', category: 'Runner/Platformer', logo: DEFAULT_LOGO, fallback: '⚡', url: 'https://texasearlystatehood-black.blxcksoul111.workers.dev/' },
-          { name: 'Liquid Soccer', category: 'Sports', logo: DEFAULT_LOGO, fallback: '⚽', url: 'https://texasearlystatehood-capital.blxcksoul111.workers.dev/' }
-        ];
+        let boosterUnlocked = false;
+        let regenCandidates = [];
 
-        let isInboxUnlocked = false;
-        let isBoosterUnlocked = false;
-        let regenPool = [];
-
-        function toggleDrawer(open) {
-            const drawer = document.getElementById('sideDrawer');
-            const backdrop = document.getElementById('drawerBackdrop');
-            if (open) {
-                drawer.classList.add('open');
-                backdrop.classList.add('show');
-            } else {
-                drawer.classList.remove('open');
-                backdrop.classList.remove('show');
-            }
-        }
-
-        function switchView(viewName) {
-            const homeView = document.getElementById('homeView');
-            const suggestionView = document.getElementById('suggestionView');
-            const boosterView = document.getElementById('boosterView');
-
-            const homeBtn = document.getElementById('tabHomeBtn');
-            const suggestBtn = document.getElementById('tabSuggestBtn');
-            const boostBtn = document.getElementById('tabBoostBtn');
-
-            homeView.classList.add('hidden');
-            suggestionView.classList.remove('active');
-            boosterView.classList.remove('active');
-
-            homeBtn.classList.remove('active');
-            suggestBtn.classList.remove('active');
-            boostBtn.classList.remove('active');
-
-            if (viewName === 'suggestions') {
-                suggestionView.classList.add('active');
-                suggestBtn.classList.add('active');
-                syncInboxState();
-            } else if (viewName === 'booster') {
-                boosterView.classList.add('active');
-                boostBtn.classList.add('active');
-                syncBoosterState();
-            } else {
-                homeView.classList.remove('hidden');
-                homeBtn.classList.add('active');
-            }
-
-            toggleDrawer(false);
-        }
-
-        function renderGames(filter = 'All') {
-            const grid = document.getElementById('gameGrid');
-            grid.innerHTML = '';
-
-            const filtered = filter === 'All' ? games : games.filter(g => g.category === filter);
-
-            filtered.forEach(game => {
-                const card = document.createElement('div');
-                card.className = 'card';
-
-                const logoHtml = game.logo
-                    ? `<img src="${game.logo}" alt="${game.name}" class="game-logo" onerror="this.outerHTML='<div class=\\'fallback-icon\\'>${game.fallback || '🎮'}</div>'">`
-                    : `<div class="fallback-icon">${game.fallback || '🎮'}</div>`;
-
-                card.innerHTML = `
-                    <div>
-                        <div class="card-header">
-                            <div class="game-title-area">
-                                ${logoHtml}
-                                <h3>${game.name}</h3>
-                            </div>
-                            <span class="badge">${game.category}</span>
-                        </div>
-                    </div>
-                    <a href="${game.url}" target="_blank" rel="noopener noreferrer" class="play-btn">Play Now</a>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function filterGames(category, evt) {
-            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            if (evt && evt.target) {
-                evt.target.classList.add('active');
-            }
-            renderGames(category);
-        }
-
-        /* Suggestion Box Logic */
-        function getStoredSuggestions() {
-            try {
-                return JSON.parse(localStorage.getItem('zavixo_suggestions') || '[]');
-            } catch {
-                return [];
-            }
-        }
-
-        function saveSuggestions(list) {
-            localStorage.setItem('zavixo_suggestions', JSON.stringify(list));
-        }
-
-        function handleSuggestionSubmit(e) {
-            e.preventDefault();
-            const nameInput = document.getElementById('suggName');
-            const typeInput = document.getElementById('suggType');
-            const textInput = document.getElementById('suggText');
-            const statusEl = document.getElementById('suggStatus');
-
-            const text = textInput.value.trim();
-            if (!text) return;
-
-            const newItem = {
-                author: nameInput.value.trim() || 'Anonymous',
-                type: typeInput.value,
-                text,
-                date: new Date().toLocaleDateString()
+        function defaultState() {
+            return {
+                seasonYear: 2026,
+                points: 0,
+                squad: [
+                    { id: 'p1', name: 'Carlos Vega', pos: 'ST', age: 18, rating: 84, potential: 92 },
+                    { id: 'p2', name: 'Lukas Kovac', pos: 'CM', age: 20, rating: 81, potential: 88 },
+                    { id: 'p3', name: 'Mateo Silva', pos: 'CB', age: 22, rating: 80, potential: 85 },
+                    { id: 'p4', name: 'David Reyes', pos: 'LW', age: 32, rating: 82, potential: 82 },
+                    { id: 'p5', name: 'Tomas Bauer', pos: 'GK', age: 34, rating: 79, potential: 79 }
+                ],
+                logs: ['Initialized ManagerFootySimulator for the 2026/27 season.']
             };
+        }
 
-            const existing = getStoredSuggestions();
-            existing.unshift(newItem);
-            saveSuggestions(existing);
-
-            textInput.value = '';
-            statusEl.textContent = 'Suggestion added! Thanks for helping improve Zavixo.';
-
-            if (isInboxUnlocked) {
-                renderSuggestions();
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : defaultState();
+            } catch {
+                return defaultState();
             }
         }
 
-        function handleUnlockInbox(e) {
-            e.preventDefault();
-            const input = document.getElementById('inboxPasswordInput');
-            const errorEl = document.getElementById('inboxErrorMsg');
+        let state = loadState();
 
-            if (input.value === ACCESS_KEY) {
-                isInboxUnlocked = true;
-                input.value = '';
-                errorEl.textContent = '';
-                syncInboxState();
-            } else {
-                errorEl.textContent = 'Incorrect password. Try again.';
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        function addLog(text) {
+            const stamp = `[S${state.seasonYear}] ${text}`;
+            state.logs.unshift(stamp);
+            if (state.logs.length > 60) state.logs.pop();
+            saveState();
+            renderLogs();
+        }
+
+        function switchTab(tab) {
+            const map = {
+                squad: ['navSquad', 'panelSquad'],
+                regens: ['navRegens', 'panelRegens'],
+                match: ['navMatch', 'panelMatch'],
+                booster: ['navBooster', 'panelBooster']
+            };
+            Object.values(map).forEach(([btnId, panelId]) => {
+                document.getElementById(btnId).classList.remove('active');
+                document.getElementById(panelId).classList.remove('active');
+            });
+            const [activeBtn, activePanel] = map[tab];
+            document.getElementById(activeBtn).classList.add('active');
+            document.getElementById(activePanel).classList.add('active');
+
+            if (tab === 'regens' && !regenCandidates.length) {
+                rollRegenPool(6);
+            }
+            if (tab === 'booster') {
+                syncBoosterView();
             }
         }
 
-        function lockInbox() {
-            isInboxUnlocked = false;
-            document.getElementById('inboxErrorMsg').textContent = '';
-            syncInboxState();
+        function getSquadAverage() {
+            if (!state.squad.length) return 0;
+            const sum = state.squad.reduce((acc, p) => acc + Number(p.rating || 0), 0);
+            return Math.round(sum / state.squad.length);
         }
 
-        function syncInboxState() {
-            const lockScreen = document.getElementById('inboxLockScreen');
-            const unlockedView = document.getElementById('inboxUnlockedView');
-
-            if (isInboxUnlocked) {
-                lockScreen.classList.add('hidden');
-                unlockedView.classList.remove('hidden');
-                renderSuggestions();
-            } else {
-                unlockedView.classList.add('hidden');
-                lockScreen.classList.remove('hidden');
-            }
+        function renderHeader() {
+            document.getElementById('statSeason').textContent = `${state.seasonYear}/${String((state.seasonYear + 1) % 100).padStart(2, '0')}`;
+            document.getElementById('statPoints').textContent = state.points;
+            document.getElementById('statAvg').textContent = getSquadAverage();
         }
 
-        function renderSuggestions() {
-            const listEl = document.getElementById('suggestionsList');
-            const items = getStoredSuggestions();
-
-            if (!items.length) {
-                listEl.innerHTML = '<div class="suggestion-item"><div class="suggestion-meta">No suggestions yet.</div></div>';
+        function renderSquad() {
+            const grid = document.getElementById('squadGrid');
+            if (!state.squad.length) {
+                grid.innerHTML = '<div class="player-card"><span class="meta-line">No players in squad. Add players in Booster or sign from Young Regens.</span></div>';
                 return;
             }
-
-            listEl.innerHTML = items.map(item => `
-                <div class="suggestion-item">
-                    <div class="suggestion-meta"><strong>${escapeHtml(item.author)}</strong> &bull; ${escapeHtml(item.type)} &bull; ${escapeHtml(item.date)}</div>
-                    <div>${escapeHtml(item.text)}</div>
-                </div>
-            `).join('');
+            grid.innerHTML = state.squad.map(p => {
+                const isWk = p.age <= 19 && p.rating >= 90;
+                return `
+                    <div class="player-card">
+                        <div class="player-head">
+                            <strong>${escapeHtml(p.name)}</strong>
+                            <span class="ovr-badge ${isWk ? 'wonderkid' : ''}">${p.rating} OVR</span>
+                        </div>
+                        <div class="meta-line">Pos: <strong>${escapeHtml(p.pos)}</strong> &bull; Age: <strong>${p.age}</strong> &bull; Pot: ${p.potential}</div>
+                        <div class="action-row">
+                            <button class="btn-ghost" onclick="releasePlayer('${p.id}')">Release</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
-        /* Ultimate Booster, Squad & Regen Logic */
-        function getStoredSquad() {
-            try {
-                return JSON.parse(localStorage.getItem('zavixo_boosted_squad') || '[]');
-            } catch {
-                return [];
+        function releasePlayer(id) {
+            const target = state.squad.find(p => p.id === id);
+            state.squad = state.squad.filter(p => p.id !== id);
+            saveState();
+            renderAll();
+            if (target) addLog(`Released ${target.name} (${target.pos}, Age ${target.age}).`);
+        }
+
+        function simulateMatch() {
+            const avg = getSquadAverage() || 75;
+            const oppRating = 72 + Math.floor(Math.random() * 16);
+            const diff = avg - oppRating;
+            const roll = Math.random() * 20 + diff * 0.6;
+
+            let outcomeText;
+            if (roll >= 11) {
+                state.points += 3;
+                outcomeText = `Win! Squad (${avg}) vs Rival (${oppRating}) — +3 pts.`;
+            } else if (roll >= 7) {
+                state.points += 1;
+                outcomeText = `Draw! Squad (${avg}) vs Rival (${oppRating}) — +1 pt.`;
+            } else {
+                outcomeText = `Loss. Squad (${avg}) vs Rival (${oppRating}) — +0 pts.`;
             }
+
+            saveState();
+            renderAll();
+            addLog(outcomeText);
         }
 
-        function saveSquad(squad) {
-            localStorage.setItem('zavixo_boosted_squad', JSON.stringify(squad));
-        }
+        function advanceSeason() {
+            state.seasonYear += 1;
+            const remaining = [];
+            const retiredNames = [];
+            const spawnedRegens = [];
 
-        function handleUnlockBooster(e) {
-            e.preventDefault();
-            const input = document.getElementById('boosterPasswordInput');
-            const errorEl = document.getElementById('boosterErrorMsg');
+            state.squad.forEach(p => {
+                const nextAge = p.age + 1;
+                let nextRating = p.rating;
 
-            if (input.value === ACCESS_KEY) {
-                isBoosterUnlocked = true;
-                input.value = '';
-                errorEl.textContent = '';
-                syncBoosterState();
-                if (!regenPool.length) {
-                    generateRegenBatch(6);
+                if (nextAge <= 23 && nextRating < p.potential) {
+                    nextRating = Math.min(p.potential, nextRating + (1 + Math.floor(Math.random() * 3)));
+                } else if (nextAge >= 31) {
+                    nextRating = Math.max(60, nextRating - (1 + Math.floor(Math.random() * 3)));
                 }
+
+                const retireChance = nextAge >= 36 ? 0.85 : nextAge >= 34 ? 0.35 : 0;
+                if (Math.random() < retireChance) {
+                    retiredNames.push(`${p.name} (${nextAge})`);
+                    const regen = makeRegen({ minPot: Math.max(80, p.potential - 3) });
+                    remaining.push(regen);
+                    spawnedRegens.push(`${regen.name} (${regen.pos}, ${regen.age}y/o, ${regen.rating} OVR)`);
+                } else {
+                    remaining.push({ ...p, age: nextAge, rating: nextRating });
+                }
+            });
+
+            state.squad = remaining;
+            saveState();
+            renderAll();
+
+            if (retiredNames.length) {
+                addLog(`Season rolled forward. Retired: ${retiredNames.join(', ')}. New regens: ${spawnedRegens.join(', ')}.`);
             } else {
-                errorEl.textContent = 'Incorrect password. Try again.';
+                addLog(`Season rolled forward to ${state.seasonYear}. Squad aged +1 year.`);
             }
         }
 
-        function lockBooster() {
-            isBoosterUnlocked = false;
-            document.getElementById('boosterErrorMsg').textContent = '';
-            syncBoosterState();
+        function rollWeightedRating() {
+            const r = Math.random();
+            if (r < 0.04) return 90; // Rare 90-rated wonderkid spawn
+            if (r < 0.14) return 85 + Math.floor(Math.random() * 4); // 85-88 rare star
+            if (r < 0.45) return 77 + Math.floor(Math.random() * 8); // 77-84 solid youth
+            return 68 + Math.floor(Math.random() * 9); // 68-76 common regen
         }
 
-        function syncBoosterState() {
-            const lockScreen = document.getElementById('boosterLockScreen');
-            const unlockedView = document.getElementById('boosterUnlockedView');
+        function makeRegen(opts = {}) {
+            const name = `${FIRST_NAMES[Math.floor(Math.random() * FIRST_NAMES.length)]} ${LAST_NAMES[Math.floor(Math.random() * LAST_NAMES.length)]}`;
+            const pos = opts.pos || POSITIONS[Math.floor(Math.random() * POSITIONS.length)];
+            let age = opts.age || (16 + Math.floor(Math.random() * 5)); // 16-20
+            let rating = opts.rating || rollWeightedRating();
 
-            if (isBoosterUnlocked) {
-                lockScreen.classList.add('hidden');
-                unlockedView.classList.remove('hidden');
-                renderSquad();
-                renderRegenPool();
-            } else {
-                unlockedView.classList.add('hidden');
-                lockScreen.classList.remove('hidden');
+            if (opts.wonderkid) {
+                age = opts.age || (Math.random() < 0.55 ? 18 : 19);
+                rating = opts.rating || (90 + (Math.random() < 0.2 ? 1 : 0));
             }
-        }
 
-        function addPlayerToSquad(player) {
-            const squad = getStoredSquad();
-            squad.unshift(player);
-            saveSquad(squad);
-            renderSquad();
-            document.getElementById('boosterStatusMsg').textContent =
-                `Added ${player.name} (${player.pos}, Age ${player.age}, ${player.rating} OVR) to your squad.`;
-        }
+            const isWonderkid = age <= 19 && rating >= 90;
+            const potential = Math.min(99, Math.max(rating, opts.minPot || rating, rating + (isWonderkid ? 4 : Math.floor(Math.random() * 5))));
+            const tier = isWonderkid ? 'Wonderkid (Rare)' : rating >= 85 ? 'Rare Star' : rating >= 77 ? 'Prospect' : 'Common Regen';
 
-        function handleAddCustomPlayer(e) {
-            e.preventDefault();
-            const name = document.getElementById('playerNameInput').value.trim();
-            const pos = document.getElementById('playerPosInput').value;
-            const age = Math.min(35, Math.max(16, parseInt(document.getElementById('playerAgeInput').value, 10) || 18));
-            const rating = Math.min(99, Math.max(60, parseInt(document.getElementById('playerRatingInput').value, 10) || 85));
-
-            if (!name) return;
-
-            addPlayerToSquad({
-                id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            return {
+                id: 'r_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                 name,
                 pos,
                 age,
                 rating,
-                potential: Math.min(99, rating + (age <= 20 ? 4 : 0))
-            });
-
-            document.getElementById('playerNameInput').value = '';
-        }
-
-        function spawnInstantWonderkidToSquad() {
-            const age = Math.random() < 0.55 ? 18 : 19;
-            const player = createRandomRegen({ forceWonderkid: true, forcedAge: age, forcedRating: 90 });
-            addPlayerToSquad(player);
-        }
-
-        function clearSquad() {
-            saveSquad([]);
-            renderSquad();
-            document.getElementById('boosterStatusMsg').textContent = 'Squad cleared.';
-        }
-
-        function pickWeightedRating() {
-            // Weighted rarity: lower ratings common, higher ratings rarer, with a dedicated 18-19y/o 90-OVR wonderkid roll
-            const roll = Math.random();
-            if (roll < 0.04) return 90; // Rare 90-rated wonderkid spawn
-            if (roll < 0.14) return 85 + Math.floor(Math.random() * 4); // 85-88 rare star
-            if (roll < 0.44) return 78 + Math.floor(Math.random() * 7); // 78-84 solid prospect
-            return 70 + Math.floor(Math.random() * 8); // 70-77 common regen
-        }
-
-        function createRandomRegen(options = {}) {
-            const first = FIRST_NAMES[Math.floor(Math.random() * FIRST_NAMES.length)];
-            const last = LAST_NAMES[Math.floor(Math.random() * LAST_NAMES.length)];
-            const pos = POSITIONS[Math.floor(Math.random() * POSITIONS.length)];
-
-            let age = options.forcedAge || (16 + Math.floor(Math.random() * 5)); // 16-20
-            let rating = options.forcedRating || pickWeightedRating();
-
-            if (options.forceWonderkid) {
-                age = options.forcedAge || (Math.random() < 0.5 ? 18 : 19);
-                rating = options.forcedRating || (90 + (Math.random() < 0.25 ? 1 : 0));
-            }
-
-            const isWonderkid = age <= 19 && rating >= 90;
-            const rarityLabel = isWonderkid
-                ? 'Wonderkid (Ultra Rare)'
-                : rating >= 85
-                    ? 'Rare Star'
-                    : rating >= 78
-                        ? 'Prospect'
-                        : 'Common Regen';
-
-            const potential = Math.min(99, Math.max(rating, rating + (isWonderkid ? 4 : Math.floor(Math.random() * 6))));
-
-            return {
-                id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-                name: `${first} ${last}`,
-                pos,
-                age,
-                rating,
                 potential,
-                rarityLabel,
-                isWonderkid
+                tier
             };
         }
 
-        function generateRegenBatch(count = 6) {
-            const batch = [];
-            for (let i = 0; i < count; i++) {
-                batch.push(createRandomRegen());
-            }
-            regenPool = batch;
+        function rollRegenPool(count = 6) {
+            regenCandidates = Array.from({ length: count }, () => makeRegen());
             renderRegenPool();
-            document.getElementById('regenStatusMsg').textContent =
-                `Generated ${count} young regens (ages 16–20) with weighted rarity.`;
         }
 
-        function forceWonderkidDrop() {
-            const drop = [
-                createRandomRegen({ forceWonderkid: true, forcedAge: 18, forcedRating: 90 }),
-                createRandomRegen({ forceWonderkid: true, forcedAge: 19, forcedRating: 90 }),
-                createRandomRegen({ forceWonderkid: true, forcedAge: 18, forcedRating: 91 }),
-                createRandomRegen()
+        function rollWonderkidShowcase() {
+            regenCandidates = [
+                makeRegen({ wonderkid: true, age: 18, rating: 90 }),
+                makeRegen({ wonderkid: true, age: 19, rating: 90 }),
+                makeRegen({ wonderkid: true, age: 18, rating: 91 }),
+                makeRegen()
             ];
-            regenPool = drop;
             renderRegenPool();
-            document.getElementById('regenStatusMsg').textContent =
-                'Rolled a young wonderkid pool featuring 90+ OVR 18–19-year-old stars!';
-        }
-
-        function signRegenById(id) {
-            const found = regenPool.find(p => p.id === id);
-            if (!found) return;
-            addPlayerToSquad({ ...found, id: Date.now() + '-' + Math.random().toString(36).slice(2, 5) });
-        }
-
-        function renderSquad() {
-            const squad = getStoredSquad();
-            const listEl = document.getElementById('squadList');
-            const countEl = document.getElementById('squadCount');
-            countEl.textContent = squad.length;
-
-            if (!squad.length) {
-                listEl.innerHTML = '<div class="player-chip-card"><span class="rarity-note">No boosted players in your squad yet. Add one above or spawn a wonderkid.</span></div>';
-                return;
-            }
-
-            listEl.innerHTML = squad.map(p => `
-                <div class="player-chip-card">
-                    <div class="player-top">
-                        <strong>${escapeHtml(p.name)}</strong>
-                        <span class="ovr-pill ${p.age <= 19 && p.rating >= 90 ? 'wonderkid' : ''}">${p.rating} OVR</span>
-                    </div>
-                    <div class="rarity-note">Pos: <strong>${escapeHtml(p.pos)}</strong> &bull; Age: <strong>${p.age}</strong> &bull; Pot: ${p.potential}</div>
-                </div>
-            `).join('');
         }
 
         function renderRegenPool() {
-            const listEl = document.getElementById('regenPoolList');
-            if (!regenPool.length) {
-                listEl.innerHTML = '<div class="player-chip-card"><span class="rarity-note">Click generate to roll young regens.</span></div>';
-                return;
-            }
-
-            listEl.innerHTML = regenPool.map(p => `
-                <div class="player-chip-card">
-                    <div class="player-top">
-                        <strong>${escapeHtml(p.name)}</strong>
-                        <span class="ovr-pill ${p.isWonderkid ? 'wonderkid' : ''}">${p.rating} OVR</span>
+            const grid = document.getElementById('regenGrid');
+            grid.innerHTML = regenCandidates.map(p => {
+                const isWk = p.age <= 19 && p.rating >= 90;
+                return `
+                    <div class="player-card">
+                        <div class="player-head">
+                            <strong>${escapeHtml(p.name)}</strong>
+                            <span class="ovr-badge ${isWk ? 'wonderkid' : ''}">${p.rating} OVR</span>
+                        </div>
+                        <div class="meta-line">Pos: <strong>${escapeHtml(p.pos)}</strong> &bull; Age: <strong>${p.age}</strong> &bull; ${escapeHtml(p.tier)}</div>
+                        <div class="action-row">
+                            <button class="btn-primary" onclick="signRegen('${p.id}')">Sign to Squad</button>
+                        </div>
                     </div>
-                    <div class="rarity-note">Pos: <strong>${escapeHtml(p.pos)}</strong> &bull; Age: <strong>${p.age}</strong> &bull; ${escapeHtml(p.rarityLabel)}</div>
-                    <button type="button" class="secondary-btn" style="margin-top: 6px; padding: 7px 12px; font-size: 0.82rem;" onclick="signRegenById('${p.id}')">Sign to Squad</button>
-                </div>
-            `).join('');
+                `;
+            }).join('');
+        }
+
+        function signRegen(id) {
+            const candidate = regenCandidates.find(p => p.id === id);
+            if (!candidate) return;
+            state.squad.unshift({ ...candidate, id: 'p_' + Date.now() });
+            saveState();
+            renderAll();
+            addLog(`Signed ${candidate.name} (${candidate.pos}, ${candidate.age}y/o, ${candidate.rating} OVR) from regen pool.`);
+        }
+
+        function unlockBooster(e) {
+            e.preventDefault();
+            const val = document.getElementById('boosterPass').value;
+            if (val === BOOSTER_KEY) {
+                boosterUnlocked = true;
+                document.getElementById('boosterPass').value = '';
+                document.getElementById('boosterErr').textContent = '';
+                syncBoosterView();
+            } else {
+                document.getElementById('boosterErr').textContent = 'Incorrect password.';
+            }
+        }
+
+        function lockBooster() {
+            boosterUnlocked = false;
+            syncBoosterView();
+        }
+
+        function syncBoosterView() {
+            document.getElementById('boosterLockCard').classList.toggle('hidden', boosterUnlocked);
+            document.getElementById('boosterUnlockedCard').classList.toggle('hidden', !boosterUnlocked);
+        }
+
+        function handleCustomPlayer(e) {
+            e.preventDefault();
+            const name = document.getElementById('cpName').value.trim();
+            const pos = document.getElementById('cpPos').value;
+            const age = Math.min(36, Math.max(16, parseInt(document.getElementById('cpAge').value, 10) || 18));
+            const rating = Math.min(99, Math.max(60, parseInt(document.getElementById('cpRating').value, 10) || 85));
+            if (!name) return;
+
+            const player = {
+                id: 'cp_' + Date.now(),
+                name,
+                pos,
+                age,
+                rating,
+                potential: Math.min(99, Math.max(rating, rating + (age <= 20 ? 4 : 0)))
+            };
+
+            state.squad.unshift(player);
+            saveState();
+            renderAll();
+            document.getElementById('cpName').value = '';
+            document.getElementById('boosterOk').textContent = `Added ${name} (${pos}, Age ${age}, ${rating} OVR) to squad.`;
+            addLog(`Booster added ${name} (${pos}, Age ${age}, ${rating} OVR).`);
+        }
+
+        function quickSpawnWonderkid() {
+            const wk = makeRegen({ wonderkid: true, age: 18, rating: 90 });
+            state.squad.unshift({ ...wk, id: 'wk_' + Date.now() });
+            saveState();
+            renderAll();
+            document.getElementById('boosterOk').textContent = `Spawned ${wk.name} (${wk.pos}, Age ${wk.age}, ${wk.rating} OVR) into squad.`;
+            addLog(`Booster spawned wonderkid ${wk.name} (${wk.pos}, Age ${wk.age}, ${wk.rating} OVR).`);
+        }
+
+        function renderLogs() {
+            const html = state.logs.map(line => `<div class="log-entry">${escapeHtml(line)}</div>`).join('');
+            document.getElementById('activityLog').innerHTML = html;
+            document.getElementById('matchSummaryLog').innerHTML = html;
+        }
+
+        function resetSimulator() {
+            state = defaultState();
+            saveState();
+            renderAll();
+        }
+
+        function renderAll() {
+            renderHeader();
+            renderSquad();
+            renderLogs();
         }
 
         function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
+            const d = document.createElement('div');
+            d.textContent = str;
+            return d.innerHTML;
         }
 
-        // Initial render on load
-        renderGames('All');
+        renderAll();
     </script>
 </body>
 </html>
