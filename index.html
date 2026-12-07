@@ -141,6 +141,35 @@
       font-size: 0.85rem;
       outline: none;
     }
+    .line-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .line-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #e9d5ff;
+    }
+    .line-val {
+      color: var(--accent-2);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .line-hint {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid rgba(168, 85, 247, 0.14); }
     th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.4px; }
@@ -297,21 +326,85 @@
     </div>
   </section>
 
-  <!-- SQUAD -->
+  <!-- SQUAD & TACTICS -->
   <section id="tab-squad" class="hidden">
     <div class="card">
       <h2>
         <span>Zavx United First Team (Top 11 Auto-Selected by OVR)</span>
+        <span style="font-size:0.78rem;color:var(--accent-2)" id="tactic-summary-label"></span>
+      </h2>
+
+      <div class="grid-3" style="margin-bottom:14px;">
         <div>
-          <label style="font-size:0.8rem;color:var(--muted);margin-right:6px;">Tactic:</label>
-          <select id="tactic-select" onchange="changeTactic(this.value)">
-            <option value="Gegenpress">Gegenpress (+Attack, High Tempo)</option>
-            <option value="Balanced">Balanced (All-Round)</option>
-            <option value="Counter-Attack">Counter-Attack (Giant Killer)</option>
-            <option value="Low Block">Low Block (+Defense, Clean Sheets)</option>
+          <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Pressing &amp; Build-Up Style</label>
+          <select id="tactic-style" style="width:100%" onchange="updateTacticSettings()">
+            <option value="High Press">High Press — Press aggressively near opponent's goal</option>
+            <option value="Gegenpressing / Counter-Press">Gegenpressing / Counter-Press — Immediate press after losing ball</option>
+            <option value="Kick and Rush">Kick and Rush — Long ball into space with pace &amp; strength</option>
+            <option value="Counter-Attack">Counter-Attack — Fast, direct play behind deep defense</option>
+            <option value="Possession Play">Possession Play — Short, patient passing &amp; movement</option>
+            <option value="Tiki-Taka">Tiki-Taka — Short passes, constant movement &amp; quick combos</option>
           </select>
         </div>
-      </h2>
+
+        <div>
+          <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Attacking Pattern</label>
+          <select id="tactic-attack" style="width:100%" onchange="updateTacticSettings()">
+            <option value="Attacking Width">Attacking Width — Stretch opposition with wide play</option>
+            <option value="Half-Spaces">Half-Spaces — Exploit central-to-wide pockets</option>
+            <option value="Overloads">Overloads — Numerical superiority in key zones</option>
+            <option value="Getting in Behind">Getting in Behind — Attack space behind last defender</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Defensive Block</label>
+          <select id="tactic-block" style="width:100%" onchange="updateTacticSettings()">
+            <option value="Low Block">Low Block — Deep, compact shape to absorb &amp; counter</option>
+            <option value="Mid-Block">Mid-Block — Compact middle third balancing press &amp; cover</option>
+            <option value="High Block">High Block — Press high with compact line near box</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Defensive Organization</label>
+          <select id="tactic-def" style="width:100%" onchange="updateTacticSettings()">
+            <option value="Offside Trap">Offside Trap — Step up together to catch runners</option>
+            <option value="Zonal Marking">Zonal Marking — Defend space &amp; lanes by zone</option>
+            <option value="Compactness">Compactness — Tight shape to deny central space</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="line-box">
+          <div class="line-head">
+            <span>Attacking Line</span>
+            <span class="line-val" id="val-attack-line">65 / 100</span>
+          </div>
+          <input type="range" id="line-attack" min="0" max="100" value="65" oninput="updateTacticSettings()" />
+          <div class="line-hint" id="desc-attack-line">High forward push into final third</div>
+        </div>
+
+        <div class="line-box">
+          <div class="line-head">
+            <span>Play / Pressing Line</span>
+            <span class="line-val" id="val-play-line">60 / 100</span>
+          </div>
+          <input type="range" id="line-play" min="0" max="100" value="60" oninput="updateTacticSettings()" />
+          <div class="line-hint" id="desc-play-line">Front-foot engagement above halfway line</div>
+        </div>
+
+        <div class="line-box">
+          <div class="line-head">
+            <span>Defensive Line</span>
+            <span class="line-val" id="val-def-line">50 / 100</span>
+          </div>
+          <input type="range" id="line-def" min="0" max="100" value="50" oninput="updateTacticSettings()" />
+          <div class="line-hint" id="desc-def-line">Balanced backline height</div>
+        </div>
+      </div>
+
       <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">
         No player wages—your transfer budget goes 100% into signings. Young players grow toward potential each season while aging veterans (31+) decline and eventually retire into fresh regens.
       </p>
@@ -325,14 +418,13 @@
   <section id="tab-transfers" class="hidden">
     <div class="card">
       <h2>
-        <span>Young Regen &amp; Wonderkid Pool (Ages 16–20)</span>
+        <span>Young Regen Pool (Ages 16–20)</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-sm" onclick="refreshRegenPool(6)">Roll 6 Regens</button>
-          <button class="btn btn-gold btn-sm" onclick="rollWonderkidDrop()">Roll Wonderkids (18–19y/o, 90+ OVR)</button>
         </div>
       </h2>
       <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">
-        Regens start at varied ratings with weighted rarity—lower ratings are common, higher ratings are rarer, and 18–19-year-old 90+ OVR wonderkids can appear.
+        Public regens spawn at varied ratings (68–87 OVR). 90-rated 18-year-old wonderkids are exclusive to the password-locked Booster tab.
       </p>
       <div class="grid-3" id="regen-pool-grid"></div>
     </div>
@@ -406,7 +498,7 @@
     <div class="card" id="booster-lock-box">
       <h2>⚡ Ultimate Booster</h2>
       <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">
-        Enter the booster password to add custom players straight to Zavx United or spawn young wonderkids.
+        Enter the booster password to unlock 90-rated 18-year-old wonderkids and custom squad additions.
       </p>
       <form onsubmit="unlockBooster(event)" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
         <input type="password" id="booster-password" required placeholder="Enter password" />
@@ -417,11 +509,11 @@
 
     <div class="card hidden" id="booster-panel-box">
       <h2>
-        <span>⚡ Ultimate Booster — Add Players to Zavx United</span>
+        <span>⚡ Ultimate Booster — Exclusive 90-OVR 18y/o Wonderkids &amp; Custom Players</span>
         <button class="btn btn-secondary btn-sm" onclick="lockBooster()">Lock Booster</button>
       </h2>
       <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">
-        Create custom players with exact rating, age, and position—or roll 90-rated 18–19-year-old wonderkids straight into your squad.
+        Only unlocked booster sessions can spawn and sign 90-rated 18-year-old wonderkids or add custom players to Zavx United.
       </p>
       <form onsubmit="addCustomPlayerToZavx(event)" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
         <input type="text" id="custom-p-name" required placeholder="Player Name" />
@@ -513,6 +605,11 @@ let regenPool = [];
 
 function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function clampLine(val, fallback) {
+  const n = Number(val);
+  if (Number.isNaN(n)) return fallback;
+  return Math.min(100, Math.max(0, Math.round(n)));
+}
 
 function calcValue(ovr, pot, age) {
   const ratingBase = Math.pow(Math.max(1, ovr - 62), 2.15) * 0.14;
@@ -526,7 +623,8 @@ function genPlayer(baseOvr, pos, clubId, forceStar = false) {
   const name = `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`;
   const age = forceStar ? rand(18, 25) : rand(18, 33);
   const spread = forceStar ? rand(2, 4) : rand(-3, 3);
-  const ovr = Math.min(91, Math.max(64, baseOvr + spread));
+  const maxAllowedOvr = boosterUnlocked ? 91 : 88;
+  const ovr = Math.min(maxAllowedOvr, Math.max(64, baseOvr + spread));
   const potRoom = age <= 21 ? rand(4, 11) : age <= 25 ? rand(1, 5) : 0;
   const pot = Math.min(95, ovr + potRoom);
   return {
@@ -546,9 +644,8 @@ function genPlayer(baseOvr, pos, clubId, forceStar = false) {
 
 function rollWeightedYoungRating() {
   const r = Math.random();
-  if (r < 0.035) return 90; // Rare 90-rated wonderkid spawn
-  if (r < 0.13) return rand(85, 88);
-  if (r < 0.45) return rand(77, 84);
+  if (r < 0.12) return rand(84, 87);
+  if (r < 0.45) return rand(77, 83);
   return rand(68, 76);
 }
 
@@ -558,12 +655,14 @@ function createYoungRegen(opts = {}) {
   let age = opts.age || rand(16, 20);
   let ovr = opts.ovr || rollWeightedYoungRating();
 
-  if (opts.wonderkid) {
-    age = opts.age || pick([18, 19]);
-    ovr = opts.ovr || (Math.random() < 0.25 ? 91 : 90);
+  if (opts.wonderkid && boosterUnlocked) {
+    age = 18;
+    ovr = 90;
+  } else if (ovr >= 90 && !boosterUnlocked) {
+    ovr = 87;
   }
 
-  const isWonderkid = age <= 19 && ovr >= 90;
+  const isWonderkid = boosterUnlocked && age === 18 && ovr >= 90;
   const pot = Math.min(96, Math.max(ovr, opts.minPot || ovr, ovr + (isWonderkid ? rand(3, 5) : rand(2, 7))));
   return {
     id: "r_" + Math.random().toString(36).slice(2, 9),
@@ -573,7 +672,7 @@ function createYoungRegen(opts = {}) {
     ovr,
     pot,
     clubId: "REGEN",
-    foreignClub: isWonderkid ? "Wonderkid Academy" : "Youth Academy",
+    foreignClub: isWonderkid ? "Booster Wonderkid" : "Youth Academy",
     goals: 0,
     assists: 0,
     apps: 0,
@@ -586,7 +685,7 @@ function generateClubSquad(club) {
   const positions = ["GK","GK","DEF","DEF","DEF","DEF","DEF","MID","MID","MID","MID","MID","FWD","FWD","FWD","FWD"];
   const squad = positions.map((pos, idx) => genPlayer(club.base, pos, club.id, idx === 12 && club.base >= 84));
   if (club.base >= 85) {
-    squad[12].ovr = rand(88, 90);
+    squad[12].ovr = rand(86, 88);
     squad[12].pot = Math.max(squad[12].pot, squad[12].ovr + 1);
     squad[12].value = calcValue(squad[12].ovr, squad[12].pot, squad[12].age);
   }
@@ -644,7 +743,7 @@ function initNewCareer() {
 
   for (let i = 0; i < 28; i++) {
     const pos = pick(["GK","DEF","MID","FWD","FWD"]);
-    const p = genPlayer(rand(79, 88), pos, "FOREIGN", true);
+    const p = genPlayer(rand(79, 86), pos, "FOREIGN", true);
     p.foreignClub = pick(EURO_GIANTS).name;
     players.push(p);
   }
@@ -656,7 +755,15 @@ function initNewCareer() {
     yearLabel: "2026/27",
     week: 1,
     budget: 65.0,
-    tactic: "Gegenpress",
+    tacticConfig: {
+      style: "Gegenpressing / Counter-Press",
+      attack: "Half-Spaces",
+      block: "Mid-Block",
+      def: "Compactness",
+      attackLine: 65,
+      playLine: 60,
+      defLine: 50
+    },
     clubs,
     players,
     plFixtures: buildRoundRobin(PL_CLUB_DEFS.map(c => c.id)),
@@ -747,17 +854,155 @@ function poissonGoals(lambda) {
   return k - 1;
 }
 
+function getTacticConfig() {
+  if (!state.tacticConfig) {
+    state.tacticConfig = {
+      style: "Gegenpressing / Counter-Press",
+      attack: "Half-Spaces",
+      block: "Mid-Block",
+      def: "Compactness",
+      attackLine: 65,
+      playLine: 60,
+      defLine: 50
+    };
+  }
+  state.tacticConfig.attackLine = clampLine(state.tacticConfig.attackLine, 65);
+  state.tacticConfig.playLine = clampLine(state.tacticConfig.playLine, 60);
+  state.tacticConfig.defLine = clampLine(state.tacticConfig.defLine, 50);
+  return state.tacticConfig;
+}
+
+function getTacticLabel() {
+  const tc = getTacticConfig();
+  return `${tc.style} • ${tc.attack} • ${tc.block} (${tc.def}) | Lines: A${tc.attackLine}/P${tc.playLine}/D${tc.defLine}`;
+}
+
+function describeLine(val, type) {
+  if (type === "attack") {
+    if (val >= 75) return "Very high forward line crowding opponent box";
+    if (val >= 40) return "Balanced attacking push into final third";
+    return "Deep forward line looking to break quickly";
+  }
+  if (type === "play") {
+    if (val >= 75) return "Aggressive high engagement & counter-press line";
+    if (val >= 40) return "Midfield-focused play and pressing line";
+    return "Cautious, deep ball-retention / containment line";
+  }
+  if (val >= 75) return "High backline squeezing pitch (riskier behind)";
+  if (val >= 40) return "Standard mid-height defensive line";
+  return "Deep backline protecting penalty area";
+}
+
 function simulateSingleMatch(homeId, awayId, neutral = false) {
   let homeOvr = typeof homeId === "number" ? homeId : getTeamRating(homeId);
   let awayOvr = typeof awayId === "number" ? awayId : getTeamRating(awayId);
+  const isUserHome = homeId === "zvx";
+  const isUserAway = awayId === "zvx";
+  const tc = getTacticConfig();
 
-  if (homeId === "zvx") {
-    if (state.tactic === "Gegenpress") homeOvr += 1.2;
-    if (state.tactic === "Counter-Attack" && awayOvr > homeOvr) homeOvr += 2.2;
+  let userAtkMult = 1.0;
+  let userDefMult = 1.0;
+
+  if (isUserHome || isUserAway) {
+    const oppOvr = isUserHome ? awayOvr : homeOvr;
+    const ownOvr = isUserHome ? homeOvr : awayOvr;
+    const isUnderdog = oppOvr > ownOvr;
+
+    switch (tc.style) {
+      case "High Press":
+        ownOvrAdd(1.1);
+        userAtkMult *= 1.13;
+        userDefMult *= 1.11;
+        break;
+      case "Gegenpressing / Counter-Press":
+        ownOvrAdd(1.3);
+        userAtkMult *= 1.15;
+        userDefMult *= 1.07;
+        break;
+      case "Kick and Rush":
+        ownOvrAdd(isUnderdog ? 1.5 : 0.4);
+        userAtkMult *= 1.11;
+        userDefMult *= 1.05;
+        break;
+      case "Counter-Attack":
+        ownOvrAdd(isUnderdog ? 2.4 : 0.5);
+        userAtkMult *= isUnderdog ? 1.14 : 1.02;
+        userDefMult *= 0.94;
+        break;
+      case "Possession Play":
+        ownOvrAdd(0.9);
+        userAtkMult *= 1.07;
+        userDefMult *= 0.92;
+        break;
+      case "Tiki-Taka":
+        ownOvrAdd(1.0);
+        userAtkMult *= 1.12;
+        userDefMult *= 0.97;
+        break;
+    }
+
+    switch (tc.attack) {
+      case "Attacking Width":
+        userAtkMult *= 1.06;
+        break;
+      case "Half-Spaces":
+        userAtkMult *= 1.09;
+        break;
+      case "Overloads":
+        userAtkMult *= 1.08;
+        userDefMult *= 1.03;
+        break;
+      case "Getting in Behind":
+        userAtkMult *= 1.10;
+        userDefMult *= 1.04;
+        break;
+    }
+
+    switch (tc.block) {
+      case "Low Block":
+        ownOvrAdd(isUnderdog ? 1.2 : 0.2);
+        userAtkMult *= 0.84;
+        userDefMult *= 0.78;
+        break;
+      case "Mid-Block":
+        ownOvrAdd(0.5);
+        userAtkMult *= 0.97;
+        userDefMult *= 0.91;
+        break;
+      case "High Block":
+        ownOvrAdd(0.8);
+        userAtkMult *= 1.06;
+        userDefMult *= 1.06;
+        break;
+    }
+
+    switch (tc.def) {
+      case "Offside Trap":
+        userDefMult *= 0.90;
+        if (Math.random() < 0.14) userDefMult *= 1.22;
+        break;
+      case "Zonal Marking":
+        userDefMult *= 0.95;
+        break;
+      case "Compactness":
+        ownOvrAdd(0.6);
+        userDefMult *= 0.88;
+        break;
+    }
+
+    // 0-100 lines adjustment
+    const atkDelta = (tc.attackLine - 50) / 50;
+    const playDelta = (tc.playLine - 50) / 50;
+    const defDelta = (tc.defLine - 50) / 50;
+
+    userAtkMult *= (1 + atkDelta * 0.14 + playDelta * 0.06);
+    userDefMult *= (1 + atkDelta * 0.07 + playDelta * 0.08 + defDelta * 0.12);
+    ownOvrAdd(playDelta * 0.9 - Math.max(0, defDelta) * 0.4);
   }
-  if (awayId === "zvx") {
-    if (state.tactic === "Counter-Attack" && homeOvr > awayOvr) awayOvr += 2.5;
-    if (state.tactic === "Low Block") awayOvr += 1.4;
+
+  function ownOvrAdd(val) {
+    if (isUserHome) homeOvr += val;
+    if (isUserAway) awayOvr += val;
   }
 
   const homeAdv = neutral ? 0 : 2.1;
@@ -766,10 +1011,13 @@ function simulateSingleMatch(homeId, awayId, neutral = false) {
   let homeLambda = 1.38 + diff * 0.095 + (Math.random() - 0.5) * 0.45;
   let awayLambda = 1.15 - diff * 0.085 + (Math.random() - 0.5) * 0.45;
 
-  if (homeId === "zvx" && state.tactic === "Low Block") { homeLambda *= 0.82; awayLambda *= 0.78; }
-  if (awayId === "zvx" && state.tactic === "Low Block") { homeLambda *= 0.78; awayLambda *= 0.82; }
-  if (homeId === "zvx" && state.tactic === "Gegenpress") { homeLambda *= 1.14; awayLambda *= 1.08; }
-  if (awayId === "zvx" && state.tactic === "Gegenpress") { homeLambda *= 1.08; awayLambda *= 1.14; }
+  if (isUserHome) {
+    homeLambda *= userAtkMult;
+    awayLambda *= userDefMult;
+  } else if (isUserAway) {
+    awayLambda *= userAtkMult;
+    homeLambda *= userDefMult;
+  }
 
   const hg = poissonGoals(homeLambda);
   const ag = poissonGoals(awayLambda);
@@ -815,7 +1063,7 @@ function getSortedTable(tableObj) {
 
 function simulateUefaRound(weekNum, newResults) {
   const u = state.uefa;
-  const oppOvr = rand(79, 89);
+  const oppOvr = rand(79, 88);
   const oppName = pick(EURO_GIANTS).name;
   const { hg, ag } = simulateSingleMatch("zvx", oppOvr, false);
   const won = hg > ag;
@@ -1006,7 +1254,6 @@ function advanceSeason() {
   nextPlIds.forEach(id => { state.clubs[id].league = "PL"; });
   nextChIds.forEach(id => { state.clubs[id].league = "CH"; });
 
-  // Age players, handle retirements (34+), and spawn young regens
   const nextPlayers = [];
   let retiredCount = 0;
   let regenCount = 0;
@@ -1015,7 +1262,7 @@ function advanceSeason() {
     if (p.clubId === "FOREIGN") {
       p.age += 1;
       if (p.age > 35) {
-        const freshStar = genPlayer(rand(80, 88), p.pos, "FOREIGN", true);
+        const freshStar = genPlayer(rand(80, 86), p.pos, "FOREIGN", true);
         freshStar.foreignClub = pick(EURO_GIANTS).name;
         nextPlayers.push(freshStar);
       } else {
@@ -1049,7 +1296,6 @@ function advanceSeason() {
   state.players = nextPlayers;
   regenPool = Array.from({ length: 6 }, () => createYoungRegen());
 
-  // Determine European qualification for Zavx United if in PL
   let uefaComp = null;
   if (state.clubs["zvx"].league === "PL") {
     const pos = nextPlIds.indexOf("zvx") + 1;
@@ -1087,6 +1333,9 @@ function buyPlayer(playerId) {
   if (!isWindowOpen()) return alert("Transfer window is currently closed!");
   const p = state.players.find(item => item.id === playerId);
   if (!p || p.clubId === "zvx") return;
+  if (p.ovr >= 90 && p.age === 18 && !boosterUnlocked) {
+    return alert("90-rated 18y/o wonderkids require the Zizou1 booster password!");
+  }
   if (state.budget < p.value) return alert("Not enough transfer budget!");
 
   state.budget = Math.round((state.budget - p.value) * 10) / 10;
@@ -1118,22 +1367,14 @@ function refreshRegenPool(count = 6) {
   renderRegenPool();
 }
 
-function rollWonderkidDrop() {
-  regenPool = [
-    createYoungRegen({ wonderkid: true, age: 18, ovr: 90 }),
-    createYoungRegen({ wonderkid: true, age: 19, ovr: 90 }),
-    createYoungRegen({ wonderkid: true, age: 18, ovr: 91 }),
-    createYoungRegen(),
-    createYoungRegen(),
-    createYoungRegen()
-  ];
-  renderRegenPool();
-}
-
 function signRegen(regenId) {
   const idx = regenPool.findIndex(r => r.id === regenId);
   if (idx === -1) return;
   const r = regenPool[idx];
+  if (r.ovr >= 90 && !boosterUnlocked) {
+    alert("90-rated 18y/o wonderkids require the Zizou1 booster password!");
+    return;
+  }
   const signed = { ...r, id: "p_" + Math.random().toString(36).slice(2, 9), clubId: "zvx", foreignClub: undefined };
   state.players.unshift(signed);
   regenPool.splice(idx, 1, createYoungRegen());
@@ -1167,6 +1408,10 @@ function syncBoosterUi() {
 
 function addCustomPlayerToZavx(e) {
   e.preventDefault();
+  if (!boosterUnlocked) {
+    alert("Unlock the booster with Zizou1 first!");
+    return;
+  }
   const name = document.getElementById("custom-p-name").value.trim();
   const pos = document.getElementById("custom-p-pos").value;
   const age = Math.min(36, Math.max(16, parseInt(document.getElementById("custom-p-age").value, 10) || 18));
@@ -1196,6 +1441,10 @@ function addCustomPlayerToZavx(e) {
 }
 
 function spawnWonderkidToZavx() {
+  if (!boosterUnlocked) {
+    alert("Unlock the booster with Zizou1 first!");
+    return;
+  }
   const wk = createYoungRegen({ wonderkid: true, age: 18, ovr: 90 });
   wk.clubId = "zvx";
   wk.foreignClub = undefined;
@@ -1206,9 +1455,18 @@ function spawnWonderkidToZavx() {
   renderAll();
 }
 
-function changeTactic(val) {
-  state.tactic = val;
+function updateTacticSettings() {
+  state.tacticConfig = {
+    style: document.getElementById("tactic-style").value,
+    attack: document.getElementById("tactic-attack").value,
+    block: document.getElementById("tactic-block").value,
+    def: document.getElementById("tactic-def").value,
+    attackLine: clampLine(document.getElementById("line-attack").value, 65),
+    playLine: clampLine(document.getElementById("line-play").value, 60),
+    defLine: clampLine(document.getElementById("line-def").value, 50)
+  };
   saveState();
+  renderAll();
 }
 
 function switchTab(tabName, btnEl) {
@@ -1240,6 +1498,7 @@ function renderAll() {
   const maxWeeks = userLeague === "PL" ? 38 : 46;
   const seasonOver = state.week > maxWeeks;
   const ovr = getTeamRating("zvx");
+  const tc = getTacticConfig();
 
   document.getElementById("header-sub").textContent =
     `Season ${state.yearLabel} • ${userLeague === "PL" ? "Premier League" : "EFL Championship"} • ${seasonOver ? "Season Complete" : "Matchweek " + state.week}`;
@@ -1247,7 +1506,21 @@ function renderAll() {
   document.getElementById("stat-budget").textContent = `£${state.budget.toFixed(1)}M`;
   document.getElementById("stat-window").textContent = isWindowOpen() ? "OPEN" : "CLOSED";
   document.getElementById("stat-euro").textContent = state.uefa.comp || "None";
-  document.getElementById("tactic-select").value = state.tactic;
+
+  document.getElementById("tactic-style").value = tc.style;
+  document.getElementById("tactic-attack").value = tc.attack;
+  document.getElementById("tactic-block").value = tc.block;
+  document.getElementById("tactic-def").value = tc.def;
+  document.getElementById("line-attack").value = tc.attackLine;
+  document.getElementById("line-play").value = tc.playLine;
+  document.getElementById("line-def").value = tc.defLine;
+  document.getElementById("val-attack-line").textContent = `${tc.attackLine} / 100`;
+  document.getElementById("val-play-line").textContent = `${tc.playLine} / 100`;
+  document.getElementById("val-def-line").textContent = `${tc.defLine} / 100`;
+  document.getElementById("desc-attack-line").textContent = describeLine(tc.attackLine, "attack");
+  document.getElementById("desc-play-line").textContent = describeLine(tc.playLine, "play");
+  document.getElementById("desc-def-line").textContent = describeLine(tc.defLine, "def");
+  document.getElementById("tactic-summary-label").textContent = getTacticLabel();
 
   const box = document.getElementById("next-fixture-box");
   if (seasonOver) {
@@ -1257,7 +1530,7 @@ function renderAll() {
     const fix = roundMatches.find(m => m.home === "zvx" || m.away === "zvx");
     const hClub = state.clubs[fix.home];
     const aClub = state.clubs[fix.away];
-    box.innerHTML = `<div style="color:var(--muted);font-size:0.8rem;">MATCHWEEK ${state.week} OF ${maxWeeks}</div><div class="fixture-teams">${hClub.name} (${getTeamRating(hClub.id)} OVR) vs ${aClub.name} (${getTeamRating(aClub.id)} OVR)</div><div style="font-size:0.8rem;color:var(--accent-2)">Tactic: ${state.tactic}</div>`;
+    box.innerHTML = `<div style="color:var(--muted);font-size:0.8rem;">MATCHWEEK ${state.week} OF ${maxWeeks}</div><div class="fixture-teams">${hClub.name} (${getTeamRating(hClub.id)} OVR) vs ${aClub.name} (${getTeamRating(aClub.id)} OVR)</div><div style="font-size:0.8rem;color:var(--accent-2)">Tactic: ${getTacticLabel()}</div>`;
   }
 
   document.getElementById("btn-sim-week").disabled = seasonOver;
@@ -1271,7 +1544,7 @@ function renderAll() {
 
   document.getElementById("news-feed").innerHTML = state.newsLog.map(n => `<div class="feed-item">${n}</div>`).join("");
 
-const activeTable = getSortedTable(userLeague === "PL" ? state.plTable : state.chTable);
+  const activeTable = getSortedTable(userLeague === "PL" ? state.plTable : state.chTable);
   document.getElementById("mini-table").innerHTML = `
     <thead><tr><th>#</th><th>Club</th><th>P</th><th>GD</th><th>Pts</th></tr></thead>
     <tbody>
@@ -1324,7 +1597,7 @@ function renderRegenPool() {
     regenPool = Array.from({ length: 6 }, () => createYoungRegen());
   }
   grid.innerHTML = regenPool.map(r => {
-    const isWk = r.age <= 19 && r.ovr >= 90;
+    const isWk = boosterUnlocked && r.age === 18 && r.ovr >= 90;
     return `
       <div class="regen-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
