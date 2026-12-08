@@ -96,7 +96,7 @@
       border-color: var(--amber);
     }
     main {
-      max-width: 1180px;
+      max-width: 1240px;
       width: 100%;
       margin: 0 auto;
       padding: 20px;
@@ -148,6 +148,10 @@
       border-radius: 12px;
       padding: 12px;
     }
+    .line-box.risk-high {
+      border-color: rgba(248, 113, 113, 0.65);
+      background: rgba(69, 10, 24, 0.45);
+    }
     .line-head {
       display: flex;
       justify-content: space-between;
@@ -161,6 +165,7 @@
       color: var(--accent-2);
       font-variant-numeric: tabular-nums;
     }
+    .line-val.danger { color: var(--red); }
     input[type="range"] {
       width: 100%;
       accent-color: var(--accent);
@@ -171,9 +176,32 @@
       color: var(--muted);
       margin-top: 4px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid rgba(168, 85, 247, 0.14); }
-    th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-mini {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ddd6fe;
+      background: rgba(88, 28, 135, 0.35);
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-right: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .rel-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .rel-derby { background: rgba(248, 113, 113, 0.22); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.45); }
+    .rel-rival { background: rgba(251, 191, 36, 0.22); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); }
+    .rel-abroad { background: rgba(232, 121, 249, 0.22); color: #f5d0fe; border: 1px solid rgba(232, 121, 249, 0.45); }
+    .rel-neutral { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 8px 7px; text-align: left; border-bottom: 1px solid rgba(168, 85, 247, 0.14); }
+    th { color: var(--muted); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.4px; }
     tr.zavx-row { background: rgba(168, 85, 247, 0.18); font-weight: 700; }
     .pos-badge {
       display: inline-block;
@@ -258,6 +286,137 @@
     .status-ok { color: var(--green); font-size: 0.84rem; margin-top: 8px; }
     .status-err { color: var(--red); font-size: 0.84rem; margin-top: 8px; }
     .hidden { display: none; }
+
+    /* PLAYABLE PITCH OVERLAY */
+    #match-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 2, 12, 0.96);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    #match-overlay.hidden { display: none; }
+    .match-shell {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .match-top-hud {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .score-banner {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .score-banner span.clock {
+      color: var(--amber);
+      margin-left: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .pitch-wrap {
+      position: relative;
+      width: 100%;
+      background: #0d3b1e;
+      border: 2px solid rgba(192, 132, 252, 0.45);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    canvas#pitch-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .power-meter {
+      width: 140px;
+      height: 10px;
+      background: rgba(255,255,255,0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .power-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #fbbf24, #ef4444);
+      transition: width 0.04s linear;
+    }
+    .controls-strip {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .keycap {
+      display: inline-block;
+      background: rgba(168, 85, 247, 0.24);
+      border: 1px solid rgba(216, 180, 254, 0.35);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.74rem;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 1, 10, 0.85);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.hidden { display: none; }
+    .modal-card {
+      width: 100%;
+      max-width: 780px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .bind-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .bind-row {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
   </style>
 </head>
 <body>
@@ -286,6 +445,7 @@
     <div class="pill">Budget: <span id="stat-budget">£65.0M</span></div>
     <div class="pill">Window: <span id="stat-window">OPEN</span></div>
     <div class="pill">Europe: <span id="stat-euro">None</span></div>
+    <button class="btn btn-secondary btn-sm" onclick="openKeybindModal()">Keybinds</button>
     <button class="btn btn-danger btn-sm" onclick="resetCareer()">New Career</button>
   </div>
 </header>
@@ -295,6 +455,7 @@
   <button onclick="switchTab('squad', this)">Squad &amp; Tactics</button>
   <button onclick="switchTab('transfers', this)">Transfers</button>
   <button onclick="switchTab('academy', this)">Youth Academy</button>
+  <button onclick="switchTab('relationships', this)">Rivalries &amp; Relations</button>
   <button onclick="switchTab('tables', this)">League Tables</button>
   <button onclick="switchTab('uefa', this)">UEFA Competitions</button>
   <button onclick="switchTab('history', this)">Club History</button>
@@ -310,6 +471,7 @@
           <h2>Next Fixture <span id="dash-comp-tag" style="font-size:0.78rem;color:var(--accent-2)">Premier League</span></h2>
           <div class="fixture-hero" id="next-fixture-box"></div>
           <div class="sim-bar">
+            <button class="btn btn-green" id="btn-play-match" onclick="startPlayableMatch()">▶ Play Match</button>
             <button class="btn" id="btn-sim-week" onclick="simulateWeek()">Sim Matchweek</button>
             <button class="btn btn-secondary" id="btn-sim-5" onclick="simulateMulti(5)">Sim 5 Weeks</button>
             <button class="btn btn-secondary" id="btn-sim-season" onclick="simulateRestOfSeason()">Sim to Season End</button>
@@ -351,46 +513,46 @@
         <div>
           <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Pressing &amp; Build-Up Style</label>
           <select id="tactic-style" style="width:100%" onchange="updateTacticSettings()">
-            <option value="High Press">High Press — Press aggressively near opponent's goal</option>
+            <option value="High Press">High Press — Aggressive press high up (high stamina &amp; space risk)</option>
             <option value="Gegenpressing / Counter-Press">Gegenpressing / Counter-Press — Immediate press after losing ball</option>
-            <option value="Kick and Rush">Kick and Rush — Long ball into space with pace &amp; strength</option>
-            <option value="Counter-Attack">Counter-Attack — Fast, direct play behind deep defense</option>
-            <option value="Possession Play">Possession Play — Short, patient passing &amp; movement</option>
-            <option value="Tiki-Taka">Tiki-Taka — Short passes, constant movement &amp; quick combos</option>
+            <option value="Kick and Rush">Kick and Rush — Long balls into space with pace &amp; physicality</option>
+            <option value="Counter-Attack">Counter-Attack — Fast direct breaks; weak in prolonged possession</option>
+            <option value="Possession Play">Possession Play — Short patient build-up; vulnerable to fast counters</option>
+            <option value="Tiki-Taka">Tiki-Taka — Quick short combinations; physically demanding</option>
           </select>
         </div>
 
         <div>
           <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Attacking Pattern</label>
           <select id="tactic-attack" style="width:100%" onchange="updateTacticSettings()">
-            <option value="Attacking Width">Attacking Width — Stretch opposition with wide play</option>
-            <option value="Half-Spaces">Half-Spaces — Exploit central-to-wide pockets</option>
-            <option value="Overloads">Overloads — Numerical superiority in key zones</option>
-            <option value="Getting in Behind">Getting in Behind — Attack space behind last defender</option>
+            <option value="Attacking Width">Attacking Width — Stretch flanks; fewer central numbers</option>
+            <option value="Half-Spaces">Half-Spaces — Attack central-wide pockets; compact flanks</option>
+            <option value="Overloads">Overloads — Pack zone for superiority; leaves opposite side open</option>
+            <option value="Getting in Behind">Getting in Behind — Runs past last line; risky if off-target</option>
           </select>
         </div>
 
         <div>
           <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Defensive Block</label>
           <select id="tactic-block" style="width:100%" onchange="updateTacticSettings()">
-            <option value="Low Block">Low Block — Deep, compact shape to absorb &amp; counter</option>
-            <option value="Mid-Block">Mid-Block — Compact middle third balancing press &amp; cover</option>
-            <option value="High Block">High Block — Press high with compact line near box</option>
+            <option value="Low Block">Low Block — Deep &amp; compact; invites shots &amp; crosses</option>
+            <option value="Mid-Block">Mid-Block — Balanced middle-third shape &amp; cover</option>
+            <option value="High Block">High Block — High line near box; huge space behind if beaten</option>
           </select>
         </div>
 
         <div>
           <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Defensive Organization</label>
           <select id="tactic-def" style="width:100%" onchange="updateTacticSettings()">
-            <option value="Offside Trap">Offside Trap — Step up together to catch runners</option>
-            <option value="Zonal Marking">Zonal Marking — Defend space &amp; lanes by zone</option>
-            <option value="Compactness">Compactness — Tight shape to deny central space</option>
+            <option value="Offside Trap">Offside Trap — Catches runners off; punished if mistimed</option>
+            <option value="Zonal Marking">Zonal Marking — Protects zones; handoffs can slip in box</option>
+            <option value="Compactness">Compactness — Tight central block; wider flanks exposed</option>
           </select>
         </div>
       </div>
 
       <div class="grid-3" style="margin-bottom:14px;">
-        <div class="line-box">
+        <div class="line-box" id="box-attack-line">
           <div class="line-head">
             <span>Attacking Line</span>
             <span class="line-val" id="val-attack-line">65 / 100</span>
@@ -399,7 +561,7 @@
           <div class="line-hint" id="desc-attack-line">High forward push into final third</div>
         </div>
 
-        <div class="line-box">
+        <div class="line-box" id="box-play-line">
           <div class="line-head">
             <span>Play / Pressing Line</span>
             <span class="line-val" id="val-play-line">60 / 100</span>
@@ -408,7 +570,7 @@
           <div class="line-hint" id="desc-play-line">Front-foot engagement above halfway line</div>
         </div>
 
-        <div class="line-box">
+        <div class="line-box" id="box-def-line">
           <div class="line-head">
             <span>Defensive Line</span>
             <span class="line-val" id="val-def-line">50 / 100</span>
@@ -418,8 +580,10 @@
         </div>
       </div>
 
+      <div class="status-err" id="tactic-risk-warning" style="margin-bottom:10px;color:var(--amber);"></div>
+
       <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">
-        No player wages—your transfer budget goes 100% into signings &amp; youth scouting. Young players grow toward potential each season while aging veterans (31+) decline and eventually retire into fresh regens.
+        Players have generated <strong>PAC</strong> (Pace), <strong>SHO</strong> (Shooting), <strong>PAS</strong> (Passing), <strong>DRI</strong> (Dribbling), <strong>DEF</strong> (Defending), and <strong>PHY</strong> (Physical) ratings that directly affect match play and simulation.
       </p>
       <div style="overflow-x:auto">
         <table id="squad-table"></table>
@@ -447,7 +611,7 @@
           <option value="ALL">All Ratings</option>
           <option value="ELITE">World Class (85–91 OVR)</option>
           <option value="STARTER">PL Starters (78–84 OVR)</option>
-          <option value="GEM">Budget &amp; Wonderkids (70–77 OVR)</option>
+          <option value="GEM">Budget &amp; Gems (70–77 OVR)</option>
         </select>
       </div>
       <div style="overflow-x:auto">
@@ -491,6 +655,22 @@
       </p>
       <div style="overflow-x:auto">
         <table id="academy-table"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIVALRIES & RELATIONSHIPS -->
+  <section id="tab-relationships" class="hidden">
+    <div class="card">
+      <h2>
+        <span>Club Relationships — Rivalries, Derbies &amp; Abroad Hatred</span>
+        <span style="font-size:0.78rem;color:var(--muted)">Negative score = Hostility • Positive = Respect</span>
+      </h2>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">
+        Derbies, domestic rivalries, and continental ("Abroad Hatred") grudges intensify fixtures and shift relationships after every result.
+      </p>
+      <div style="overflow-x:auto">
+        <table id="relationships-table"></table>
       </div>
     </div>
   </section>
@@ -552,7 +732,7 @@
         <button class="btn btn-secondary btn-sm" onclick="lockBooster()">Lock Booster</button>
       </h2>
       <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">
-        Only unlocked booster sessions can spawn 90-rated 18-year-old wonderkids or add custom players to Zavx United.
+        Only unlocked booster sessions can spawn and sign 90-rated 18-year-old wonderkids or add custom players to Zavx United.
       </p>
       <form onsubmit="addCustomPlayerToZavx(event)" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
         <input type="text" id="custom-p-name" required placeholder="Player Name" />
@@ -571,6 +751,51 @@
     </div>
   </section>
 </main>
+
+<!-- PLAYABLE 2D MATCH OVERLAY -->
+<div id="match-overlay" class="hidden">
+  <div class="match-shell">
+    <div class="match-top-hud">
+      <div>
+        <div class="score-banner" id="hud-score">Zavx United 0 - 0 Opponent <span class="clock" id="hud-clock">00'</span></div>
+        <div style="font-size:0.76rem;color:var(--muted)" id="hud-sub">Controlled: — • Stamina: 100%</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:0.7rem;color:var(--muted);margin-bottom:2px;">Shot / Kick Power</div>
+          <div class="power-meter"><div class="power-fill" id="hud-power-bar"></div></div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="toggleMatchPause()">Pause (F)</button>
+        <button class="btn btn-secondary btn-sm" onclick="openKeybindModal()">Keybinds</button>
+        <button class="btn btn-gold btn-sm" id="btn-finish-match" onclick="finishPlayableMatch(true)">Sim Rest / Full Time</button>
+      </div>
+    </div>
+
+    <div class="pitch-wrap">
+      <canvas id="pitch-canvas" width="960" height="540"></canvas>
+    </div>
+
+    <div class="controls-strip" id="live-controls-bar"></div>
+  </div>
+</div>
+
+<!-- KEYBIND CUSTOMIZATION MODAL -->
+<div id="keybind-modal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <h2>
+      <span>Customizable Controls (Tiered Accessibility)</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-secondary btn-sm" onclick="resetKeybinds()">Reset Defaults</button>
+        <button class="btn btn-danger btn-sm" onclick="closeKeybindModal()">Close</button>
+      </div>
+    </h2>
+    <p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">
+      Click any key button and press a new key to rebind. Tier 1 defaults use fast-reach keys (<code>Q, E, I, O, P, K, L, 1, 2</code>), Tier 2 uses <code>Z, X, N, M</code>, and Tier 3 uses <code>T, G, B, Y, H, F, V</code>.
+    </p>
+    <div id="keybind-status" class="status-ok" style="margin-bottom:8px;"></div>
+    <div class="bind-grid" id="keybind-list"></div>
+  </div>
+</div>
 
 <script>
 const FIRST_NAMES = ["Jude","Marcus","Bukayo","Cole","Declan","Phil","Kylian","Erling","Lamine","Pedri","Gavi","Bruno","Kevin","William","Virgil","Trent","Alisson","Rodri","Bernardo","Ruben","Gabriel","Martin","Kai","Alexander","Anthony","Jarrod","Ollie","Morgan","Eberechi","Dominic","Levi","Malo","Reece","Enzo","Moises","Nicolas","Micky","Destiny","Pedro","Dejan","James","Kobbie","Alejandro","Rasmus","Leny","Matthijs","Lisandro","Andre","Diogo","Luke","Mason","Harvey","Curtis","Darwin","Luis","Cody","Alexis","Ryan","Ibrahima","Joe","Conor","Adam","Callum","Lewis","Tino","Sandro","Sven","Nick","Dan","Fabian","Kieran","Miguel","Jacob","Emiliano","Pau","Ezri","Lucas","John","Youri","Amadou","Leon","Jhon","Matheus","Joao","Nelson","Rayan","Mario","Craig","Tommy","Liam","Noah","Leo","Mateo","Hugo","Arthur","Theo","Sacha","Khephren","Warren","Bradley","Desire","Lenny","Fermin","Marc","Ferran","Dani","Unai","Mikel","Nico","Alex","Oihan","Yeremy","Takefusa","Braim","Arda","Kenan","Hakan","Nicolo","Alessandro","Federico","Lautaro","Rafael","Mike","Tijjani","Christian","Weston","Timothy","Giovanni","Florian","Jamal","Joshua","Leroy","Serge","Jonathan","Antonio","David","Rodrygo","Vinicius","Endrick","Eduardo","Aurelien","Fede","Brahim","Fran","Jules","Ronald","Inigo"];
@@ -648,18 +873,109 @@ const EURO_GIANTS = [
   { name: "Galatasaray", ovr: 80 }, { name: "Real Betis", ovr: 79 }, { name: "LOSC Lille", ovr: 80 }
 ];
 
+const DEFAULT_KEYBINDS = {
+  // Tier 1: Most Accessible & Essential
+  sprint: "KeyQ",
+  switchOrRun: "KeyE",
+  crossOrSlide: "KeyI",
+  shoot: "KeyO",
+  skillMove: "KeyP",
+  throughOrClear: "KeyK",
+  passOrTackle: "KeyL",
+  mentalityDown: "Digit1",
+  mentalityUp: "Digit2",
+
+  // Tier 2: Medium / Situational (Z, X, N, M)
+  shieldOrJockey: "KeyZ",
+  secondPressOrOneTwo: "KeyX",
+  gkRush: "KeyN",
+  finesseModifier: "KeyM",
+
+  // Tier 3: Live Tactics & Match Management (T, G, B, Y, H, F, V)
+  offsideTrap: "KeyT",
+  teamPress: "KeyG",
+  shiftAttack: "KeyB",
+  resetLines: "KeyY",
+  quickSubs: "KeyH",
+  pause: "KeyF",
+  toggleOverlay: "KeyV"
+};
+
+const KEYBIND_LABELS = {
+  sprint: "Sprint (T1)",
+  switchOrRun: "Switch Player / Run (T1)",
+  crossOrSlide: "Cross-Lob / Slide (T1)",
+  shoot: "Shoot / Clear (T1)",
+  skillMove: "Skill Move (T1)",
+  throughOrClear: "Through Ball / Press (T1)",
+  passOrTackle: "Pass / Stand Tackle (T1)",
+  mentalityDown: "Lower Lines -5 (T1)",
+  mentalityUp: "Raise Lines +5 (T1)",
+  shieldOrJockey: "Close Control / Jockey (T2)",
+  secondPressOrOneTwo: "2nd Press / One-Two (T2)",
+  gkRush: "Rush Goalkeeper (T2)",
+  finesseModifier: "Finesse Shot Hold (T2)",
+  offsideTrap: "Offside Trap (T3)",
+  teamPress: "Team Press Burst (T3)",
+  shiftAttack: "Cycle Attack Focus (T3)",
+  resetLines: "Reset Lines 50/50/50 (T3)",
+  quickSubs: "Quick Sub / Boost (T3)",
+  pause: "Pause Match (T3)",
+  toggleOverlay: "Toggle Tactical Radar (T3)"
+};
+
 const BOOSTER_PASS = "Zizou1";
-const SAVE_KEY = "zavx_fc_manager_v3";
+const SAVE_KEY = "zavx_fc_manager_v4";
 
 let state = null;
 let boosterUnlocked = false;
+let listeningAction = null;
+
+// Live playable match engine state
+let matchEngine = null;
+const pressedCodes = new Set();
+let matchRafId = null;
+let lastFrameTime = 0;
 
 function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
 function clampLine(val, fallback) {
   const n = Number(val);
   if (Number.isNaN(n)) return fallback;
-  return Math.min(100, Math.max(0, Math.round(n)));
+  return clamp(Math.round(n), 0, 100);
+}
+
+function formatCode(code) {
+  if (!code) return "?";
+  if (code.startsWith("Key")) return code.slice(3);
+  if (code.startsWith("Digit")) return code.slice(5);
+  return code;
+}
+
+function generateCoreStats(ovr, pos) {
+  const offsets = {
+    GK:  { pac: -14, sho: -22, pas: -6,  dri: -10, def: 12,  phy: 6  },
+    DEF: { pac: -2,  sho: -14, pas: -4,  dri: -5,  def: 8,   phy: 7  },
+    MID: { pac: -1,  sho: -2,  pas: 6,   dri: 4,   def: -2,  phy: -2 },
+    FWD: { pac: 6,   sho: 7,   pas: -4,  dri: 5,   def: -18, phy: 1  }
+  }[pos] || { pac: 0, sho: 0, pas: 0, dri: 0, def: 0, phy: 0 };
+
+  return {
+    pac: clamp(ovr + offsets.pac + rand(-4, 4), 40, 99),
+    sho: clamp(ovr + offsets.sho + rand(-4, 4), 35, 99),
+    pas: clamp(ovr + offsets.pas + rand(-4, 4), 45, 99),
+    dri: clamp(ovr + offsets.dri + rand(-4, 4), 45, 99),
+    def: clamp(ovr + offsets.def + rand(-4, 4), 30, 99),
+    phy: clamp(ovr + offsets.phy + rand(-4, 4), 40, 99)
+  };
+}
+
+function ensurePlayerStats(p) {
+  if (!p.stats) {
+    p.stats = generateCoreStats(p.ovr, p.pos);
+  }
+  return p.stats;
 }
 
 function calcValue(ovr, pot, age) {
@@ -685,6 +1001,7 @@ function genPlayer(baseOvr, pos, clubId, forceStar = false) {
     age,
     ovr,
     pot,
+    stats: generateCoreStats(ovr, pos),
     clubId,
     goals: 0,
     assists: 0,
@@ -693,7 +1010,6 @@ function genPlayer(baseOvr, pos, clubId, forceStar = false) {
   };
 }
 
-// Quietly creates a regen inheriting the retired player's potential
 function createRetiredRegen(retiredPlayer, targetClubId, foreignClubName) {
   const age = rand(16, 18);
   const inheritedPot = Math.min(96, Math.max(70, retiredPlayer.pot || retiredPlayer.ovr || 78));
@@ -705,6 +1021,7 @@ function createRetiredRegen(retiredPlayer, targetClubId, foreignClubName) {
     age,
     ovr,
     pot: inheritedPot,
+    stats: generateCoreStats(ovr, retiredPlayer.pos),
     clubId: targetClubId,
     foreignClub: foreignClubName,
     goals: 0,
@@ -714,8 +1031,6 @@ function createRetiredRegen(retiredPlayer, targetClubId, foreignClubName) {
   };
 }
 
-// Exact cumulative potential odds for Academy scouting:
-// 3% -> 95+, 5% -> 93+, 7% -> 90+, 10% -> 88+, 20% -> 83+
 function rollAcademyPotential() {
   const r = Math.random();
   if (r < 0.03) return rand(95, 98);
@@ -731,14 +1046,16 @@ function generateScoutProspect(country, spendCost) {
   const pot = rollAcademyPotential();
   const tierBonus = spendCost >= 15 ? 4 : spendCost >= 8 ? 2 : 0;
   const ovr = Math.min(79, Math.max(58, rand(59, 68) + tierBonus + Math.floor((pot - 80) * 0.25)));
+  const pos = pick(["GK", "DEF", "MID", "FWD"]);
   return {
     id: "ap_" + Math.random().toString(36).slice(2, 9),
     name: `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`,
     country,
-    pos: pick(["GK", "DEF", "MID", "FWD"]),
+    pos,
     age,
     ovr,
     pot,
+    stats: generateCoreStats(ovr, pos),
     goals: 0,
     assists: 0,
     apps: 0,
@@ -752,9 +1069,71 @@ function generateClubSquad(club) {
   if (club.base >= 85) {
     squad[12].ovr = rand(86, 88);
     squad[12].pot = Math.max(squad[12].pot, squad[12].ovr + 1);
+    squad[12].stats = generateCoreStats(squad[12].ovr, squad[12].pos);
     squad[12].value = calcValue(squad[12].ovr, squad[12].pot, squad[12].age);
   }
   return squad;
+}
+
+function initClubRelationships(clubs) {
+  const initialRivalries = {
+    mun: { score: -85, label: "Rival" },
+    liv: { score: -80, label: "Rival" },
+    mci: { score: -75, label: "Derby" },
+    ars: { score: -65, label: "Rival" },
+    che: { score: -60, label: "Rival" },
+    tot: { score: -55, label: "Derby" },
+    lee: { score: -70, label: "Rival" },
+    whu: { score: -50, label: "Derby" }
+  };
+  const rels = {};
+  Object.keys(clubs).forEach(id => {
+    if (id === "zvx") return;
+    if (initialRivalries[id]) {
+      rels[id] = { ...initialRivalries[id] };
+    } else if (clubs[id].league === "CH") {
+      rels[id] = { score: rand(-25, 10), label: "Neutral" };
+    } else {
+      rels[id] = { score: rand(-20, 15), label: "Neutral" };
+    }
+  });
+  EURO_GIANTS.forEach(g => {
+    rels["euro_" + g.name] = {
+      name: g.name,
+      score: rand(-75, -35),
+      label: "Abroad Hatred"
+    };
+  });
+  return rels;
+}
+
+function getRelationship(targetKey, foreignName = null) {
+  if (!state.relationships) state.relationships = initClubRelationships(state.clubs);
+  const key = foreignName ? "euro_" + foreignName : targetKey;
+  if (!state.relationships[key]) {
+    state.relationships[key] = {
+      name: foreignName || state.clubs[key]?.name || key,
+      score: foreignName ? -55 : 0,
+      label: foreignName ? "Abroad Hatred" : "Neutral"
+    };
+  }
+  return state.relationships[key];
+}
+
+function adjustRelationship(targetKey, delta, foreignName = null) {
+  const rel = getRelationship(targetKey, foreignName);
+  rel.score = clamp(rel.score + delta, -100, 100);
+  if (foreignName) {
+    rel.label = rel.score <= -40 ? "Abroad Hatred" : rel.score >= 25 ? "Respect" : "Neutral";
+  } else if (rel.score <= -75 && (rel.label === "Derby" || targetKey === "mci" || targetKey === "tot" || targetKey === "whu")) {
+    rel.label = "Derby";
+  } else if (rel.score <= -50) {
+    rel.label = "Rival";
+  } else if (rel.score >= 25) {
+    rel.label = "Respect";
+  } else {
+    rel.label = "Neutral";
+  }
 }
 
 function buildRoundRobin(teamIds) {
@@ -802,8 +1181,7 @@ function initNewCareer() {
       league,
       isUser: !!def.isUser
     };
-    const squad = generateClubSquad(def);
-    players.push(...squad);
+    players.push(...generateClubSquad(def));
   });
 
   for (let i = 0; i < 28; i++) {
@@ -827,6 +1205,8 @@ function initNewCareer() {
       playLine: 60,
       defLine: 50
     },
+    keybinds: { ...DEFAULT_KEYBINDS },
+    relationships: initClubRelationships(clubs),
     clubs,
     players,
     scoutMissions: [],
@@ -865,6 +1245,9 @@ function loadState() {
       state = JSON.parse(raw);
       if (!Array.isArray(state.scoutMissions)) state.scoutMissions = [];
       if (!Array.isArray(state.academyPlayers)) state.academyPlayers = [];
+      if (!state.keybinds) state.keybinds = { ...DEFAULT_KEYBINDS };
+      if (!state.relationships) state.relationships = initClubRelationships(state.clubs || {});
+      state.players.forEach(ensurePlayerStats);
       return true;
     } catch (e) {}
   }
@@ -908,6 +1291,22 @@ function getTeamRating(clubId) {
   return Math.round(sum / xi.length);
 }
 
+function getTeamCoreAvg(clubId) {
+  const xi = getStartingXI(clubId);
+  if (!xi.length) return { pac: 72, sho: 72, pas: 72, dri: 72, def: 72, phy: 72 };
+  const totals = { pac: 0, sho: 0, pas: 0, dri: 0, def: 0, phy: 0 };
+  xi.forEach(p => {
+    const s = ensurePlayerStats(p);
+    totals.pac += s.pac; totals.sho += s.sho; totals.pas += s.pas;
+    totals.dri += s.dri; totals.def += s.def; totals.phy += s.phy;
+  });
+  const n = xi.length;
+  return {
+    pac: totals.pac / n, sho: totals.sho / n, pas: totals.pas / n,
+    dri: totals.dri / n, def: totals.def / n, phy: totals.phy / n
+  };
+}
+
 function isWindowOpen() {
   const userLeague = state.clubs["zvx"].league;
   const maxWeeks = userLeague === "PL" ? 38 : 46;
@@ -939,24 +1338,52 @@ function getTacticConfig() {
   return state.tacticConfig;
 }
 
+function getLineRiskSummary(tc) {
+  const maxLine = Math.max(tc.attackLine, tc.playLine, tc.defLine);
+  const avgLine = (tc.attackLine + tc.playLine + tc.defLine) / 3;
+  if (maxLine >= 90 || tc.defLine >= 85) {
+    return {
+      level: "EXTREME RISK",
+      text: "Extreme high lines / max push: Massive space behind your backline for counter-attacks and heavy stamina drain!"
+    };
+  }
+  if (avgLine >= 72 || tc.defLine >= 72) {
+    return {
+      level: "HIGH RISK",
+      text: "High line trade-off: Stronger forward & pressing reach, but faster attackers can punish space behind."
+    };
+  }
+  if (avgLine <= 28) {
+    return {
+      level: "DEEP RISK",
+      text: "Very deep setup: Shields the box, but invites sustained opponent pressure and limits quick outlet options."
+    };
+  }
+  return {
+    level: "BALANCED",
+    text: "Balanced line height: Every tactic and line slider still carries real risk-reward trade-offs."
+  };
+}
+
 function getTacticLabel() {
   const tc = getTacticConfig();
-  return `${tc.style} • ${tc.attack} • ${tc.block} (${tc.def}) | Lines: A${tc.attackLine}/P${tc.playLine}/D${tc.defLine}`;
+  return `${tc.style} • ${tc.attack} • ${tc.block} (${tc.def}) | Lines A${tc.attackLine}/P${tc.playLine}/D${tc.defLine}`;
 }
 
 function describeLine(val, type) {
+  const warn = val >= 85 ? " ⚠ EXTREME EXPOSURE" : val >= 72 ? " (High risk)" : "";
   if (type === "attack") {
-    if (val >= 75) return "Very high forward line crowding opponent box";
-    if (val >= 40) return "Balanced attacking push into final third";
+    if (val >= 75) return `Very high forward line crowding box${warn}`;
+    if (val >= 40) return `Balanced attacking push into final third${warn}`;
     return "Deep forward line looking to break quickly";
   }
   if (type === "play") {
-    if (val >= 75) return "Aggressive high engagement & counter-press line";
-    if (val >= 40) return "Midfield-focused play and pressing line";
-    return "Cautious, deep ball-retention / containment line";
+    if (val >= 75) return `Aggressive high press & play line${warn}`;
+    if (val >= 40) return `Midfield-focused pressing & build-up${warn}`;
+    return "Cautious deep containment / retention line";
   }
-  if (val >= 75) return "High backline squeezing pitch (riskier behind)";
-  if (val >= 40) return "Standard mid-height defensive line";
+  if (val >= 75) return `High backline — huge space behind if beaten${warn}`;
+  if (val >= 40) return `Standard mid-height defensive line${warn}`;
   return "Deep backline protecting penalty area";
 }
 
@@ -970,7 +1397,18 @@ function simulateSingleMatch(homeId, awayId, neutral = false) {
   let userAtkMult = 1.0;
   let userDefMult = 1.0;
 
+  // Factor PAC/SHO/PAS/DRI/DEF/PHY for user squad
   if (isUserHome || isUserAway) {
+    const uStats = getTeamCoreAvg("zvx");
+    const oppStats = typeof (isUserHome ? awayId : homeId) === "string"
+      ? getTeamCoreAvg(isUserHome ? awayId : homeId)
+      : { pac: awayOvr, sho: awayOvr, pas: awayOvr, dri: awayOvr, def: awayOvr, phy: awayOvr };
+
+    const atkStatFactor = ((uStats.sho + uStats.pas + uStats.dri) / 3 - 75) * 0.008;
+    const defStatFactor = ((uStats.def + uStats.phy) / 2 - (oppStats.sho + oppStats.pac) / 2) * 0.007;
+    userAtkMult *= clamp(1 + atkStatFactor, 0.82, 1.24);
+    userDefMult *= clamp(1 - defStatFactor, 0.78, 1.25);
+
     const oppOvr = isUserHome ? awayOvr : homeOvr;
     const ownOvr = isUserHome ? homeOvr : awayOvr;
     const isUnderdog = oppOvr > ownOvr;
@@ -979,91 +1417,99 @@ function simulateSingleMatch(homeId, awayId, neutral = false) {
       case "High Press":
         ownOvrAdd(1.1);
         userAtkMult *= 1.13;
-        userDefMult *= 1.11;
+        userDefMult *= 1.14; // concedes dangerous moments when pressed through
         break;
       case "Gegenpressing / Counter-Press":
-        ownOvrAdd(1.3);
-        userAtkMult *= 1.15;
-        userDefMult *= 1.07;
+        ownOvrAdd(1.2);
+        userAtkMult *= 1.14;
+        userDefMult *= 1.09;
         break;
       case "Kick and Rush":
-        ownOvrAdd(isUnderdog ? 1.5 : 0.4);
-        userAtkMult *= 1.11;
-        userDefMult *= 1.05;
+        ownOvrAdd(isUnderdog ? 1.4 : 0.2);
+        userAtkMult *= 1.08 + ((uStats.phy + uStats.pac) / 2 - 75) * 0.004;
+        userDefMult *= 1.08;
         break;
       case "Counter-Attack":
-        ownOvrAdd(isUnderdog ? 2.4 : 0.5);
-        userAtkMult *= isUnderdog ? 1.14 : 1.02;
-        userDefMult *= 0.94;
+        ownOvrAdd(isUnderdog ? 2.1 : -0.3);
+        userAtkMult *= isUnderdog ? 1.15 : 0.96;
+        userDefMult *= isUnderdog ? 0.96 : 1.06;
         break;
       case "Possession Play":
-        ownOvrAdd(0.9);
-        userAtkMult *= 1.07;
-        userDefMult *= 0.92;
+        ownOvrAdd(0.7);
+        userAtkMult *= 1.06 + (uStats.pas - 75) * 0.003;
+        userDefMult *= 0.96;
         break;
       case "Tiki-Taka":
-        ownOvrAdd(1.0);
-        userAtkMult *= 1.12;
-        userDefMult *= 0.97;
+        ownOvrAdd(0.9);
+        userAtkMult *= 1.11 + ((uStats.pas + uStats.dri) / 2 - 75) * 0.004;
+        userDefMult *= 1.03;
         break;
     }
 
     switch (tc.attack) {
       case "Attacking Width":
         userAtkMult *= 1.06;
+        userDefMult *= 1.02;
         break;
       case "Half-Spaces":
         userAtkMult *= 1.09;
+        userDefMult *= 1.03;
         break;
       case "Overloads":
         userAtkMult *= 1.08;
-        userDefMult *= 1.03;
+        userDefMult *= 1.06;
         break;
       case "Getting in Behind":
-        userAtkMult *= 1.10;
-        userDefMult *= 1.04;
+        userAtkMult *= 1.09 + (uStats.pac - 75) * 0.004;
+        userDefMult *= 1.07;
         break;
     }
 
     switch (tc.block) {
       case "Low Block":
-        ownOvrAdd(isUnderdog ? 1.2 : 0.2);
-        userAtkMult *= 0.84;
-        userDefMult *= 0.78;
+        ownOvrAdd(isUnderdog ? 1.1 : 0.1);
+        userAtkMult *= 0.82;
+        userDefMult *= 0.80;
         break;
       case "Mid-Block":
         ownOvrAdd(0.5);
         userAtkMult *= 0.97;
-        userDefMult *= 0.91;
+        userDefMult *= 0.92;
         break;
       case "High Block":
-        ownOvrAdd(0.8);
-        userAtkMult *= 1.06;
-        userDefMult *= 1.06;
+        ownOvrAdd(0.7);
+        userAtkMult *= 1.08;
+        userDefMult *= 1.12;
         break;
     }
 
     switch (tc.def) {
       case "Offside Trap":
-        userDefMult *= 0.90;
-        if (Math.random() < 0.14) userDefMult *= 1.22;
+        userDefMult *= 0.91;
+        if (Math.random() < 0.22) userDefMult *= 1.28; // caught out by timing/pace
         break;
       case "Zonal Marking":
-        userDefMult *= 0.95;
+        userDefMult *= 0.96;
+        if (Math.random() < 0.12) userDefMult *= 1.12;
         break;
       case "Compactness":
-        ownOvrAdd(0.6);
-        userDefMult *= 0.88;
+        ownOvrAdd(0.5);
+        userDefMult *= 0.89;
+        userAtkMult *= 0.96;
         break;
     }
 
+    // 0-100 lines with realistic risk (max lines = high reward + severe exposure)
     const atkDelta = (tc.attackLine - 50) / 50;
     const playDelta = (tc.playLine - 50) / 50;
     const defDelta = (tc.defLine - 50) / 50;
 
-    userAtkMult *= (1 + atkDelta * 0.14 + playDelta * 0.06);
-    userDefMult *= (1 + atkDelta * 0.07 + playDelta * 0.08 + defDelta * 0.12);
-    ownOvrAdd(playDelta * 0.9 - Math.max(0, defDelta) * 0.4);
+    const maxLine = Math.max(tc.attackLine, tc.playLine, tc.defLine);
+    const extremePenalty = maxLine >= 85 ? ((maxLine - 84) * 0.018) : 0;
+
+    userAtkMult *= clamp(1 + atkDelta * 0.15 + playDelta * 0.06, 0.78, 1.24);
+    userDefMult *= clamp(1 + atkDelta * 0.09 + playDelta * 0.10 + defDelta * 0.16 + extremePenalty, 0.76, 1.48);
+    ownOvrAdd(playDelta * 0.8 - Math.max(0, defDelta) * 0.5 - extremePenalty * 6);
   }
 
   function ownOvrAdd(val) {
@@ -1136,10 +1582,12 @@ function simulateUefaRound(weekNum, newResults) {
   const draw = hg === ag;
 
   if (draw) {
+    adjustRelationship(null, -2, oppName);
     u.matches.push(`MW ${weekNum} (${u.comp}): Zavx United ${hg} - ${ag} ${oppName} (Draw)`);
     newResults.push({ text: `European Draw: Zavx United ${hg} - ${ag} ${oppName}`, highlight: true });
     state.budget = Math.round((state.budget + 1.2) * 10) / 10;
   } else if (won) {
+    adjustRelationship(null, -6, oppName);
     u.matches.push(`MW ${weekNum} (${u.comp}): Zavx United ${hg} - ${ag} ${oppName} (Win!)`);
     newResults.push({ text: `European Win: Zavx United ${hg} - ${ag} ${oppName}!`, highlight: true });
     state.budget = Math.round((state.budget + 3.5) * 10) / 10;
@@ -1151,6 +1599,7 @@ function simulateUefaRound(weekNum, newResults) {
       state.newsLog.unshift(`🏆 ZAVX UNITED WIN THE ${u.comp.toUpperCase()}!`);
     }
   } else {
+    adjustRelationship(null, -8, oppName);
     u.matches.push(`MW ${weekNum} (${u.comp}): Zavx United ${hg} - ${ag} ${oppName} (Eliminated)`);
     newResults.push({ text: `European Exit: Zavx United ${hg} - ${ag} ${oppName}`, highlight: true });
     u.eliminated = true;
@@ -1158,28 +1607,38 @@ function simulateUefaRound(weekNum, newResults) {
   }
 }
 
-function simulateWeek() {
+function simulateWeek(customUserScore = null) {
   const userLeague = state.clubs["zvx"].league;
   const maxWeeks = userLeague === "PL" ? 38 : 46;
   if (state.week > maxWeeks) return;
 
   const weekNum = state.week;
   const newResults = [];
+  const activeFixtures = weekNum <= 38 ? state.plFixtures[weekNum - 1] : state.chFixtures[weekNum - 1];
 
   if (weekNum <= 38) {
     state.plFixtures[weekNum - 1].forEach(m => {
       if (!m.played) {
-        const { hg, ag } = simulateSingleMatch(m.home, m.away);
+        let hg, ag;
+        if ((m.home === "zvx" || m.away === "zvx") && customUserScore) {
+          hg = customUserScore.hg;
+          ag = customUserScore.ag;
+          creditMatchStats(m.home, hg);
+          creditMatchStats(m.away, ag);
+        } else {
+          ({ hg, ag } = simulateSingleMatch(m.home, m.away));
+        }
         m.played = true; m.hg = hg; m.ag = ag;
         updateTable(state.plTable, m.home, m.away, hg, ag);
         if (m.home === "zvx" || m.away === "zvx") {
-          const opp = m.home === "zvx" ? state.clubs[m.away] : state.clubs[m.home];
-          const userOvr = getTeamRating("zvx");
-          const oppOvr = getTeamRating(opp.id);
+          const oppId = m.home === "zvx" ? m.away : m.home;
+          const opp = state.clubs[oppId];
+          const rel = getRelationship(oppId);
           const userWon = (m.home === "zvx" && hg > ag) || (m.away === "zvx" && ag > hg);
-          const upsetTag = userWon && (oppOvr - userOvr >= 5) ? " 🔥 MASSIVE UPSET!" : "";
+          adjustRelationship(oppId, userWon ? -5 : -2);
+          const tag = rel.label !== "Neutral" ? ` [${rel.label}]` : "";
           newResults.push({
-            text: `PL MW ${weekNum}: ${state.clubs[m.home].name} ${hg} - ${ag} ${state.clubs[m.away].name}${upsetTag}`,
+            text: `PL MW ${weekNum}: ${state.clubs[m.home].name} ${hg} - ${ag} ${state.clubs[m.away].name}${tag}`,
             highlight: true
           });
         }
@@ -1190,10 +1649,21 @@ function simulateWeek() {
   if (weekNum <= 46) {
     state.chFixtures[weekNum - 1].forEach(m => {
       if (!m.played) {
-        const { hg, ag } = simulateSingleMatch(m.home, m.away);
+        let hg, ag;
+        if ((m.home === "zvx" || m.away === "zvx") && customUserScore) {
+          hg = customUserScore.hg;
+          ag = customUserScore.ag;
+          creditMatchStats(m.home, hg);
+          creditMatchStats(m.away, ag);
+        } else {
+          ({ hg, ag } = simulateSingleMatch(m.home, m.away));
+        }
         m.played = true; m.hg = hg; m.ag = ag;
         updateTable(state.chTable, m.home, m.away, hg, ag);
         if (m.home === "zvx" || m.away === "zvx") {
+          const oppId = m.home === "zvx" ? m.away : m.home;
+          const userWon = (m.home === "zvx" && hg > ag) || (m.away === "zvx" && ag > hg);
+          adjustRelationship(oppId, userWon ? -5 : -2);
           newResults.push({
             text: `Championship MW ${weekNum}: ${state.clubs[m.home].name} ${hg} - ${ag} ${state.clubs[m.away].name}`,
             highlight: true
@@ -1204,11 +1674,10 @@ function simulateWeek() {
   }
 
   const uefaWeeks = [3, 6, 9, 12, 15, 18, 24, 28, 32, 36];
-  if (state.uefa.comp && !state.uefa.eliminated && !state.uefa.won && uefaWeeks.includes(weekNum)) {
+  if (state.uefa.comp && !state.uefa.eliminated && !state.uefa.won && uefaWeeks.includes(weekNum) && !customUserScore) {
     simulateUefaRound(weekNum, newResults);
   }
 
-  const activeFixtures = userLeague === "PL" ? state.plFixtures[weekNum - 1] : state.chFixtures[weekNum - 1];
   activeFixtures.slice(0, 3).forEach(m => {
     if (m.home !== "zvx" && m.away !== "zvx") {
       newResults.push({
@@ -1320,7 +1789,6 @@ function advanceSeason() {
   nextPlIds.forEach(id => { state.clubs[id].league = "PL"; });
   nextChIds.forEach(id => { state.clubs[id].league = "CH"; });
 
-  // Quietly spawn regens inheriting the potential of retired players
   const nextPlayers = [];
   state.players.forEach(p => {
     if (p.clubId === "FOREIGN") {
@@ -1337,8 +1805,10 @@ function advanceSeason() {
     p.age += 1;
     if (p.age < 23 && p.ovr < p.pot) {
       p.ovr = Math.min(p.pot, p.ovr + rand(1, 3));
+      p.stats = generateCoreStats(p.ovr, p.pos);
     } else if (p.age >= 31) {
       p.ovr = Math.max(62, p.ovr - rand(1, 3));
+      p.stats = generateCoreStats(p.ovr, p.pos);
     }
     p.value = calcValue(p.ovr, p.pot, p.age);
 
@@ -1353,7 +1823,6 @@ function advanceSeason() {
   });
   state.players = nextPlayers;
 
-  // Age academy players and delete anyone older than 18 (ages 16-18 only)
   state.academyPlayers = state.academyPlayers
     .map(ap => {
       const nextAge = ap.age + 1;
@@ -1362,6 +1831,7 @@ function advanceSeason() {
         ...ap,
         age: nextAge,
         ovr: nextOvr,
+        stats: generateCoreStats(nextOvr, ap.pos),
         value: calcValue(nextOvr, ap.pot, nextAge)
       };
     })
@@ -1431,13 +1901,12 @@ function sellPlayer(playerId) {
   renderAll();
 }
 
-// Youth Academy & Scouting Mission functions
 function sendScoutMission() {
   const errEl = document.getElementById("scout-error");
   errEl.textContent = "";
 
   if (state.scoutMissions.length >= 3) {
-    errEl.textContent = "Maximum 3 active scouting missions allowed. Recall or finish one first.";
+    errEl.textContent = "Maximum 3 active scouting missions allowed.";
     return;
   }
 
@@ -1448,7 +1917,7 @@ function sendScoutMission() {
   }
 
   if (state.scoutMissions.some(m => m.country === country)) {
-    errEl.textContent = `You already have an active scouting mission in ${country}! Pick a different country.`;
+    errEl.textContent = `Already scouting ${country}! Pick a different country.`;
     return;
   }
 
@@ -1502,14 +1971,13 @@ function promoteAcademyPlayer(academyId) {
   const idx = state.academyPlayers.findIndex(p => p.id === academyId);
   if (idx === -1) return;
   const [ap] = state.academyPlayers.splice(idx, 1);
-  const firstTeamPlayer = {
+  state.players.unshift({
     ...ap,
     id: "p_" + Math.random().toString(36).slice(2, 9),
     clubId: "zvx",
     foreignClub: undefined
-  };
-  state.players.unshift(firstTeamPlayer);
-  state.newsLog.unshift(`⬆️ Promoted academy graduate ${firstTeamPlayer.name} (${firstTeamPlayer.pos}, ${firstTeamPlayer.ovr} OVR) to the First Team!`);
+  });
+  state.newsLog.unshift(`⬆️ Promoted academy graduate ${ap.name} (${ap.pos}, ${ap.ovr} OVR) to the First Team!`);
   saveState();
   renderAll();
 }
@@ -1545,60 +2013,46 @@ function syncBoosterUi() {
 
 function addCustomPlayerToZavx(e) {
   e.preventDefault();
-  if (!boosterUnlocked) {
-    alert("Unlock the booster with Zizou1 first!");
-    return;
-  }
+  if (!boosterUnlocked) return alert("Unlock the booster with Zizou1 first!");
   const name = document.getElementById("custom-p-name").value.trim();
   const pos = document.getElementById("custom-p-pos").value;
-  const age = Math.min(36, Math.max(16, parseInt(document.getElementById("custom-p-age").value, 10) || 18));
-  const ovr = Math.min(99, Math.max(60, parseInt(document.getElementById("custom-p-ovr").value, 10) || 90));
+  const age = clamp(parseInt(document.getElementById("custom-p-age").value, 10) || 18, 16, 36);
+  const ovr = clamp(parseInt(document.getElementById("custom-p-ovr").value, 10) || 90, 60, 99);
   if (!name) return;
 
-  const pot = Math.min(99, Math.max(ovr, ovr + (age <= 20 ? 4 : 0)));
-  const player = {
+  const pot = clamp(Math.max(ovr, ovr + (age <= 20 ? 4 : 0)), 60, 99);
+  state.players.unshift({
     id: "cp_" + Math.random().toString(36).slice(2, 9),
-    name,
-    pos,
-    age,
-    ovr,
-    pot,
+    name, pos, age, ovr, pot,
+    stats: generateCoreStats(ovr, pos),
     clubId: "zvx",
-    goals: 0,
-    assists: 0,
-    apps: 0,
+    goals: 0, assists: 0, apps: 0,
     value: calcValue(ovr, pot, age)
-  };
-  state.players.unshift(player);
+  });
   document.getElementById("custom-p-name").value = "";
   document.getElementById("booster-status").textContent = `Added ${name} (${pos}, Age ${age}, ${ovr} OVR) to Zavx United!`;
-  state.newsLog.unshift(`⚡ Booster added ${name} (${pos}, ${age}y/o, ${ovr} OVR) to Zavx United.`);
   saveState();
   renderAll();
 }
 
 function spawnWonderkidToZavx() {
-  if (!boosterUnlocked) {
-    alert("Unlock the booster with Zizou1 first!");
-    return;
-  }
+  if (!boosterUnlocked) return alert("Unlock the booster with Zizou1 first!");
   const pot = rand(93, 96);
+  const pos = pick(["GK", "DEF", "MID", "FWD"]);
   const wk = {
     id: "wk_" + Math.random().toString(36).slice(2, 9),
     name: `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`,
-    pos: pick(["GK", "DEF", "MID", "FWD"]),
+    pos,
     age: 18,
     ovr: 90,
     pot,
+    stats: generateCoreStats(90, pos),
     clubId: "zvx",
-    goals: 0,
-    assists: 0,
-    apps: 0,
+    goals: 0, assists: 0, apps: 0,
     value: calcValue(90, pot, 18)
   };
   state.players.unshift(wk);
   document.getElementById("booster-status").textContent = `Spawned wonderkid ${wk.name} (${wk.pos}, Age 18, 90 OVR) into Zavx United!`;
-  state.newsLog.unshift(`⚡ Booster spawned 90-OVR 18y/o wonderkid ${wk.name} (${wk.pos})!`);
   saveState();
   renderAll();
 }
@@ -1625,6 +2079,7 @@ function switchTab(tabName, btnEl) {
 
   if (tabName === "transfers") renderMarket();
   if (tabName === "academy") renderAcademy();
+  if (tabName === "relationships") renderRelationships();
   if (tabName === "tables") renderFullTable();
   if (tabName === "uefa") renderUefa();
   if (tabName === "history") renderHistory();
@@ -1645,6 +2100,7 @@ function renderAll() {
   const seasonOver = state.week > maxWeeks;
   const ovr = getTeamRating("zvx");
   const tc = getTacticConfig();
+  const risk = getLineRiskSummary(tc);
 
   document.getElementById("header-sub").textContent =
     `Season ${state.yearLabel} • ${userLeague === "PL" ? "Premier League" : "EFL Championship"} • ${seasonOver ? "Season Complete" : "Matchweek " + state.week}`;
@@ -1660,12 +2116,25 @@ function renderAll() {
   document.getElementById("line-attack").value = tc.attackLine;
   document.getElementById("line-play").value = tc.playLine;
   document.getElementById("line-def").value = tc.defLine;
-  document.getElementById("val-attack-line").textContent = `${tc.attackLine} / 100`;
-  document.getElementById("val-play-line").textContent = `${tc.playLine} / 100`;
-  document.getElementById("val-def-line").textContent = `${tc.defLine} / 100`;
+
+  const atkValEl = document.getElementById("val-attack-line");
+  const playValEl = document.getElementById("val-play-line");
+  const defValEl = document.getElementById("val-def-line");
+  atkValEl.textContent = `${tc.attackLine} / 100`;
+  playValEl.textContent = `${tc.playLine} / 100`;
+  defValEl.textContent = `${tc.defLine} / 100`;
+  atkValEl.classList.toggle("danger", tc.attackLine >= 85);
+  playValEl.classList.toggle("danger", tc.playLine >= 85);
+  defValEl.classList.toggle("danger", tc.defLine >= 85);
+
+  document.getElementById("box-attack-line").classList.toggle("risk-high", tc.attackLine >= 85);
+  document.getElementById("box-play-line").classList.toggle("risk-high", tc.playLine >= 85);
+  document.getElementById("box-def-line").classList.toggle("risk-high", tc.defLine >= 85);
+
   document.getElementById("desc-attack-line").textContent = describeLine(tc.attackLine, "attack");
   document.getElementById("desc-play-line").textContent = describeLine(tc.playLine, "play");
   document.getElementById("desc-def-line").textContent = describeLine(tc.defLine, "def");
+  document.getElementById("tactic-risk-warning").textContent = `${risk.level}: ${risk.text}`;
   document.getElementById("tactic-summary-label").textContent = getTacticLabel();
 
   const box = document.getElementById("next-fixture-box");
@@ -1676,9 +2145,12 @@ function renderAll() {
     const fix = roundMatches.find(m => m.home === "zvx" || m.away === "zvx");
     const hClub = state.clubs[fix.home];
     const aClub = state.clubs[fix.away];
-    box.innerHTML = `<div style="color:var(--muted);font-size:0.8rem;">MATCHWEEK ${state.week} OF ${maxWeeks}</div><div class="fixture-teams">${hClub.name} (${getTeamRating(hClub.id)} OVR) vs ${aClub.name} (${getTeamRating(aClub.id)} OVR)</div><div style="font-size:0.8rem;color:var(--accent-2)">Tactic: ${getTacticLabel()}</div>`;
+    const oppId = hClub.id === "zvx" ? aClub.id : hClub.id;
+    const rel = getRelationship(oppId);
+    box.innerHTML = `<div style="color:var(--muted);font-size:0.8rem;">MATCHWEEK ${state.week} OF ${maxWeeks} • <span class="rel-tag rel-${rel.label.toLowerCase().includes("derby") ? "derby" : rel.label.toLowerCase().includes("rival") ? "rival" : rel.label.toLowerCase().includes("abroad") ? "abroad" : "neutral"}">${rel.label} (${rel.score})</span></div><div class="fixture-teams">${hClub.name} (${getTeamRating(hClub.id)} OVR) vs ${aClub.name} (${getTeamRating(aClub.id)} OVR)</div><div style="font-size:0.78rem;color:var(--accent-2)">Tactic: ${getTacticLabel()}</div>`;
   }
 
+  document.getElementById("btn-play-match").disabled = seasonOver;
   document.getElementById("btn-sim-week").disabled = seasonOver;
   document.getElementById("btn-sim-5").disabled = seasonOver;
   document.getElementById("btn-sim-season").disabled = seasonOver;
@@ -1686,7 +2158,7 @@ function renderAll() {
 
   document.getElementById("results-feed").innerHTML = state.resultsLog.length
     ? state.resultsLog.map(r => `<div class="feed-item ${r.highlight ? "highlight" : ""}">${r.text}</div>`).join("")
-    : `<div class="feed-item">No matches simulated yet. Hit <strong>Sim Matchweek</strong> to kick off!</div>`;
+    : `<div class="feed-item">No matches simulated yet. Hit <strong>Play Match</strong> or <strong>Sim Matchweek</strong> to kick off!</div>`;
 
   document.getElementById("news-feed").innerHTML = state.newsLog.map(n => `<div class="feed-item">${n}</div>`).join("");
 
@@ -1705,6 +2177,7 @@ function renderAll() {
   renderSquad();
   renderMarket();
   renderAcademy();
+  renderRelationships();
 }
 
 function renderSquad() {
@@ -1713,9 +2186,10 @@ function renderSquad() {
   const winOpen = isWindowOpen();
 
   document.getElementById("squad-table").innerHTML = `
-    <thead><tr><th>Role</th><th>Player</th><th>Pos</th><th>Age</th><th>OVR</th><th>POT</th><th>G</th><th>A</th><th>Value</th><th>Action</th></tr></thead>
+    <thead><tr><th>Role</th><th>Player</th><th>Pos</th><th>Age</th><th>OVR</th><th>POT</th><th>PAC / SHO / PAS / DRI / DEF / PHY</th><th>Value</th><th>Action</th></tr></thead>
     <tbody>
       ${squad.map(p => {
+        const s = ensurePlayerStats(p);
         const inXi = xiIds.has(p.id);
         return `
           <tr class="${inXi ? "zavx-row" : ""}">
@@ -1725,10 +2199,52 @@ function renderSquad() {
             <td>${p.age}</td>
             <td><span class="ovr-pill ${p.ovr >= 86 ? "ovr-elite" : ""}">${p.ovr}</span></td>
             <td>${p.pot}</td>
-            <td>${p.goals}</td>
-            <td>${p.assists}</td>
+            <td>
+              <span class="stat-mini">PAC ${s.pac}</span>
+              <span class="stat-mini">SHO ${s.sho}</span>
+              <span class="stat-mini">PAS ${s.pas}</span>
+              <span class="stat-mini">DRI ${s.dri}</span>
+              <span class="stat-mini">DEF ${s.def}</span>
+              <span class="stat-mini">PHY ${s.phy}</span>
+            </td>
             <td>£${p.value.toFixed(1)}M</td>
             <td><button class="btn btn-danger btn-sm" ${!winOpen || squad.length <= 13 ? "disabled" : ""} onclick="sellPlayer('${p.id}')">Sell</button></td>
+          </tr>
+        `;
+      }).join("")}
+    </tbody>
+  `;
+}
+
+function renderRelationships() {
+  const tbl = document.getElementById("relationships-table");
+  if (!tbl) return;
+  if (!state.relationships) state.relationships = initClubRelationships(state.clubs);
+
+  const entries = Object.entries(state.relationships)
+    .map(([key, r]) => {
+      const isEuro = key.startsWith("euro_");
+      const clubObj = isEuro ? null : state.clubs[key];
+      const name = isEuro ? (r.name || key.replace("euro_", "")) : (clubObj ? clubObj.name : key);
+      const league = isEuro ? "Europe (Abroad)" : (clubObj ? (clubObj.league === "PL" ? "Premier League" : "Championship") : "Club");
+      return { key, name, league, score: r.score, label: r.label };
+    })
+    .sort((a, b) => a.score - b.score);
+
+  tbl.innerHTML = `
+    <thead><tr><th>Club</th><th>Competition</th><th>Status</th><th>Relation Score</th></tr></thead>
+    <tbody>
+      ${entries.map(e => {
+        const cls = e.label.includes("Derby") ? "rel-derby"
+          : e.label.includes("Rival") ? "rel-rival"
+          : e.label.includes("Abroad") ? "rel-abroad"
+          : "rel-neutral";
+        return `
+          <tr>
+            <td><strong>${e.name}</strong></td>
+            <td style="color:var(--muted)">${e.league}</td>
+            <td><span class="rel-tag ${cls}">${e.label}</span></td>
+            <td><strong>${e.score > 0 ? "+" + e.score : e.score}</strong></td>
           </tr>
         `;
       }).join("")}
@@ -1765,25 +2281,31 @@ function renderAcademy() {
             <button class="btn btn-danger btn-sm" onclick="recallScoutMission('${m.id}')">Close</button>
           </div>
           <div style="font-size:0.75rem;color:var(--muted);">Investment: £${m.cost.toFixed(1)}M • ${m.prospects.length} Prospects Found</div>
-          ${m.prospects.map(p => `
+          ${m.prospects.map(p => {
+            const s = ensurePlayerStats(p);
+            return `
             <div class="prospect-row">
               <div>
                 <div><strong>${p.name}</strong> <span class="pos-badge pos-${p.pos}">${p.pos}</span></div>
                 <div style="color:var(--muted);font-size:0.74rem;">Age ${p.age} • OVR ${p.ovr} • POT <strong style="color:${p.pot >= 90 ? "var(--amber)" : "var(--green)"}">${p.pot}</strong></div>
+                <div style="color:#c4b5fd;font-size:0.7rem;">PAC ${s.pac} • SHO ${s.sho} • PAS ${s.pas} • DRI ${s.dri} • DEF ${s.def} • PHY ${s.phy}</div>
               </div>
               <button class="btn btn-sm" onclick="signProspectToAcademy('${m.id}', '${p.id}')">+ Academy</button>
             </div>
-          `).join("")}
+          `;
+          }).join("")}
         </div>
       `).join("")
     : `<div class="feed-item">No active scouting missions. Select one of the 10 eligible countries above to send a scout!</div>`;
 
   document.getElementById("academy-count-badge").textContent = `${state.academyPlayers.length} Academy Player${state.academyPlayers.length === 1 ? "" : "s"}`;
   document.getElementById("academy-table").innerHTML = `
-    <thead><tr><th>Prospect</th><th>Country</th><th>Pos</th><th>Age</th><th>OVR</th><th>POT</th><th>Action</th></tr></thead>
+    <thead><tr><th>Prospect</th><th>Country</th><th>Pos</th><th>Age</th><th>OVR</th><th>POT</th><th>Stats</th><th>Action</th></tr></thead>
     <tbody>
       ${state.academyPlayers.length
-        ? state.academyPlayers.map(p => `
+        ? state.academyPlayers.map(p => {
+            const s = ensurePlayerStats(p);
+            return `
             <tr>
               <td><strong>${p.name}</strong></td>
               <td style="color:var(--muted)">${p.country}</td>
@@ -1791,13 +2313,15 @@ function renderAcademy() {
               <td>${p.age}</td>
               <td><span class="ovr-pill">${p.ovr}</span></td>
               <td><span class="ovr-pill ${p.pot >= 90 ? "ovr-wk" : p.pot >= 85 ? "ovr-elite" : ""}">${p.pot}</span></td>
+              <td><span class="stat-mini">PAC ${s.pac}</span><span class="stat-mini">SHO ${s.sho}</span><span class="stat-mini">PAS ${s.pas}</span><span class="stat-mini">DRI ${s.dri}</span><span class="stat-mini">DEF ${s.def}</span><span class="stat-mini">PHY ${s.phy}</span></td>
               <td style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="btn btn-green btn-sm" onclick="promoteAcademyPlayer('${p.id}')">Promote to First Team</button>
+                <button class="btn btn-green btn-sm" onclick="promoteAcademyPlayer('${p.id}')">Promote</button>
                 <button class="btn btn-danger btn-sm" onclick="releaseAcademyPlayer('${p.id}')">Release</button>
               </td>
             </tr>
-          `).join("")
-        : `<tr><td colspan="7" style="color:var(--muted)">No prospects in the Youth Academy yet. Scout countries above and sign prospects to your academy!</td></tr>`}
+          `;
+          }).join("")
+        : `<tr><td colspan="8" style="color:var(--muted)">No prospects in the Youth Academy yet. Scout countries above and sign prospects to your academy!</td></tr>`}
     </tbody>
   `;
 }
@@ -1929,6 +2453,834 @@ function renderHistory() {
     </tbody>
   `;
 }
+
+// ==========================================
+// CUSTOMIZABLE KEYBINDS MODAL
+// ==========================================
+function getKeybinds() {
+  if (!state.keybinds) state.keybinds = { ...DEFAULT_KEYBINDS };
+  return { ...DEFAULT_KEYBINDS, ...state.keybinds };
+}
+
+function openKeybindModal() {
+  listeningAction = null;
+  document.getElementById("keybind-status").textContent = "";
+  renderKeybindList();
+  document.getElementById("keybind-modal").classList.remove("hidden");
+}
+
+function closeKeybindModal() {
+  listeningAction = null;
+  document.getElementById("keybind-modal").classList.add("hidden");
+  renderControlsStrip();
+}
+
+function resetKeybinds() {
+  state.keybinds = { ...DEFAULT_KEYBINDS };
+  listeningAction = null;
+  saveState();
+  document.getElementById("keybind-status").textContent = "Restored default accessible keybinds.";
+  renderKeybindList();
+  renderControlsStrip();
+}
+
+function renderKeybindList() {
+  const kb = getKeybinds();
+  const list = document.getElementById("keybind-list");
+  list.innerHTML = Object.keys(DEFAULT_KEYBINDS).map(action => {
+    const isListening = listeningAction === action;
+    return `
+      <div class="bind-row">
+        <span>${KEYBIND_LABELS[action] || action}</span>
+        <button class="btn btn-sm ${isListening ? "btn-gold" : "btn-secondary"}" onclick="armRebind('${action}')">
+          ${isListening ? "Press any key..." : formatCode(kb[action])}
+        </button>
+      </div>
+    `;
+  }).join("");
+}
+
+function armRebind(action) {
+  listeningAction = action;
+  document.getElementById("keybind-status").textContent = `Listening for new key for: ${KEYBIND_LABELS[action]}...`;
+  renderKeybindList();
+}
+
+function renderControlsStrip() {
+  const el = document.getElementById("live-controls-bar");
+  if (!el) return;
+  const kb = getKeybinds();
+  el.innerHTML = `
+    <div>
+      <span class="keycap">WASD/Arrows</span> Move •
+      <span class="keycap">${formatCode(kb.sprint)}</span> Sprint •
+      <span class="keycap">${formatCode(kb.passOrTackle)}</span> Pass/Tackle •
+      <span class="keycap">${formatCode(kb.throughOrClear)}</span> Through/Clear •
+      <span class="keycap">${formatCode(kb.crossOrSlide)}</span> Cross/Slide •
+      <span class="keycap">${formatCode(kb.shoot)}</span> Shoot •
+      <span class="keycap">${formatCode(kb.switchOrRun)}</span> Switch/Run •
+      <span class="keycap">${formatCode(kb.skillMove)}</span> Skill
+    </div>
+    <div>
+      <span class="keycap">${formatCode(kb.shieldOrJockey)}</span> Shield/Jockey •
+      <span class="keycap">${formatCode(kb.secondPressOrOneTwo)}</span> 2nd Press •
+      <span class="keycap">${formatCode(kb.gkRush)}</span> Rush GK •
+      <span class="keycap">${formatCode(kb.mentalityDown)}/${formatCode(kb.mentalityUp)}</span> Lines •
+      <span class="keycap">${formatCode(kb.offsideTrap)}</span> Trap •
+      <span class="keycap">${formatCode(kb.teamPress)}</span> Press •
+      <span class="keycap">${formatCode(kb.pause)}</span> Pause
+    </div>
+  `;
+}
+
+// ==========================================
+// PLAYABLE 2D PITCH MATCH ENGINE
+// ==========================================
+function buildPitchSquad(clubId, side) {
+  const xi = getStartingXI(clubId);
+  const baseSlots = side === "home"
+    ? [
+        { role: "GK", x: 0.06, y: 0.50 },
+        { role: "DEF", x: 0.22, y: 0.18 },
+        { role: "DEF", x: 0.20, y: 0.39 },
+        { role: "DEF", x: 0.20, y: 0.61 },
+        { role: "DEF", x: 0.22, y: 0.82 },
+        { role: "MID", x: 0.44, y: 0.26 },
+        { role: "MID", x: 0.42, y: 0.50 },
+        { role: "MID", x: 0.44, y: 0.74 },
+        { role: "FWD", x: 0.68, y: 0.22 },
+        { role: "FWD", x: 0.74, y: 0.50 },
+        { role: "FWD", x: 0.68, y: 0.78 }
+      ]
+    : [
+        { role: "GK", x: 0.94, y: 0.50 },
+        { role: "DEF", x: 0.78, y: 0.18 },
+        { role: "DEF", x: 0.80, y: 0.39 },
+        { role: "DEF", x: 0.80, y: 0.61 },
+        { role: "DEF", x: 0.78, y: 0.82 },
+        { role: "MID", x: 0.56, y: 0.26 },
+        { role: "MID", x: 0.58, y: 0.50 },
+        { role: "MID", x: 0.56, y: 0.74 },
+        { role: "FWD", x: 0.32, y: 0.22 },
+        { role: "FWD", x: 0.26, y: 0.50 },
+        { role: "FWD", x: 0.32, y: 0.78 }
+      ];
+
+  return baseSlots.map((slot, i) => {
+    const p = xi[i] || { id: `${side}_${i}`, name: `${slot.role} ${i + 1}`, pos: slot.role, ovr: 74, stats: generateCoreStats(74, slot.role) };
+    const s = ensurePlayerStats(p);
+    return {
+      ...p,
+      stats: s,
+      side,
+      num: i + 1,
+      homeX: slot.x,
+      homeY: slot.y,
+      x: slot.x * 960,
+      y: slot.y * 540,
+      vx: 0,
+      vy: 0,
+      stamina: 100,
+      cooldown: 0,
+      skillTimer: 0
+    };
+  });
+}
+
+function startPlayableMatch() {
+  const userLeague = state.clubs["zvx"].league;
+  const maxWeeks = userLeague === "PL" ? 38 : 46;
+  if (state.week > maxWeeks) return;
+
+  const roundMatches = userLeague === "PL" ? state.plFixtures[state.week - 1] : state.chFixtures[state.week - 1];
+  const fix = roundMatches.find(m => m.home === "zvx" || m.away === "zvx");
+  const oppId = fix.home === "zvx" ? fix.away : fix.home;
+  const oppClub = state.clubs[oppId];
+  const rel = getRelationship(oppId);
+  const tc = getTacticConfig();
+
+  const homePlayers = buildPitchSquad("zvx", "home");
+  const awayPlayers = buildPitchSquad(oppId, "away");
+
+  matchEngine = {
+    oppId,
+    oppName: oppClub.name,
+    relLabel: rel.label,
+    hg: 0,
+    ag: 0,
+    minute: 0,
+    paused: false,
+    showRadar: true,
+    trapTimer: 0,
+    pressTimer: 0,
+    chargeStart: 0,
+    chargingShoot: false,
+    powerVal: 0,
+    controlledIdx: 9, // start on central forward
+    ball: {
+      x: 480,
+      y: 270,
+      vx: 0,
+      vy: 0,
+      owner: null, // { side, idx } or null
+      lastUserTouchIdx: 9,
+      lastAssistIdx: null
+    },
+    tactic: { ...tc },
+    homePlayers,
+    awayPlayers,
+    eventBanner: `${rel.label !== "Neutral" ? rel.label.toUpperCase() + "! " : ""}Kick-Off: Zavx United vs ${oppClub.name}`
+  };
+
+  // Give Zavx kick-off ball
+  matchEngine.ball.owner = { side: "home", idx: 9 };
+  renderControlsStrip();
+  document.getElementById("match-overlay").classList.remove("hidden");
+  lastFrameTime = performance.now();
+  if (matchRafId) cancelAnimationFrame(matchRafId);
+  matchRafId = requestAnimationFrame(loopMatch);
+}
+
+function toggleMatchPause() {
+  if (!matchEngine) return;
+  matchEngine.paused = !matchEngine.paused;
+}
+
+function finishPlayableMatch(applyResult) {
+  if (matchRafId) {
+    cancelAnimationFrame(matchRafId);
+    matchRafId = null;
+  }
+  const finalHg = matchEngine ? matchEngine.hg : 0;
+  const finalAg = matchEngine ? matchEngine.ag : 0;
+  matchEngine = null;
+  pressedCodes.clear();
+  document.getElementById("match-overlay").classList.add("hidden");
+
+  if (applyResult) {
+    simulateWeek({ hg: finalHg, ag: finalAg });
+  }
+}
+
+function getControlledPlayer() {
+  if (!matchEngine) return null;
+  return matchEngine.homePlayers[matchEngine.controlledIdx] || matchEngine.homePlayers[0];
+}
+
+function switchClosestHomePlayer() {
+  if (!matchEngine) return;
+  const bx = matchEngine.ball.x;
+  const by = matchEngine.ball.y;
+  let bestIdx = matchEngine.controlledIdx;
+  let bestDist = Infinity;
+  matchEngine.homePlayers.forEach((p, idx) => {
+    if (p.pos === "GK" && bx < 420) return;
+    const d = Math.hypot(p.x - bx, p.y - by);
+    if (d < bestDist) {
+      bestDist = d;
+      bestIdx = idx;
+    }
+  });
+  matchEngine.controlledIdx = bestIdx;
+}
+
+function executePass(kind = "ground") {
+  if (!matchEngine || matchEngine.paused) return;
+  const b = matchEngine.ball;
+  if (!b.owner || b.owner.side !== "home") return;
+  const passer = matchEngine.homePlayers[b.owner.idx];
+  const pas = passer.stats.pas;
+
+  let aimX = 1, aimY = 0;
+  const kb = getKeybinds();
+  let dx = 0, dy = 0;
+  if (pressedCodes.has("KeyW") || pressedCodes.has("ArrowUp")) dy -= 1;
+  if (pressedCodes.has("KeyS") || pressedCodes.has("ArrowDown")) dy += 1;
+  if (pressedCodes.has("KeyA") || pressedCodes.has("ArrowLeft")) dx -= 1;
+  if (pressedCodes.has("KeyD") || pressedCodes.has("ArrowRight")) dx += 1;
+  if (dx !== 0 || dy !== 0) {
+    const len = Math.hypot(dx, dy);
+    aimX = dx / len;
+    aimY = dy / len;
+  }
+
+  // Pick best teammate along aim direction
+  let bestIdx = -1;
+  let bestScore = -Infinity;
+  matchEngine.homePlayers.forEach((p, idx) => {
+    if (idx === b.owner.idx) return;
+    const vx = p.x - passer.x;
+    const vy = p.y - passer.y;
+    const dist = Math.hypot(vx, vy);
+    if (dist < 25) return;
+    const dot = (vx / dist) * aimX + (vy / dist) * aimY;
+    const forwardBias = kind === "through" ? (p.x - passer.x) * 0.015 : 0;
+    const score = dot * 120 - dist * 0.08 + forwardBias;
+    if (score > bestScore) {
+      bestScore = score;
+      bestIdx = idx;
+    }
+  });
+
+  if (bestIdx === -1) return;
+  const target = matchEngine.homePlayers[bestIdx];
+  const lead = kind === "through" ? 55 : kind === "cross" ? 30 : 12;
+  const tx = clamp(target.x + aimX * lead, 40, 920);
+  const ty = clamp(target.y + aimY * lead, 36, 504);
+  const dist = Math.max(10, Math.hypot(tx - passer.x, ty - passer.y));
+  const speed = (kind === "through" ? 490 : kind === "cross" ? 470 : 420) * (0.82 + pas / 380);
+  const errSpread = ((100 - pas) / 100) * 0.16;
+  const angle = Math.atan2(ty - passer.y, tx - passer.x) + (Math.random() - 0.5) * errSpread;
+
+  b.lastAssistIdx = b.owner.idx;
+  b.owner = null;
+  b.vx = Math.cos(angle) * speed;
+  b.vy = Math.sin(angle) * speed;
+  passer.cooldown = 0.25;
+  matchEngine.controlledIdx = bestIdx;
+}
+
+function releaseShot(powerRatio) {
+  if (!matchEngine || matchEngine.paused) return;
+  const b = matchEngine.ball;
+  const shooter = b.owner && b.owner.side === "home"
+    ? matchEngine.homePlayers[b.owner.idx]
+    : getControlledPlayer();
+  if (!shooter) return;
+
+  const distToBall = Math.hypot(b.x - shooter.x, b.y - shooter.y);
+  if (distToBall > 34) return;
+
+  const sho = shooter.stats.sho;
+  const finesse = pressedCodes.has(getKeybinds().finesseModifier);
+  const aimY = (pressedCodes.has("KeyW") || pressedCodes.has("ArrowUp")) ? -1
+    : (pressedCodes.has("KeyS") || pressedCodes.has("ArrowDown")) ? 1
+    : (Math.random() < 0.5 ? -0.6 : 0.6);
+
+  const goalX = 946;
+  const goalY = 270 + aimY * (finesse ? 52 : 64);
+  const pwr = clamp(powerRatio, 0.25, 1.0);
+  const shotSpeed = (440 + pwr * 260) * (0.85 + sho / 420);
+
+  const errFactor = ((100 - sho) / 100) * (finesse ? 0.11 : 0.19) * (0.6 + pwr * 0.5);
+  const angle = Math.atan2(goalY - b.y, goalX - b.x) + (Math.random() - 0.5) * errFactor;
+
+  b.owner = null;
+  b.vx = Math.cos(angle) * shotSpeed;
+  b.vy = Math.sin(angle) * shotSpeed;
+  b.lastUserTouchIdx = shooter.num - 1;
+  shooter.cooldown = 0.3;
+  matchEngine.eventBanner = `${shooter.name} fires ${finesse ? "a finesse effort" : "a strike"}!`;
+}
+
+function performDefensiveAction(kind) {
+  if (!matchEngine || matchEngine.paused) return;
+  const p = getControlledPlayer();
+  if (!p) return;
+  const b = matchEngine.ball;
+  const dist = Math.hypot(b.x - p.x, b.y - p.y);
+
+  if (kind === "tackle" || kind === "slide") {
+    const lunge = kind === "slide" ? 44 : 26;
+    const ang = Math.atan2(b.y - p.y, b.x - p.x);
+    p.vx += Math.cos(ang) * lunge * 5;
+    p.vy += Math.sin(ang) * lunge * 5;
+    p.cooldown = kind === "slide" ? 0.55 : 0.3;
+    const defSkill = (p.stats.def + p.stats.phy) / 2;
+    if (dist < lunge + 16 && Math.random() < clamp(0.32 + (defSkill - 70) * 0.012, 0.15, 0.75)) {
+      if (b.owner && b.owner.side === "away") {
+        b.owner = { side: "home", idx: matchEngine.controlledIdx };
+        matchEngine.eventBanner = `${p.name} wins possession with a clean ${kind === "slide" ? "slide tackle" : "challenge"}!`;
+      }
+    }
+  }
+}
+
+function handleMatchActionKey(code) {
+  if (!matchEngine) return;
+  const kb = getKeybinds();
+
+  if (code === kb.pause || code === "Escape") {
+    toggleMatchPause();
+    return;
+  }
+  if (matchEngine.paused) return;
+
+  if (code === kb.toggleOverlay) {
+    matchEngine.showRadar = !matchEngine.showRadar;
+  } else if (code === kb.mentalityDown) {
+    matchEngine.tactic.attackLine = clampLine(matchEngine.tactic.attackLine - 5, 50);
+    matchEngine.tactic.playLine = clampLine(matchEngine.tactic.playLine - 5, 50);
+    matchEngine.tactic.defLine = clampLine(matchEngine.tactic.defLine - 5, 50);
+    matchEngine.eventBanner = `Lines lowered (-5): A${matchEngine.tactic.attackLine}/P${matchEngine.tactic.playLine}/D${matchEngine.tactic.defLine}`;
+  } else if (code === kb.mentalityUp) {
+    matchEngine.tactic.attackLine = clampLine(matchEngine.tactic.attackLine + 5, 50);
+    matchEngine.tactic.playLine = clampLine(matchEngine.tactic.playLine + 5, 50);
+    matchEngine.tactic.defLine = clampLine(matchEngine.tactic.defLine + 5, 50);
+    matchEngine.eventBanner = `Lines raised (+5): A${matchEngine.tactic.attackLine}/P${matchEngine.tactic.playLine}/D${matchEngine.tactic.defLine}`;
+  } else if (code === kb.resetLines) {
+    matchEngine.tactic.attackLine = 50;
+    matchEngine.tactic.playLine = 50;
+    matchEngine.tactic.defLine = 50;
+    matchEngine.eventBanner = "Lines reset to 50 / 50 / 50";
+  } else if (code === kb.offsideTrap) {
+    matchEngine.trapTimer = 2.4;
+    matchEngine.tactic.defLine = clampLine(matchEngine.tactic.defLine + 12, 50);
+    matchEngine.eventBanner = "Offside Trap sprung! Backline steps up sharply!";
+  } else if (code === kb.teamPress) {
+    matchEngine.pressTimer = 4.0;
+    matchEngine.eventBanner = "Team Press active! High intensity swarm!";
+  } else if (code === kb.shiftAttack) {
+    const order = ["Attacking Width", "Half-Spaces", "Overloads", "Getting in Behind"];
+    const next = order[(order.indexOf(matchEngine.tactic.attack) + 1) % order.length];
+    matchEngine.tactic.attack = next;
+    matchEngine.eventBanner = `Attacking Focus: ${next}`;
+  } else if (code === kb.switchOrRun) {
+    if (matchEngine.ball.owner && matchEngine.ball.owner.side === "home") {
+      matchEngine.eventBanner = "Forward runner triggered into space!";
+    } else {
+      switchClosestHomePlayer();
+    }
+  } else if (code === kb.passOrTackle) {
+    if (matchEngine.ball.owner && matchEngine.ball.owner.side === "home") executePass("ground");
+    else performDefensiveAction("tackle");
+  } else if (code === kb.throughOrClear) {
+    if (matchEngine.ball.owner && matchEngine.ball.owner.side === "home") executePass("through");
+    else performDefensiveAction("tackle");
+  } else if (code === kb.crossOrSlide) {
+    if (matchEngine.ball.owner && matchEngine.ball.owner.side === "home") executePass("cross");
+    else performDefensiveAction("slide");
+  } else if (code === kb.skillMove) {
+    const p = getControlledPlayer();
+    if (p) {
+      p.skillTimer = 0.45;
+      p.vx *= 1.35;
+      p.vy *= 1.35;
+      matchEngine.eventBanner = `${p.name} pulls off a quick skill move! (DRI ${p.stats.dri})`;
+    }
+  } else if (code === kb.shoot) {
+    if (!matchEngine.chargingShoot) {
+      matchEngine.chargingShoot = true;
+      matchEngine.chargeStart = performance.now();
+    }
+  }
+}
+
+function updateMatchStep(dt) {
+  if (!matchEngine || matchEngine.paused) return;
+
+  // Advance clock (~90 real seconds = 90 match minutes)
+  matchEngine.minute += dt * 1.0;
+  if (matchEngine.minute >= 90) {
+    matchEngine.minute = 90;
+    finishPlayableMatch(true);
+    return;
+  }
+
+  if (matchEngine.trapTimer > 0) matchEngine.trapTimer = Math.max(0, matchEngine.trapTimer - dt);
+  if (matchEngine.pressTimer > 0) matchEngine.pressTimer = Math.max(0, matchEngine.pressTimer - dt);
+
+  if (matchEngine.chargingShoot) {
+    matchEngine.powerVal = clamp((performance.now() - matchEngine.chargeStart) / 650, 0, 1);
+  } else {
+    matchEngine.powerVal = Math.max(0, matchEngine.powerVal - dt * 2.5);
+  }
+
+  const kb = getKeybinds();
+  const tc = matchEngine.tactic;
+  const b = matchEngine.ball;
+  const ctrl = getControlledPlayer();
+  const sprinting = pressedCodes.has(kb.sprint) && ctrl && ctrl.stamina > 5;
+  const shielding = pressedCodes.has(kb.shieldOrJockey);
+  const rushingGk = pressedCodes.has(kb.gkRush);
+  const secondPress = pressedCodes.has(kb.secondPressOrOneTwo);
+
+  // Line positions on pitch (0..100 -> x coords)
+  const defLineX = 150 + (tc.defLine / 100) * 340;
+  const playLineX = 280 + (tc.playLine / 100) * 440;
+  const atkLineX = 480 + (tc.attackLine / 100) * 410;
+  const maxLine = Math.max(tc.attackLine, tc.playLine, tc.defLine);
+
+  // Move controlled home player
+  if (ctrl) {
+    let mx = 0, my = 0;
+    if (pressedCodes.has("KeyW") || pressedCodes.has("ArrowUp")) my -= 1;
+    if (pressedCodes.has("KeyS") || pressedCodes.has("ArrowDown")) my += 1;
+    if (pressedCodes.has("KeyA") || pressedCodes.has("ArrowLeft")) mx -= 1;
+    if (pressedCodes.has("KeyD") || pressedCodes.has("ArrowRight")) mx += 1;
+    if (mx !== 0 || my !== 0) {
+      const len = Math.hypot(mx, my);
+      mx /= len; my /= len;
+      const pacMult = 0.78 + (ctrl.stats.pac / 100) * 0.45;
+      const sprintMult = sprinting ? 1.34 : shielding ? 0.68 : 1.0;
+      const spd = 165 * pacMult * sprintMult;
+      ctrl.vx = mx * spd;
+      ctrl.vy = my * spd;
+      if (sprinting) {
+        const drain = maxLine >= 85 ? 11.5 : 8.0;
+        ctrl.stamina = Math.max(0, ctrl.stamina - drain * dt);
+      } else {
+        ctrl.stamina = Math.min(100, ctrl.stamina + 2.5 * dt);
+      }
+    } else {
+      ctrl.vx *= 0.82;
+      ctrl.vy *= 0.82;
+      ctrl.stamina = Math.min(100, ctrl.stamina + 3.5 * dt);
+    }
+    ctrl.x = clamp(ctrl.x + ctrl.vx * dt, 24, 936);
+    ctrl.y = clamp(ctrl.y + ctrl.vy * dt, 26, 514);
+    if (ctrl.cooldown > 0) ctrl.cooldown = Math.max(0, ctrl.cooldown - dt);
+    if (ctrl.skillTimer > 0) ctrl.skillTimer = Math.max(0, ctrl.skillTimer - dt);
+  }
+
+  // Move AI home teammates
+  let secondPresserIdx = -1;
+  if (secondPress) {
+    let bestD = Infinity;
+    matchEngine.homePlayers.forEach((p, idx) => {
+      if (idx === matchEngine.controlledIdx || p.pos === "GK") return;
+      const d = Math.hypot(p.x - b.x, p.y - b.y);
+      if (d < bestD) { bestD = d; secondPresserIdx = idx; }
+    });
+  }
+
+  matchEngine.homePlayers.forEach((p, idx) => {
+    if (idx === matchEngine.controlledIdx) return;
+    if (p.cooldown > 0) p.cooldown = Math.max(0, p.cooldown - dt);
+
+    let tx = p.homeX * 960;
+    let ty = p.homeY * 540;
+
+    if (p.pos === "GK") {
+      tx = rushingGk ? clamp(b.x * 0.45, 55, 290) : 52;
+      ty = clamp(b.y, 215, 325);
+    } else if (p.pos === "DEF") {
+      tx = clamp(defLineX + (p.homeX - 0.21) * 140, 95, 620);
+      ty = clamp(p.homeY * 540 + (b.y - 270) * 0.25, 45, 495);
+    } else if (p.pos === "MID") {
+      tx = clamp(playLineX + (p.homeX - 0.43) * 160, 180, 780);
+      ty = clamp(p.homeY * 540 + (b.y - 270) * 0.35, 45, 495);
+    } else {
+      tx = clamp(atkLineX + (p.homeX - 0.70) * 140, 320, 910);
+      ty = clamp(p.homeY * 540 + (b.y - 270) * 0.3, 45, 495);
+    }
+
+    if (idx === secondPresserIdx || (matchEngine.pressTimer > 0 && idx === ((matchEngine.controlledIdx + 1) % 11) && p.pos !== "GK")) {
+      tx = b.x;
+      ty = b.y;
+    }
+
+    const ang = Math.atan2(ty - p.y, tx - p.x);
+    const dist = Math.hypot(tx - p.x, ty - p.y);
+    const spd = Math.min(145 * (0.8 + p.stats.pac / 120), dist * 3.2);
+    p.x = clamp(p.x + Math.cos(ang) * spd * dt, 24, 936);
+    p.y = clamp(p.y + Math.sin(ang) * spd * dt, 26, 514);
+  });
+
+  // Move away AI players & AI attacks
+  const oppOvr = getTeamRating(matchEngine.oppId);
+  const spaceBehindPenalty = clamp((tc.defLine - 65) / 35, 0, 1);
+  const maxLineCounterBoost = maxLine >= 85 ? 1.45 : 1.0;
+
+  matchEngine.awayPlayers.forEach((p, idx) => {
+    if (p.cooldown > 0) p.cooldown = Math.max(0, p.cooldown - dt);
+    let tx = p.homeX * 960;
+    let ty = p.homeY * 540;
+
+    if (p.pos === "GK") {
+      tx = 908;
+      ty = clamp(b.y, 215, 325);
+    } else if (b.owner && b.owner.side === "away" && b.owner.idx === idx) {
+      // Carry ball toward Zavx goal (left, x=14)
+      tx = 40;
+      ty = 270 + Math.sin(matchEngine.minute * 0.4 + idx) * 95;
+      const carrySpd = (115 + (oppOvr - 70) * 2.2) * (1 + spaceBehindPenalty * 0.35 * maxLineCounterBoost);
+      const ang = Math.atan2(ty - p.y, tx - p.x);
+      p.x += Math.cos(ang) * carrySpd * dt;
+      p.y += Math.sin(ang) * carrySpd * dt;
+
+      // Pass or shoot
+      if (p.x < 260 && Math.random() < 0.035) {
+        const shotAng = Math.atan2(270 + rand(-55, 55) - p.y, 14 - p.x);
+        b.owner = null;
+        b.vx = Math.cos(shotAng) * (430 + (oppOvr - 70) * 5);
+        b.vy = Math.sin(shotAng) * (430 + (oppOvr - 70) * 5);
+        p.cooldown = 0.4;
+      } else if (Math.random() < 0.022) {
+        const mate = matchEngine.awayPlayers.find((m, mIdx) => mIdx !== idx && m.pos !== "GK" && m.x < p.x + 80);
+        if (mate) {
+          const passAng = Math.atan2(mate.y - p.y, mate.x - p.x);
+          b.owner = null;
+          b.vx = Math.cos(passAng) * 390;
+          b.vy = Math.sin(passAng) * 390;
+          p.cooldown = 0.35;
+        }
+      }
+      return;
+    } else {
+      // Shift toward ball when away has possession; otherwise hold shape
+      const hasBall = b.owner && b.owner.side === "away";
+      const shift = hasBall ? -140 - spaceBehindPenalty * 90 : 60;
+      tx = clamp(p.homeX * 960 + shift, 80, 880);
+      ty = clamp(p.homeY * 540 + (b.y - 270) * 0.3, 40, 500);
+    }
+
+    const ang = Math.atan2(ty - p.y, tx - p.x);
+    const dist = Math.hypot(tx - p.x, ty - p.y);
+    const spd = Math.min(130 + (oppOvr - 75) * 1.8, dist * 3.0);
+    p.x = clamp(p.x + Math.cos(ang) * spd * dt, 24, 936);
+    p.y = clamp(p.y + Math.sin(ang) * spd * dt, 26, 514);
+  });
+
+  // Update ball position & interceptions
+  if (b.owner) {
+    const carrier = b.owner.side === "home"
+      ? matchEngine.homePlayers[b.owner.idx]
+      : matchEngine.awayPlayers[b.owner.idx];
+    const dirX = b.owner.side === "home" ? 9 : -9;
+    b.x = carrier.x + dirX;
+    b.y = carrier.y;
+  } else {
+    b.x += b.vx * dt;
+    b.y += b.vy * dt;
+    b.vx *= Math.pow(0.45, dt);
+    b.vy *= Math.pow(0.45, dt);
+
+    // Check goals
+    if (b.x >= 936 && b.y >= 224 && b.y <= 316) {
+      matchEngine.hg += 1;
+      const scorer = matchEngine.homePlayers[b.lastUserTouchIdx] || getControlledPlayer();
+      matchEngine.eventBanner = `GOAL! ${scorer.name} scores for Zavx United! (${matchEngine.hg} - ${matchEngine.ag})`;
+      resetBallToCenter("away");
+      return;
+    }
+    if (b.x <= 24 && b.y >= 224 && b.y <= 316) {
+      matchEngine.ag += 1;
+      matchEngine.eventBanner = `GOAL! ${matchEngine.oppName} strike to make it ${matchEngine.hg} - ${matchEngine.ag}`;
+      resetBallToCenter("home");
+      return;
+    }
+
+    // Touchlines
+    if (b.y < 24 || b.y > 516) {
+      b.y = clamp(b.y, 24, 516);
+      b.vy *= -0.7;
+    }
+    if (b.x < 18 || b.x > 942) {
+      b.x = clamp(b.x, 18, 942);
+      b.vx *= -0.6;
+    }
+
+    // Check player pickup
+    const ballSpeed = Math.hypot(b.vx, b.vy);
+    if (ballSpeed < 340) {
+      for (let i = 0; i < matchEngine.homePlayers.length; i++) {
+        const hp = matchEngine.homePlayers[i];
+        if (hp.cooldown <= 0 && Math.hypot(hp.x - b.x, hp.y - b.y) < 16) {
+          b.owner = { side: "home", idx: i };
+          matchEngine.controlledIdx = i;
+          break;
+        }
+      }
+      if (!b.owner) {
+        for (let i = 0; i < matchEngine.awayPlayers.length; i++) {
+          const ap = matchEngine.awayPlayers[i];
+          if (ap.cooldown <= 0 && Math.hypot(ap.x - b.x, ap.y - b.y) < 16) {
+            b.owner = { side: "away", idx: i };
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  // Update HUD
+  document.getElementById("hud-score").innerHTML =
+    `Zavx United ${matchEngine.hg} - ${matchEngine.ag} ${matchEngine.oppName} <span class="clock">${Math.floor(matchEngine.minute)}'</span>`;
+  document.getElementById("hud-sub").textContent =
+    `${matchEngine.eventBanner} • Controlled: ${ctrl ? ctrl.name + " (" + ctrl.pos + ")" : "—"} • Stamina: ${ctrl ? Math.round(ctrl.stamina) : 100}%`;
+  document.getElementById("hud-power-bar").style.width = `${Math.round(matchEngine.powerVal * 100)}%`;
+}
+
+function resetBallToCenter(kickoffSide) {
+  if (!matchEngine) return;
+  matchEngine.ball.x = 480;
+  matchEngine.ball.y = 270;
+  matchEngine.ball.vx = 0;
+  matchEngine.ball.vy = 0;
+  matchEngine.ball.owner = { side: kickoffSide, idx: 9 };
+  if (kickoffSide === "home") matchEngine.controlledIdx = 9;
+}
+
+function drawPitch() {
+  const canvas = document.getElementById("pitch-canvas");
+  if (!canvas || !matchEngine) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+
+  // Grass stripes
+  ctx.fillStyle = "#0f4222";
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#134d28";
+  for (let i = 0; i < 12; i += 2) {
+    ctx.fillRect((W / 12) * i, 0, W / 12, H);
+  }
+
+  // Markings
+  ctx.strokeStyle = "rgba(255,255,255,0.55)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(24, 24, W - 48, H - 48);
+  ctx.beginPath();
+  ctx.moveTo(W / 2, 24);
+  ctx.lineTo(W / 2, H - 24);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(W / 2, H / 2, 62, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Penalty boxes
+  ctx.strokeRect(24, 130, 125, 280);
+  ctx.strokeRect(W - 149, 130, 125, 280);
+
+  // Goals
+  ctx.fillStyle = "rgba(255,255,255,0.22)";
+  ctx.fillRect(8, 224, 16, 92);
+  ctx.fillRect(W - 24, 224, 16, 92);
+
+  // Optional tactical line guides
+  if (matchEngine.showRadar) {
+    const tc = matchEngine.tactic;
+    const defLineX = 150 + (tc.defLine / 100) * 340;
+    const playLineX = 280 + (tc.playLine / 100) * 440;
+
+    ctx.save();
+    ctx.setLineDash([6, 6]);
+    ctx.strokeStyle = tc.defLine >= 80 ? "rgba(248,113,113,0.75)" : "rgba(192,132,252,0.5)";
+    ctx.beginPath();
+    ctx.moveTo(defLineX, 24);
+    ctx.lineTo(defLineX, H - 24);
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(52,211,153,0.45)";
+    ctx.beginPath();
+    ctx.moveTo(playLineX, 24);
+    ctx.lineTo(playLineX, H - 24);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Away players
+  matchEngine.awayPlayers.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 12, 0, Math.PI * 2);
+    ctx.fillStyle = p.pos === "GK" ? "#fbbf24" : "#ef4444";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#ffffff";
+    ctx.stroke();
+
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 10px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(p.pos, p.x, p.y);
+  });
+
+  // Home players (Zavx United)
+  matchEngine.homePlayers.forEach((p, idx) => {
+    const isCtrl = idx === matchEngine.controlledIdx;
+    if (isCtrl) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 17, 0, Math.PI * 2);
+      ctx.strokeStyle = "#f472b6";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 12, 0, Math.PI * 2);
+    ctx.fillStyle = p.pos === "GK" ? "#38bdf8" : "#9333ea";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#ffffff";
+    ctx.stroke();
+
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 10px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(p.pos, p.x, p.y);
+  });
+
+  // Ball
+  ctx.beginPath();
+  ctx.arc(matchEngine.ball.x, matchEngine.ball.y, 6.5, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+  ctx.strokeStyle = "#090412";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  if (matchEngine.paused) {
+    ctx.fillStyle = "rgba(6, 2, 14, 0.72)";
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 28px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("MATCH PAUSED", W / 2, H / 2 - 10);
+    ctx.font = "14px sans-serif";
+    ctx.fillStyle = "#e9d5ff";
+    ctx.fillText(`Press ${formatCode(getKeybinds().pause)} to resume`, W / 2, H / 2 + 18);
+  }
+}
+
+function loopMatch(now) {
+  const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+  lastFrameTime = now;
+  updateMatchStep(dt);
+  drawPitch();
+  matchRafId = requestAnimationFrame(loopMatch);
+}
+
+// Global keyboard listener for rebinding & live match
+window.addEventListener("keydown", e => {
+  if (listeningAction) {
+    e.preventDefault();
+    state.keybinds = getKeybinds();
+    state.keybinds[listeningAction] = e.code;
+    const doneAction = listeningAction;
+    listeningAction = null;
+    saveState();
+    document.getElementById("keybind-status").textContent =
+      `Bound ${KEYBIND_LABELS[doneAction]} to ${formatCode(e.code)}.`;
+    renderKeybindList();
+    renderControlsStrip();
+    return;
+  }
+
+  if (!matchEngine) return;
+  const tag = e.target && e.target.tagName;
+  if (tag === "INPUT" || tag === "SELECT") return;
+
+  const isFirstPress = !pressedCodes.has(e.code);
+  pressedCodes.add(e.code);
+
+  if (isFirstPress) {
+    handleMatchActionKey(e.code);
+  }
+});
+
+window.addEventListener("keyup", e => {
+  pressedCodes.delete(e.code);
+  if (!matchEngine) return;
+  const kb = getKeybinds();
+  if (e.code === kb.shoot && matchEngine.chargingShoot) {
+    const pwr = matchEngine.powerVal;
+    matchEngine.chargingShoot = false;
+    matchEngine.powerVal = 0;
+    releaseShot(pwr);
+  }
+});
 
 if (!loadState()) {
   initNewCareer();
