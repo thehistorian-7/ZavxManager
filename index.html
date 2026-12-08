@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zavx FC Manager — Liquid Pitch Edition</title>
+  <title>Zavx FC Manager</title>
   <style>
     :root {
       --bg: #07030e;
@@ -113,7 +113,16 @@
       box-shadow: 0 8px 30px rgba(0,0,0,0.35);
       margin-bottom: 18px;
     }
-    .card h2 { font-size: 1.05rem; margin-bottom: 12px; color: #e9d5ff; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: #e9d5ff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .btn {
       background: linear-gradient(135deg, #9333ea, #6b21a8);
       color: #fff;
@@ -286,99 +295,6 @@
     .status-ok { color: var(--green); font-size: 0.84rem; margin-top: 8px; }
     .status-err { color: var(--red); font-size: 0.84rem; margin-top: 8px; }
     .hidden { display: none; }
-
-    /* PLAYABLE LIQUID PITCH OVERLAY */
-    #match-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 2, 12, 0.96);
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 14px;
-      overflow-y: auto;
-    }
-    #match-overlay.hidden { display: none; }
-    .match-shell {
-      width: 100%;
-      max-width: 1120px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .match-top-hud {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .score-banner {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #fff;
-    }
-    .score-banner span.clock {
-      color: var(--amber);
-      margin-left: 10px;
-      font-variant-numeric: tabular-nums;
-    }
-    .pitch-wrap {
-      position: relative;
-      width: 100%;
-      background: #0c3d1e;
-      border: 2px solid rgba(192, 132, 252, 0.45);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    canvas#pitch-canvas {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .power-meter {
-      width: 140px;
-      height: 10px;
-      background: rgba(255,255,255,0.14);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.22);
-    }
-    .power-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #34d399, #fbbf24, #ef4444);
-      transition: width 0.04s linear;
-    }
-    .controls-strip {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .keycap {
-      display: inline-block;
-      background: rgba(168, 85, 247, 0.24);
-      border: 1px solid rgba(216, 180, 254, 0.35);
-      color: #fff;
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-weight: 700;
-      font-size: 0.74rem;
-    }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -471,7 +387,6 @@
           <h2>Next Fixture <span id="dash-comp-tag" style="font-size:0.78rem;color:var(--accent-2)">Premier League</span></h2>
           <div class="fixture-hero" id="next-fixture-box"></div>
           <div class="sim-bar">
-            <button class="btn btn-green" id="btn-play-match" onclick="startPlayableMatch()">▶ Play Liquid Match</button>
             <button class="btn" id="btn-sim-week" onclick="simulateWeek()">Sim Matchweek</button>
             <button class="btn btn-secondary" id="btn-sim-5" onclick="simulateMulti(5)">Sim 5 Weeks</button>
             <button class="btn btn-secondary" id="btn-sim-season" onclick="simulateRestOfSeason()">Sim to Season End</button>
@@ -583,7 +498,7 @@
       <div class="status-err" id="tactic-risk-warning" style="margin-bottom:10px;color:var(--amber);"></div>
 
       <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">
-        Players have generated <strong>PAC</strong> (Pace), <strong>SHO</strong> (Shooting), <strong>PAS</strong> (Passing), <strong>DRI</strong> (Dribbling), <strong>DEF</strong> (Defending), and <strong>PHY</strong> (Physical) ratings that directly drive liquid momentum, shot power, passes, tackles, and stamina.
+        Players have generated <strong>PAC</strong> (Pace), <strong>SHO</strong> (Shooting), <strong>PAS</strong> (Passing), <strong>DRI</strong> (Dribbling), <strong>DEF</strong> (Defending), and <strong>PHY</strong> (Physical) ratings that shape simulation outcomes.
       </p>
       <div style="overflow-x:auto">
         <table id="squad-table"></table>
@@ -752,33 +667,6 @@
   </section>
 </main>
 
-<!-- PLAYABLE LIQUID 2D MATCH OVERLAY -->
-<div id="match-overlay" class="hidden">
-  <div class="match-shell">
-    <div class="match-top-hud">
-      <div>
-        <div class="score-banner" id="hud-score">Zavx United 0 - 0 Opponent <span class="clock" id="hud-clock">00'</span></div>
-        <div style="font-size:0.76rem;color:var(--muted)" id="hud-sub">Controlled: — • Stamina: 100%</div>
-      </div>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <div>
-          <div style="font-size:0.7rem;color:var(--muted);margin-bottom:2px;">Shot / Kick Power</div>
-          <div class="power-meter"><div class="power-fill" id="hud-power-bar"></div></div>
-        </div>
-        <button class="btn btn-secondary btn-sm" onclick="toggleMatchPause()">Pause (F)</button>
-        <button class="btn btn-secondary btn-sm" onclick="openKeybindModal()">Keybinds</button>
-        <button class="btn btn-gold btn-sm" id="btn-finish-match" onclick="finishPlayableMatch(true)">Sim Rest / Full Time</button>
-      </div>
-    </div>
-
-    <div class="pitch-wrap">
-      <canvas id="pitch-canvas" width="960" height="540"></canvas>
-    </div>
-
-    <div class="controls-strip" id="live-controls-bar"></div>
-  </div>
-</div>
-
 <!-- KEYBIND CUSTOMIZATION MODAL -->
 <div id="keybind-modal" class="modal-backdrop hidden">
   <div class="modal-card">
@@ -866,7 +754,6 @@ const EURO_GIANTS = [
 ];
 
 const DEFAULT_KEYBINDS = {
-  // Tier 1: Most Accessible & Essential
   sprint: "KeyQ",
   switchOrRun: "KeyE",
   crossOrSlide: "KeyI",
@@ -876,14 +763,10 @@ const DEFAULT_KEYBINDS = {
   passOrTackle: "KeyL",
   mentalityDown: "Digit1",
   mentalityUp: "Digit2",
-
-  // Tier 2: Medium / Situational (Z, X, N, M)
   shieldOrJockey: "KeyZ",
   secondPressOrOneTwo: "KeyX",
   gkRush: "KeyN",
   finesseModifier: "KeyM",
-
-  // Tier 3: Live Tactics & Match Management (T, G, B, Y, H, F, V)
   offsideTrap: "KeyT",
   teamPress: "KeyG",
   shiftAttack: "KeyB",
@@ -917,17 +800,11 @@ const KEYBIND_LABELS = {
 };
 
 const BOOSTER_PASS = "Zizou1";
-const SAVE_KEY = "zavx_fc_manager_v5";
+const SAVE_KEY = "zavx_fc_manager_v6";
 
 let state = null;
 let boosterUnlocked = false;
 let listeningAction = null;
-
-// Liquid pitch match engine state
-let matchEngine = null;
-const pressedCodes = new Set();
-let matchRafId = null;
-let lastFrameTime = 0;
 
 function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -1493,7 +1370,7 @@ function simulateUefaRound(weekNum, newResults) {
   }
 }
 
-function simulateWeek(customUserScore = null) {
+function simulateWeek() {
   const userLeague = state.clubs["zvx"].league;
   const maxWeeks = userLeague === "PL" ? 38 : 46;
   if (state.week > maxWeeks) return;
@@ -1505,15 +1382,7 @@ function simulateWeek(customUserScore = null) {
   if (weekNum <= 38) {
     state.plFixtures[weekNum - 1].forEach(m => {
       if (!m.played) {
-        let hg, ag;
-        if ((m.home === "zvx" || m.away === "zvx") && customUserScore) {
-          hg = customUserScore.hg;
-          ag = customUserScore.ag;
-          creditMatchStats(m.home, hg);
-          creditMatchStats(m.away, ag);
-        } else {
-          ({ hg, ag } = simulateSingleMatch(m.home, m.away));
-        }
+        const { hg, ag } = simulateSingleMatch(m.home, m.away);
         m.played = true; m.hg = hg; m.ag = ag;
         updateTable(state.plTable, m.home, m.away, hg, ag);
         if (m.home === "zvx" || m.away === "zvx") {
@@ -1534,15 +1403,7 @@ function simulateWeek(customUserScore = null) {
   if (weekNum <= 46) {
     state.chFixtures[weekNum - 1].forEach(m => {
       if (!m.played) {
-        let hg, ag;
-        if ((m.home === "zvx" || m.away === "zvx") && customUserScore) {
-          hg = customUserScore.hg;
-          ag = customUserScore.ag;
-          creditMatchStats(m.home, hg);
-          creditMatchStats(m.away, ag);
-        } else {
-          ({ hg, ag } = simulateSingleMatch(m.home, m.away));
-        }
+        const { hg, ag } = simulateSingleMatch(m.home, m.away);
         m.played = true; m.hg = hg; m.ag = ag;
         updateTable(state.chTable, m.home, m.away, hg, ag);
         if (m.home === "zvx" || m.away === "zvx") {
@@ -1559,7 +1420,7 @@ function simulateWeek(customUserScore = null) {
   }
 
   const uefaWeeks = [3, 6, 9, 12, 15, 18, 24, 28, 32, 36];
-  if (state.uefa.comp && !state.uefa.eliminated && !state.uefa.won && uefaWeeks.includes(weekNum) && !customUserScore) {
+  if (state.uefa.comp && !state.uefa.eliminated && !state.uefa.won && uefaWeeks.includes(weekNum)) {
     simulateUefaRound(weekNum, newResults);
   }
 
@@ -1966,7 +1827,6 @@ function renderAll() {
     box.innerHTML = `<div style="color:var(--muted);font-size:0.8rem;">MATCHWEEK ${state.week} OF ${maxWeeks} • <span class="rel-tag ${relCls}">${rel.label} (${rel.score})</span></div><div class="fixture-teams">${hClub.name} (${getTeamRating(hClub.id)} OVR) vs ${aClub.name} (${getTeamRating(aClub.id)} OVR)</div><div style="font-size:0.78rem;color:var(--accent-2)">Tactic: ${getTacticLabel()}</div>`;
   }
 
-  document.getElementById("btn-play-match").disabled = seasonOver;
   document.getElementById("btn-sim-week").disabled = seasonOver;
   document.getElementById("btn-sim-5").disabled = seasonOver;
   document.getElementById("btn-sim-season").disabled = seasonOver;
@@ -1974,7 +1834,7 @@ function renderAll() {
 
   document.getElementById("results-feed").innerHTML = state.resultsLog.length
     ? state.resultsLog.map(r => `<div class="feed-item ${r.highlight ? "highlight" : ""}">${r.text}</div>`).join("")
-    : `<div class="feed-item">No matches simulated yet. Hit <strong>Play Liquid Match</strong> or <strong>Sim Matchweek</strong> to kick off!</div>`;
+    : `<div class="feed-item">No matches simulated yet. Hit <strong>Sim Matchweek</strong> to kick off!</div>`;
 
   document.getElementById("news-feed").innerHTML = state.newsLog.map(n => `<div class="feed-item">${n}</div>`).join("");
 
@@ -2270,9 +2130,7 @@ function renderHistory() {
   `;
 }
 
-// ==========================================
 // CUSTOMIZABLE KEYBINDS MODAL
-// ==========================================
 function getKeybinds() {
   if (!state.keybinds) state.keybinds = { ...DEFAULT_KEYBINDS };
   return { ...DEFAULT_KEYBINDS, ...state.keybinds };
@@ -2288,7 +2146,6 @@ function openKeybindModal() {
 function closeKeybindModal() {
   listeningAction = null;
   document.getElementById("keybind-modal").classList.add("hidden");
-  renderControlsStrip();
 }
 
 function resetKeybinds() {
@@ -2297,7 +2154,6 @@ function resetKeybinds() {
   saveState();
   document.getElementById("keybind-status").textContent = "Restored default accessible keybinds.";
   renderKeybindList();
-  renderControlsStrip();
 }
 
 function renderKeybindList() {
@@ -2322,824 +2178,17 @@ function armRebind(action) {
   renderKeybindList();
 }
 
-function renderControlsStrip() {
-  const el = document.getElementById("live-controls-bar");
-  if (!el) return;
-  const kb = getKeybinds();
-  el.innerHTML = `
-    <div>
-      <span class="keycap">WASD/Arrows</span> Free Move •
-      <span class="keycap">${formatCode(kb.sprint)}</span> Sprint •
-      <span class="keycap">${formatCode(kb.passOrTackle)}</span> Pass/Tackle •
-      <span class="keycap">${formatCode(kb.throughOrClear)}</span> Through/Clear •
-      <span class="keycap">${formatCode(kb.crossOrSlide)}</span> Cross/Slide •
-      <span class="keycap">${formatCode(kb.shoot)}</span> Shoot •
-      <span class="keycap">${formatCode(kb.switchOrRun)}</span> Switch/Run •
-      <span class="keycap">${formatCode(kb.skillMove)}</span> Skill
-    </div>
-    <div>
-      <span class="keycap">${formatCode(kb.shieldOrJockey)}</span> Shield/Jockey •
-      <span class="keycap">${formatCode(kb.secondPressOrOneTwo)}</span> 2nd Press •
-      <span class="keycap">${formatCode(kb.gkRush)}</span> Rush GK •
-      <span class="keycap">${formatCode(kb.mentalityDown)}/${formatCode(kb.mentalityUp)}</span> Lines •
-      <span class="keycap">${formatCode(kb.offsideTrap)}</span> Trap •
-      <span class="keycap">${formatCode(kb.teamPress)}</span> Press •
-      <span class="keycap">${formatCode(kb.toggleOverlay)}</span> Radar •
-      <span class="keycap">${formatCode(kb.pause)}</span> Pause
-    </div>
-  `;
-}
-
-// ==========================================
-// LIQUID MOMENTUM 2D PITCH ENGINE
-// ==========================================
-function buildPitchSquad(clubId, side) {
-  const xi = getStartingXI(clubId);
-  const baseSlots = side === "home"
-    ? [
-        { role: "GK", x: 0.06, y: 0.50 },
-        { role: "DEF", x: 0.22, y: 0.18 },
-        { role: "DEF", x: 0.20, y: 0.39 },
-        { role: "DEF", x: 0.20, y: 0.61 },
-        { role: "DEF", x: 0.22, y: 0.82 },
-        { role: "MID", x: 0.44, y: 0.26 },
-        { role: "MID", x: 0.42, y: 0.50 },
-        { role: "MID", x: 0.44, y: 0.74 },
-        { role: "FWD", x: 0.68, y: 0.22 },
-        { role: "FWD", x: 0.74, y: 0.50 },
-        { role: "FWD", x: 0.68, y: 0.78 }
-      ]
-    : [
-        { role: "GK", x: 0.94, y: 0.50 },
-        { role: "DEF", x: 0.78, y: 0.18 },
-        { role: "DEF", x: 0.80, y: 0.39 },
-        { role: "DEF", x: 0.80, y: 0.61 },
-        { role: "DEF", x: 0.78, y: 0.82 },
-        { role: "MID", x: 0.56, y: 0.26 },
-        { role: "MID", x: 0.58, y: 0.50 },
-        { role: "MID", x: 0.56, y: 0.74 },
-        { role: "FWD", x: 0.32, y: 0.22 },
-        { role: "FWD", x: 0.26, y: 0.50 },
-        { role: "FWD", x: 0.32, y: 0.78 }
-      ];
-
-  return baseSlots.map((slot, i) => {
-    const p = xi[i] || { id: `${side}_${i}`, name: `${slot.role} ${i + 1}`, pos: slot.role, ovr: 74, stats: generateCoreStats(74, slot.role) };
-    const s = ensurePlayerStats(p);
-    return {
-      ...p,
-      stats: s,
-      side,
-      num: i + 1,
-      homeX: slot.x,
-      homeY: slot.y,
-      x: slot.x * 960,
-      y: slot.y * 540,
-      vx: 0,
-      vy: 0,
-      stamina: 100,
-      cooldown: 0,
-      skillTimer: 0,
-      lungeTimer: 0
-    };
-  });
-}
-
-function startPlayableMatch() {
-  const userLeague = state.clubs["zvx"].league;
-  const maxWeeks = userLeague === "PL" ? 38 : 46;
-  if (state.week > maxWeeks) return;
-
-  const roundMatches = userLeague === "PL" ? state.plFixtures[state.week - 1] : state.chFixtures[state.week - 1];
-  const fix = roundMatches.find(m => m.home === "zvx" || m.away === "zvx");
-  const oppId = fix.home === "zvx" ? fix.away : fix.home;
-  const oppClub = state.clubs[oppId];
-  const rel = getRelationship(oppId);
-  const tc = getTacticConfig();
-
-  const homePlayers = buildPitchSquad("zvx", "home");
-  const awayPlayers = buildPitchSquad(oppId, "away");
-
-  matchEngine = {
-    oppId,
-    oppName: oppClub.name,
-    relLabel: rel.label,
-    hg: 0,
-    ag: 0,
-    minute: 0,
-    paused: false,
-    showRadar: false, // Clean uncluttered pitch by default; toggle with V
-    trapTimer: 0,
-    pressTimer: 0,
-    chargeStart: 0,
-    chargingShoot: false,
-    powerVal: 0,
-    controlledIdx: 9,
-    ball: {
-      x: 480,
-      y: 270,
-      vx: 0,
-      vy: 0,
-      owner: { side: "home", idx: 9 },
-      lastUserTouchIdx: 9,
-      trail: []
-    },
-    tactic: { ...tc },
-    homePlayers,
-    awayPlayers,
-    eventBanner: `${rel.label !== "Neutral" ? rel.label.toUpperCase() + "! " : ""}Liquid Kick-Off: Zavx United vs ${oppClub.name}`
-  };
-
-  renderControlsStrip();
-  document.getElementById("match-overlay").classList.remove("hidden");
-  lastFrameTime = performance.now();
-  if (matchRafId) cancelAnimationFrame(matchRafId);
-  matchRafId = requestAnimationFrame(loopMatch);
-}
-
-function toggleMatchPause() {
-  if (!matchEngine) return;
-  matchEngine.paused = !matchEngine.paused;
-}
-
-function finishPlayableMatch(applyResult) {
-  if (matchRafId) {
-    cancelAnimationFrame(matchRafId);
-    matchRafId = null;
-  }
-  const finalHg = matchEngine ? matchEngine.hg : 0;
-  const finalAg = matchEngine ? matchEngine.ag : 0;
-  matchEngine = null;
-  pressedCodes.clear();
-  document.getElementById("match-overlay").classList.add("hidden");
-  if (applyResult) simulateWeek({ hg: finalHg, ag: finalAg });
-}
-
-function getControlledPlayer() {
-  if (!matchEngine) return null;
-  return matchEngine.homePlayers[matchEngine.controlledIdx] || matchEngine.homePlayers[0];
-}
-
-function switchClosestHomePlayer() {
-  if (!matchEngine) return;
-  const bx = matchEngine.ball.x;
-  const by = matchEngine.ball.y;
-  let bestIdx = matchEngine.controlledIdx;
-  let bestDist = Infinity;
-  matchEngine.homePlayers.forEach((p, idx) => {
-    if (p.pos === "GK" && bx > 210) return;
-    const d = Math.hypot(p.x - bx, p.y - by);
-    if (d < bestDist) {
-      bestDist = d;
-      bestIdx = idx;
-    }
-  });
-  matchEngine.controlledIdx = bestIdx;
-}
-
-function executePass(kind = "ground") {
-  if (!matchEngine || matchEngine.paused) return;
-  const b = matchEngine.ball;
-  if (!b.owner || b.owner.side !== "home") return;
-  const passer = matchEngine.homePlayers[b.owner.idx];
-  const pas = passer.stats.pas;
-
-  let aimX = 1, aimY = 0;
-  let dx = 0, dy = 0;
-  if (pressedCodes.has("KeyW") || pressedCodes.has("ArrowUp")) dy -= 1;
-  if (pressedCodes.has("KeyS") || pressedCodes.has("ArrowDown")) dy += 1;
-  if (pressedCodes.has("KeyA") || pressedCodes.has("ArrowLeft")) dx -= 1;
-  if (pressedCodes.has("KeyD") || pressedCodes.has("ArrowRight")) dx += 1;
-  if (dx !== 0 || dy !== 0) {
-    const len = Math.hypot(dx, dy);
-    aimX = dx / len;
-    aimY = dy / len;
-  }
-
-  let bestIdx = -1;
-  let bestScore = -Infinity;
-  matchEngine.homePlayers.forEach((p, idx) => {
-    if (idx === b.owner.idx) return;
-    const vx = p.x - passer.x;
-    const vy = p.y - passer.y;
-    const dist = Math.hypot(vx, vy);
-    if (dist < 22) return;
-    const dot = (vx / dist) * aimX + (vy / dist) * aimY;
-    const forwardBias = kind === "through" ? (p.x - passer.x) * 0.018 : 0;
-    const score = dot * 130 - dist * 0.07 + forwardBias;
-    if (score > bestScore) {
-      bestScore = score;
-      bestIdx = idx;
-    }
-  });
-
-  if (bestIdx === -1) return;
-  const target = matchEngine.homePlayers[bestIdx];
-  const lead = kind === "through" ? 64 : kind === "cross" ? 36 : 14;
-  const tx = clamp(target.x + aimX * lead, 40, 920);
-  const ty = clamp(target.y + aimY * lead, 36, 504);
-  const speed = (kind === "through" ? 530 : kind === "cross" ? 500 : 450) * (0.84 + pas / 360);
-  const errSpread = ((100 - pas) / 100) * 0.14;
-  const angle = Math.atan2(ty - passer.y, tx - passer.x) + (Math.random() - 0.5) * errSpread;
-
-  b.owner = null;
-  b.vx = Math.cos(angle) * speed;
-  b.vy = Math.sin(angle) * speed;
-  passer.cooldown = 0.24;
-  matchEngine.controlledIdx = bestIdx;
-}
-
-function releaseShot(powerRatio) {
-  if (!matchEngine || matchEngine.paused) return;
-  const b = matchEngine.ball;
-  const shooter = b.owner && b.owner.side === "home"
-    ? matchEngine.homePlayers[b.owner.idx]
-    : getControlledPlayer();
-  if (!shooter) return;
-  if (Math.hypot(b.x - shooter.x, b.y - shooter.y) > 36) return;
-
-  const sho = shooter.stats.sho;
-  const finesse = pressedCodes.has(getKeybinds().finesseModifier);
-  const aimY = (pressedCodes.has("KeyW") || pressedCodes.has("ArrowUp")) ? -1
-    : (pressedCodes.has("KeyS") || pressedCodes.has("ArrowDown")) ? 1
-    : (Math.random() < 0.5 ? -0.65 : 0.65);
-
-  const goalX = 946;
-  const goalY = 270 + aimY * (finesse ? 52 : 66);
-  const pwr = clamp(powerRatio, 0.25, 1.0);
-  const shotSpeed = (470 + pwr * 280) * (0.86 + sho / 400);
-  const errFactor = ((100 - sho) / 100) * (finesse ? 0.10 : 0.18) * (0.6 + pwr * 0.5);
-  const angle = Math.atan2(goalY - b.y, goalX - b.x) + (Math.random() - 0.5) * errFactor;
-
-  b.owner = null;
-  b.vx = Math.cos(angle) * shotSpeed;
-  b.vy = Math.sin(angle) * shotSpeed;
-  b.lastUserTouchIdx = shooter.num - 1;
-  shooter.cooldown = 0.28;
-  matchEngine.eventBanner = `${shooter.name} blasts ${finesse ? "a curled finesse shot" : "a powerful strike"}!`;
-}
-
-function performDefensiveAction(kind) {
-  if (!matchEngine || matchEngine.paused) return;
-  const p = getControlledPlayer();
-  if (!p) return;
-  const b = matchEngine.ball;
-  const dist = Math.hypot(b.x - p.x, b.y - p.y);
-  const ang = Math.atan2(b.y - p.y, b.x - p.x);
-  const impulse = kind === "slide" ? 310 : 210;
-
-  p.vx += Math.cos(ang) * impulse;
-  p.vy += Math.sin(ang) * impulse;
-  p.lungeTimer = kind === "slide" ? 0.36 : 0.2;
-  p.cooldown = kind === "slide" ? 0.52 : 0.28;
-
-  const defSkill = (p.stats.def + p.stats.phy) / 2;
-  if (dist < (kind === "slide" ? 52 : 38)) {
-    const winProb = clamp(0.36 + (defSkill - 70) * 0.013, 0.16, 0.80);
-    if (b.owner && b.owner.side === "away" && Math.random() < winProb) {
-      b.owner = { side: "home", idx: matchEngine.controlledIdx };
-      matchEngine.eventBanner = `${p.name} wins the ball with aggressive ${kind === "slide" ? "slide tackle" : "pressure"}!`;
-    } else if (!b.owner && dist < 34) {
-      b.vx += Math.cos(ang) * 190;
-      b.vy += Math.sin(ang) * 190;
-    }
-  }
-}
-
-function handleMatchActionKey(code) {
-  if (!matchEngine) return;
-  const kb = getKeybinds();
-
-  if (code === kb.pause || code === "Escape") {
-    toggleMatchPause();
-    return;
-  }
-  if (matchEngine.paused) return;
-
-  if (code === kb.toggleOverlay) {
-    matchEngine.showRadar = !matchEngine.showRadar;
-  } else if (code === kb.mentalityDown) {
-    matchEngine.tactic.attackLine = clampLine(matchEngine.tactic.attackLine - 5, 50);
-    matchEngine.tactic.playLine = clampLine(matchEngine.tactic.playLine - 5, 50);
-    matchEngine.tactic.defLine = clampLine(matchEngine.tactic.defLine - 5, 50);
-    matchEngine.eventBanner = `Lines lowered (-5): A${matchEngine.tactic.attackLine}/P${matchEngine.tactic.playLine}/D${matchEngine.tactic.defLine}`;
-  } else if (code === kb.mentalityUp) {
-    matchEngine.tactic.attackLine = clampLine(matchEngine.tactic.attackLine + 5, 50);
-    matchEngine.tactic.playLine = clampLine(matchEngine.tactic.playLine + 5, 50);
-    matchEngine.tactic.defLine = clampLine(matchEngine.tactic.defLine + 5, 50);
-    matchEngine.eventBanner = `Lines raised (+5): A${matchEngine.tactic.attackLine}/P${matchEngine.tactic.playLine}/D${matchEngine.tactic.defLine}`;
-  } else if (code === kb.resetLines) {
-    matchEngine.tactic.attackLine = 50;
-    matchEngine.tactic.playLine = 50;
-    matchEngine.tactic.defLine = 50;
-    matchEngine.eventBanner = "Lines reset to 50 / 50 / 50";
-  } else if (code === kb.offsideTrap) {
-    matchEngine.trapTimer = 2.4;
-    matchEngine.tactic.defLine = clampLine(matchEngine.tactic.defLine + 12, 50);
-    matchEngine.eventBanner = "Offside Trap sprung! Backline steps up aggressively!";
-  } else if (code === kb.teamPress) {
-    matchEngine.pressTimer = 4.2;
-    matchEngine.eventBanner = "Gegenpress swarm active!";
-  } else if (code === kb.shiftAttack) {
-    const order = ["Attacking Width", "Half-Spaces", "Overloads", "Getting in Behind"];
-    const next = order[(order.indexOf(matchEngine.tactic.attack) + 1) % order.length];
-    matchEngine.tactic.attack = next;
-    matchEngine.eventBanner = `Attacking Focus: ${next}`;
-  } else if (code === kb.switchOrRun) {
-    if (matchEngine.ball.owner && matchEngine.ball.owner.side === "home") {
-      matchEngine.eventBanner = "Runner triggered into space!";
-    } else {
-      switchClosestHomePlayer();
-    }
-  } else if (code === kb.passOrTackle) {
-    if (matchEngine.ball.owner && matchEngine.ball.owner.side === "home") executePass("ground");
-    else performDefensiveAction("tackle");
-  } else if (code === kb.throughOrClear) {
-    if (matchEngine.ball.owner && matchEngine.ball.owner.side === "home") executePass("through");
-    else performDefensiveAction("tackle");
-  } else if (code === kb.crossOrSlide) {
-    if (matchEngine.ball.owner && matchEngine.ball.owner.side === "home") executePass("cross");
-    else performDefensiveAction("slide");
-  } else if (code === kb.skillMove) {
-    const p = getControlledPlayer();
-    if (p) {
-      p.skillTimer = 0.45;
-      p.vx *= 1.42;
-      p.vy *= 1.42;
-      matchEngine.eventBanner = `${p.name} snaps a skill turn! (DRI ${p.stats.dri})`;
-    }
-  } else if (code === kb.shoot) {
-    if (!matchEngine.chargingShoot) {
-      matchEngine.chargingShoot = true;
-      matchEngine.chargeStart = performance.now();
-    }
-  }
-}
-
-function updateMatchStep(dt) {
-  if (!matchEngine || matchEngine.paused) return;
-
-  matchEngine.minute += dt * 1.0;
-  if (matchEngine.minute >= 90) {
-    matchEngine.minute = 90;
-    finishPlayableMatch(true);
-    return;
-  }
-
-  if (matchEngine.trapTimer > 0) matchEngine.trapTimer = Math.max(0, matchEngine.trapTimer - dt);
-  if (matchEngine.pressTimer > 0) matchEngine.pressTimer = Math.max(0, matchEngine.pressTimer - dt);
-
-  if (matchEngine.chargingShoot) {
-    matchEngine.powerVal = clamp((performance.now() - matchEngine.chargeStart) / 650, 0, 1);
-  } else {
-    matchEngine.powerVal = Math.max(0, matchEngine.powerVal - dt * 2.5);
-  }
-
-  const kb = getKeybinds();
-  const tc = matchEngine.tactic;
-  const b = matchEngine.ball;
-  const ctrl = getControlledPlayer();
-  const sprinting = pressedCodes.has(kb.sprint) && ctrl && ctrl.stamina > 5;
-  const shielding = pressedCodes.has(kb.shieldOrJockey);
-  const rushingGk = pressedCodes.has(kb.gkRush);
-  const secondPress = pressedCodes.has(kb.secondPressOrOneTwo);
-  const maxLine = Math.max(tc.attackLine, tc.playLine, tc.defLine);
-
-  // Liquid inertia movement for controlled player (NO rigid rails)
-  if (ctrl) {
-    let mx = 0, my = 0;
-    if (pressedCodes.has("KeyW") || pressedCodes.has("ArrowUp")) my -= 1;
-    if (pressedCodes.has("KeyS") || pressedCodes.has("ArrowDown")) my += 1;
-    if (pressedCodes.has("KeyA") || pressedCodes.has("ArrowLeft")) mx -= 1;
-    if (pressedCodes.has("KeyD") || pressedCodes.has("ArrowRight")) mx += 1;
-
-    const pacFactor = 0.8 + (ctrl.stats.pac / 100) * 0.45;
-    const driTurnFactor = 0.78 + (ctrl.stats.dri / 100) * 0.35;
-    const sprintMult = sprinting ? 1.36 : shielding ? 0.65 : 1.0;
-    const maxSpd = 185 * pacFactor * sprintMult;
-
-    if (mx !== 0 || my !== 0) {
-      const len = Math.hypot(mx, my);
-      mx /= len; my /= len;
-      const accel = 760 * driTurnFactor * (sprinting ? 1.18 : 1.0);
-      ctrl.vx += mx * accel * dt;
-      ctrl.vy += my * accel * dt;
-      const spd = Math.hypot(ctrl.vx, ctrl.vy);
-      if (spd > maxSpd) {
-        ctrl.vx = (ctrl.vx / spd) * maxSpd;
-        ctrl.vy = (ctrl.vy / spd) * maxSpd;
-      }
-      if (sprinting) {
-        ctrl.stamina = Math.max(0, ctrl.stamina - (maxLine >= 85 ? 11.5 : 8.0) * dt);
-      } else {
-        ctrl.stamina = Math.min(100, ctrl.stamina + 2.5 * dt);
-      }
-    } else {
-      const drag = Math.pow(0.06, dt);
-      ctrl.vx *= drag;
-      ctrl.vy *= drag;
-      ctrl.stamina = Math.min(100, ctrl.stamina + 3.5 * dt);
-    }
-
-    ctrl.x = clamp(ctrl.x + ctrl.vx * dt, 24, 936);
-    ctrl.y = clamp(ctrl.y + ctrl.vy * dt, 26, 514);
-    if (ctrl.cooldown > 0) ctrl.cooldown = Math.max(0, ctrl.cooldown - dt);
-    if (ctrl.skillTimer > 0) ctrl.skillTimer = Math.max(0, ctrl.skillTimer - dt);
-    if (ctrl.lungeTimer > 0) ctrl.lungeTimer = Math.max(0, ctrl.lungeTimer - dt);
-  }
-
-  // Dynamic support & pressing for home teammates (no rigid rail lock)
-  let secondPresserIdx = -1;
-  if (secondPress) {
-    let bestD = Infinity;
-    matchEngine.homePlayers.forEach((p, idx) => {
-      if (idx === matchEngine.controlledIdx || p.pos === "GK") return;
-      const d = Math.hypot(p.x - b.x, p.y - b.y);
-      if (d < bestD) { bestD = d; secondPresserIdx = idx; }
-    });
-  }
-
-  const defLineX = 150 + (tc.defLine / 100) * 340;
-  const playLineX = 280 + (tc.playLine / 100) * 440;
-  const atkLineX = 480 + (tc.attackLine / 100) * 410;
-
-  matchEngine.homePlayers.forEach((p, idx) => {
-    if (idx === matchEngine.controlledIdx) return;
-    if (p.cooldown > 0) p.cooldown = Math.max(0, p.cooldown - dt);
-
-    let tx = p.homeX * 960;
-    let ty = p.homeY * 540;
-
-    if (p.pos === "GK") {
-      tx = rushingGk ? clamp(b.x * 0.45, 55, 290) : 52;
-      ty = clamp(b.y, 215, 325);
-    } else if (p.pos === "DEF") {
-      tx = clamp(defLineX + (p.homeX - 0.21) * 140 + (b.x - 480) * 0.18, 95, 650);
-      ty = clamp(p.homeY * 540 + (b.y - 270) * 0.28, 45, 495);
-    } else if (p.pos === "MID") {
-      tx = clamp(playLineX + (p.homeX - 0.43) * 160 + (b.x - 480) * 0.22, 180, 810);
-      ty = clamp(p.homeY * 540 + (b.y - 270) * 0.35, 45, 495);
-    } else {
-      tx = clamp(atkLineX + (p.homeX - 0.70) * 140 + (b.x - 480) * 0.18, 320, 915);
-      ty = clamp(p.homeY * 540 + (b.y - 270) * 0.32, 45, 495);
-    }
-
-    if (idx === secondPresserIdx || (matchEngine.pressTimer > 0 && p.pos !== "GK" && Math.hypot(p.x - b.x, p.y - b.y) < 180)) {
-      tx = b.x;
-      ty = b.y;
-    }
-
-    const ang = Math.atan2(ty - p.y, tx - p.x);
-    const dist = Math.hypot(tx - p.x, ty - p.y);
-    const desiredSpd = Math.min(158 * (0.82 + p.stats.pac / 120), dist * 3.6);
-    p.vx += (Math.cos(ang) * desiredSpd - p.vx) * Math.min(1, dt * 7);
-    p.vy += (Math.sin(ang) * desiredSpd - p.vy) * Math.min(1, dt * 7);
-    p.x = clamp(p.x + p.vx * dt, 24, 936);
-    p.y = clamp(p.y + p.vy * dt, 26, 514);
-  });
-
-  // Aggressive FC-style opponent AI (builds up, passes, presses, and tackles)
-  const oppOvr = getTeamRating(matchEngine.oppId);
-  const spaceBehindPenalty = clamp((tc.defLine - 65) / 35, 0, 1);
-  const maxLineCounterBoost = maxLine >= 85 ? 1.45 : 1.0;
-
-  matchEngine.awayPlayers.forEach((p, idx) => {
-    if (p.cooldown > 0) p.cooldown = Math.max(0, p.cooldown - dt);
-
-    if (p.pos === "GK") {
-      const gty = clamp(b.y, 215, 325);
-      p.y += (gty - p.y) * Math.min(1, dt * 6.5);
-      p.x = 908;
-      return;
-    }
-
-    const hasBall = b.owner && b.owner.side === "away" && b.owner.idx === idx;
-    if (hasBall) {
-      const targetX = 48;
-      const targetY = 270 + Math.sin(matchEngine.minute * 0.55 + idx * 1.4) * 110;
-      const carrySpd = (132 + (oppOvr - 72) * 2.4) * (1 + spaceBehindPenalty * 0.35 * maxLineCounterBoost);
-      const ang = Math.atan2(targetY - p.y, targetX - p.x);
-      p.vx += (Math.cos(ang) * carrySpd - p.vx) * Math.min(1, dt * 7.5);
-      p.vy += (Math.sin(ang) * carrySpd - p.vy) * Math.min(1, dt * 7.5);
-      p.x = clamp(p.x + p.vx * dt, 24, 936);
-      p.y = clamp(p.y + p.vy * dt, 26, 514);
-
-      if (p.x < 290 && Math.random() < 0.042) {
-        const shotAng = Math.atan2(270 + rand(-58, 58) - p.y, 14 - p.x);
-        b.owner = null;
-        b.vx = Math.cos(shotAng) * (450 + (oppOvr - 72) * 5.5);
-        b.vy = Math.sin(shotAng) * (450 + (oppOvr - 72) * 5.5);
-        p.cooldown = 0.42;
-      } else if (Math.random() < 0.028) {
-        const mate = matchEngine.awayPlayers.find((m, mIdx) => mIdx !== idx && m.pos !== "GK" && m.x < p.x + 95);
-        if (mate) {
-          const passAng = Math.atan2(mate.y - p.y, mate.x - p.x);
-          b.owner = null;
-          b.vx = Math.cos(passAng) * 410;
-          b.vy = Math.sin(passAng) * 410;
-          p.cooldown = 0.34;
-        }
-      }
-      return;
-    }
-
-    // Aggressive pressing when user has ball or ball is loose nearby
-    const distBall = Math.hypot(b.x - p.x, b.y - p.y);
-    const shouldPress = (b.owner && b.owner.side === "home" && distBall < 175) || distBall < 115;
-
-    let tx, ty;
-    if (shouldPress) {
-      tx = b.x;
-      ty = b.y;
-    } else {
-      const awayHasBall = b.owner && b.owner.side === "away";
-      const shiftX = awayHasBall ? -145 - spaceBehindPenalty * 95 : 55;
-      tx = clamp(p.homeX * 960 + shiftX + (b.x - 480) * 0.2, 85, 895);
-      ty = clamp(p.homeY * 540 + (b.y - 270) * 0.34, 40, 500);
-    }
-
-    const ang = Math.atan2(ty - p.y, tx - p.x);
-    const spd = (shouldPress ? 156 : 132) * (0.82 + p.stats.pac / 120);
-    p.vx += (Math.cos(ang) * spd - p.vx) * Math.min(1, dt * 7.5);
-    p.vy += (Math.sin(ang) * spd - p.vy) * Math.min(1, dt * 7.5);
-    p.x = clamp(p.x + p.vx * dt, 24, 936);
-    p.y = clamp(p.y + p.vy * dt, 26, 514);
-
-    // Physical tackle / bump on home ball carrier
-    if (b.owner && b.owner.side === "home" && p.cooldown <= 0) {
-      const carrier = matchEngine.homePlayers[b.owner.idx];
-      if (carrier && Math.hypot(carrier.x - p.x, carrier.y - p.y) < 18) {
-        const oppDef = (p.stats.def + p.stats.phy) / 2;
-        const userHold = (carrier.stats.dri + carrier.stats.phy) / 2 + (shielding ? 18 : 0);
-        const stealProb = clamp(0.03 + (oppDef - userHold) * 0.0018, 0.008, 0.085);
-        if (Math.random() < stealProb) {
-          b.owner = { side: "away", idx };
-          p.cooldown = 0.45;
-          carrier.vx -= Math.cos(ang) * 95;
-          carrier.vy -= Math.sin(ang) * 95;
-          matchEngine.eventBanner = `${p.name} dispossesses ${carrier.name}!`;
-        }
-      }
-    }
-  });
-
-  // Update ball position & trail
-  if (b.owner) {
-    const carrier = b.owner.side === "home"
-      ? matchEngine.homePlayers[b.owner.idx]
-      : matchEngine.awayPlayers[b.owner.idx];
-    const dirX = b.owner.side === "home" ? 9 : -9;
-    b.x = carrier.x + dirX;
-    b.y = carrier.y;
-  } else {
-    b.x += b.vx * dt;
-    b.y += b.vy * dt;
-    b.vx *= Math.pow(0.42, dt);
-    b.vy *= Math.pow(0.42, dt);
-
-    if (b.x >= 936 && b.y >= 224 && b.y <= 316) {
-      matchEngine.hg += 1;
-      const scorer = matchEngine.homePlayers[b.lastUserTouchIdx] || getControlledPlayer();
-      matchEngine.eventBanner = `GOAL! ${scorer.name} scores for Zavx United! (${matchEngine.hg} - ${matchEngine.ag})`;
-      resetBallToCenter("away");
-      return;
-    }
-    if (b.x <= 24 && b.y >= 224 && b.y <= 316) {
-      matchEngine.ag += 1;
-      matchEngine.eventBanner = `GOAL! ${matchEngine.oppName} strike to make it ${matchEngine.hg} - ${matchEngine.ag}`;
-      resetBallToCenter("home");
-      return;
-    }
-
-    if (b.y < 24 || b.y > 516) {
-      b.y = clamp(b.y, 24, 516);
-      b.vy *= -0.72;
-    }
-    if (b.x < 18 || b.x > 942) {
-      b.x = clamp(b.x, 18, 942);
-      b.vx *= -0.62;
-    }
-
-    const ballSpeed = Math.hypot(b.vx, b.vy);
-    if (ballSpeed < 360) {
-      for (let i = 0; i < matchEngine.homePlayers.length; i++) {
-        const hp = matchEngine.homePlayers[i];
-        if (hp.cooldown <= 0 && Math.hypot(hp.x - b.x, hp.y - b.y) < 16) {
-          b.owner = { side: "home", idx: i };
-          matchEngine.controlledIdx = i;
-          break;
-        }
-      }
-      if (!b.owner) {
-        for (let i = 0; i < matchEngine.awayPlayers.length; i++) {
-          const ap = matchEngine.awayPlayers[i];
-          if (ap.cooldown <= 0 && Math.hypot(ap.x - b.x, ap.y - b.y) < 16) {
-            b.owner = { side: "away", idx: i };
-            break;
-          }
-        }
-      }
-    }
-  }
-
-  b.trail.push({ x: b.x, y: b.y });
-  if (b.trail.length > 7) b.trail.shift();
-
-  document.getElementById("hud-score").innerHTML =
-    `Zavx United ${matchEngine.hg} - ${matchEngine.ag} ${matchEngine.oppName} <span class="clock">${Math.floor(matchEngine.minute)}'</span>`;
-  document.getElementById("hud-sub").textContent =
-    `${matchEngine.eventBanner} • Controlled: ${ctrl ? ctrl.name + " (" + ctrl.pos + ")" : "—"} • Stamina: ${ctrl ? Math.round(ctrl.stamina) : 100}%`;
-  document.getElementById("hud-power-bar").style.width = `${Math.round(matchEngine.powerVal * 100)}%`;
-}
-
-function resetBallToCenter(kickoffSide) {
-  if (!matchEngine) return;
-  matchEngine.ball.x = 480;
-  matchEngine.ball.y = 270;
-  matchEngine.ball.vx = 0;
-  matchEngine.ball.vy = 0;
-  matchEngine.ball.trail = [];
-  matchEngine.ball.owner = { side: kickoffSide, idx: 9 };
-  if (kickoffSide === "home") matchEngine.controlledIdx = 9;
-}
-
-function drawPitch() {
-  const canvas = document.getElementById("pitch-canvas");
-  if (!canvas || !matchEngine) return;
-  const ctx = canvas.getContext("2d");
-  const W = canvas.width, H = canvas.height;
-
-  // Clean mowed grass stripes
-  ctx.fillStyle = "#0e4322";
-  ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = "#124e28";
-  for (let i = 0; i < 12; i += 2) {
-    ctx.fillRect((W / 12) * i, 0, W / 12, H);
-  }
-
-  // Pitch lines
-  ctx.strokeStyle = "rgba(255,255,255,0.58)";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(24, 24, W - 48, H - 48);
-  ctx.beginPath();
-  ctx.moveTo(W / 2, 24);
-  ctx.lineTo(W / 2, H - 24);
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.arc(W / 2, H / 2, 62, 0, Math.PI * 2);
-  ctx.stroke();
-
-  ctx.strokeRect(24, 130, 125, 280);
-  ctx.strokeRect(W - 149, 130, 125, 280);
-
-  ctx.fillStyle = "rgba(255,255,255,0.22)";
-  ctx.fillRect(8, 224, 16, 92);
-  ctx.fillRect(W - 24, 224, 16, 92);
-
-  // Toggleable tactical radar lines (off by default for clean pitch look)
-  if (matchEngine.showRadar) {
-    const tc = matchEngine.tactic;
-    const defLineX = 150 + (tc.defLine / 100) * 340;
-    ctx.save();
-    ctx.setLineDash([6, 6]);
-    ctx.strokeStyle = tc.defLine >= 80 ? "rgba(248,113,113,0.75)" : "rgba(255,255,255,0.35)";
-    ctx.beginPath();
-    ctx.moveTo(defLineX, 24);
-    ctx.lineTo(defLineX, H - 24);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // Away players
-  matchEngine.awayPlayers.forEach(p => {
-    ctx.beginPath();
-    ctx.arc(p.x + 2, p.y + 3, 12, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(0,0,0,0.28)";
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 12, 0, Math.PI * 2);
-    ctx.fillStyle = p.pos === "GK" ? "#fbbf24" : "#dc2626";
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "#ffffff";
-    ctx.stroke();
-
-    ctx.fillStyle = "#fff";
-    ctx.font = "bold 9.5px sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(p.pos, p.x, p.y);
-  });
-
-  // Home players (Zavx United)
-  matchEngine.homePlayers.forEach((p, idx) => {
-    const isCtrl = idx === matchEngine.controlledIdx;
-    if (isCtrl) {
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 17, 0, Math.PI * 2);
-      ctx.strokeStyle = "#f472b6";
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-    }
-
-    ctx.beginPath();
-    ctx.arc(p.x + 2, p.y + 3, 12, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(0,0,0,0.28)";
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 12, 0, Math.PI * 2);
-    ctx.fillStyle = p.pos === "GK" ? "#38bdf8" : "#9333ea";
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "#ffffff";
-    ctx.stroke();
-
-    ctx.fillStyle = "#fff";
-    ctx.font = "bold 9.5px sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(p.pos, p.x, p.y);
-  });
-
-  // Ball trail & ball
-  const trail = matchEngine.ball.trail || [];
-  trail.forEach((pt, idx) => {
-    const alpha = ((idx + 1) / (trail.length + 1)) * 0.25;
-    ctx.beginPath();
-    ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(2)})`;
-    ctx.fill();
-  });
-
-  ctx.beginPath();
-  ctx.arc(matchEngine.ball.x, matchEngine.ball.y, 6.5, 0, Math.PI * 2);
-  ctx.fillStyle = "#ffffff";
-  ctx.fill();
-  ctx.strokeStyle = "#090412";
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  if (matchEngine.paused) {
-    ctx.fillStyle = "rgba(6, 2, 14, 0.72)";
-    ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 28px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("MATCH PAUSED", W / 2, H / 2 - 10);
-    ctx.font = "14px sans-serif";
-    ctx.fillStyle = "#e9d5ff";
-    ctx.fillText(`Press ${formatCode(getKeybinds().pause)} to resume`, W / 2, H / 2 + 18);
-  }
-}
-
-function loopMatch(now) {
-  const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
-  lastFrameTime = now;
-  updateMatchStep(dt);
-  drawPitch();
-  matchRafId = requestAnimationFrame(loopMatch);
-}
-
 window.addEventListener("keydown", e => {
-  if (listeningAction) {
-    e.preventDefault();
-    state.keybinds = getKeybinds();
-    state.keybinds[listeningAction] = e.code;
-    const doneAction = listeningAction;
-    listeningAction = null;
-    saveState();
-    document.getElementById("keybind-status").textContent =
-      `Bound ${KEYBIND_LABELS[doneAction]} to ${formatCode(e.code)}.`;
-    renderKeybindList();
-    renderControlsStrip();
-    return;
-  }
-
-  if (!matchEngine) return;
-  const tag = e.target && e.target.tagName;
-  if (tag === "INPUT" || tag === "SELECT") return;
-
-  const isFirstPress = !pressedCodes.has(e.code);
-  pressedCodes.add(e.code);
-
-  if (isFirstPress) {
-    handleMatchActionKey(e.code);
-  }
-});
-
-window.addEventListener("keyup", e => {
-  pressedCodes.delete(e.code);
-  if (!matchEngine) return;
-  const kb = getKeybinds();
-  if (e.code === kb.shoot && matchEngine.chargingShoot) {
-    const pwr = matchEngine.powerVal;
-    matchEngine.chargingShoot = false;
-    matchEngine.powerVal = 0;
-    releaseShot(pwr);
-  }
+  if (!listeningAction) return;
+  e.preventDefault();
+  state.keybinds = getKeybinds();
+  state.keybinds[listeningAction] = e.code;
+  const doneAction = listeningAction;
+  listeningAction = null;
+  saveState();
+  document.getElementById("keybind-status").textContent =
+    `Bound ${KEYBIND_LABELS[doneAction]} to ${formatCode(e.code)}.`;
+  renderKeybindList();
 });
 
 if (!loadState()) {
